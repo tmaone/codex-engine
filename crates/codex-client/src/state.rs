@@ -40,6 +40,19 @@ pub fn home_dir() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("/"))
 }
 
+/// The config root of the front binaries (§10.1): `CODEX_CONFIG_HOME` → `XDG_CONFIG_HOME/codex`
+/// → `~/.config/codex`. One rule, shared by the CLI's `config.toml` palette and the workspace's
+/// `workspace.toml` (ORD-196). `None` when `HOME` is unset and no override is given.
+pub fn config_root() -> Option<PathBuf> {
+    if let Some(root) = env_nonempty("CODEX_CONFIG_HOME") {
+        return Some(PathBuf::from(root));
+    }
+    if let Some(xdg) = env_nonempty("XDG_CONFIG_HOME") {
+        return Some(PathBuf::from(xdg).join("codex"));
+    }
+    env_nonempty("HOME").map(|home| PathBuf::from(home).join(".config").join("codex"))
+}
+
 pub fn current_uid(home: &Path) -> String {
     if let Some(uid) = env_nonempty("UID") {
         return uid;

@@ -6,7 +6,7 @@ use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 use serde_json::json;
 
 use crate::cli::PkgCommand;
-use crate::render::finish;
+use codex_client::display::finish;
 
 fn validation(message: impl Into<String>) -> CodexError {
     CodexError::Coded(ErrorPayload::new(ErrorCode::Validation, message))

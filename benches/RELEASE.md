@@ -73,3 +73,25 @@ worktree sharing the target dir; after = the T199 tree.
 Flat by construction: this cut moved the daemon runtime into `codexd` but left the domain verbs in
 `codex-cli`, so its dependency tree is unchanged. The `codex` size drop and the cold-start
 difference arrive with the verb move (T199-B); the new unit-run binary is `codexd`, 3.57 MB.
+
+## T200 (ORD-196) — the workspace front leaves `codex`: `codex-workspace` is its own binary, `codex` sheds the terminal UI (2027-01-01)
+
+Host: Apple M1 (arm64, macOS 27.3.1), rustc 1.101.0. `cargo build --release -p codex-cli -p
+codex-workspace -p codex-daemon`; bench `python3 benches/startup_bench.py --bin
+target/release/codex --runs 20`. Before = § T199 above (same host, same day).
+
+| measure | before | after |
+|---|---:|---:|
+| `target/release/codex` | 81,324,192 B | 80,252,672 B |
+| `target/release/codex-workspace` | — | 6,631,760 B |
+| `target/release/codexd` | 3,567,440 B | 3,567,456 B |
+| `codex get fs.cwd` median / p95 | 61.6 ms / 77.2 ms | 56.3 ms / 64.3 ms |
+| `codex get fs` median / p95 | 60.3 ms / 62.7 ms | 60.8 ms / 72.5 ms |
+| `codex get env.PATH` median / p95 | 61.6 ms / 68.5 ms | 60.2 ms / 70.6 ms |
+| `codex get env.PATH --json` median / p95 | 61.9 ms / 72.3 ms | 60.0 ms / 64.2 ms |
+| `codex --version` / `--help` median | 16.3 ms / 15.9 ms | 16.0 ms / 16.2 ms |
+| budget worst single-cell `codex get` median | 61.6 ms | 60.8 ms (PASS ≤ 80 ms) |
+
+`codex` −1.07 MB: `ratatui`, `crossterm`, `nucleo-matcher`, `portable-pty`, `vt100` and `sysinfo`
+left its tree with the workspace crate; the cold-start budget is unchanged within noise. The
+workspace binary is 6.63 MB (it carries the terminal UI the front no longer links).

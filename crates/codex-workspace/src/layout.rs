@@ -149,6 +149,65 @@ impl Workspace {
         }
     }
 
+    /// The starting layout from `workspace.toml` (ORD-196): which of the two starter panes are
+    /// open (`panes.graph`, `panes.prompt`) and the split direction (`layout.split`). With one
+    /// pane open the root is that pane alone; with both the focus starts on the prompt (the
+    /// default layout).
+    pub fn from_panes(split: SplitDir, graph: bool, prompt: bool) -> Self {
+        let mut panes = std::collections::BTreeMap::new();
+        let mut next_id: PaneId = 1;
+        let mut graph_id: Option<PaneId> = None;
+        let mut prompt_id: Option<PaneId> = None;
+        if graph {
+            let id = next_id;
+            next_id += 1;
+            panes.insert(
+                id,
+                Pane {
+                    id,
+                    kind: PaneKind::Native,
+                    tabs: Tabs::single("graph"),
+                },
+            );
+            graph_id = Some(id);
+        }
+        if prompt {
+            let id = next_id;
+            next_id += 1;
+            panes.insert(
+                id,
+                Pane {
+                    id,
+                    kind: PaneKind::Prompt,
+                    tabs: Tabs::single("prompt"),
+                },
+            );
+            prompt_id = Some(id);
+        }
+        let (root, focus) = match (graph_id, prompt_id) {
+            (Some(graph), Some(prompt)) => (
+                Node::Split {
+                    dir: split,
+                    ratio: 0.5,
+                    first: Box::new(Node::Leaf(graph)),
+                    second: Box::new(Node::Leaf(prompt)),
+                },
+                prompt,
+            ),
+            (Some(graph), None) => (Node::Leaf(graph), graph),
+            (None, Some(prompt)) => (Node::Leaf(prompt), prompt),
+            (None, None) => (Node::Leaf(1), 1),
+        };
+        Self {
+            root,
+            panes,
+            focus,
+            zoomed: None,
+            next_id,
+            flash: None,
+        }
+    }
+
     /// The pane map.
     pub fn panes(&self) -> &std::collections::BTreeMap<PaneId, Pane> {
         &self.panes

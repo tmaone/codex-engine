@@ -2,7 +2,18 @@
 
 use std::collections::BTreeMap;
 
-use ratatui::style::Color;
+/// A colour after the depth degrade (§21.8): the terminal's own (`Reset`), a truecolour triplet
+/// or an ANSI-256 index. The plain form keeps the theme table free of a terminal dependency —
+/// the workspace maps it to `ratatui::style::Color` at the drawing edge (`paint`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Color {
+    /// The terminal's own colour (`Color::Reset`).
+    Reset,
+    /// Truecolor `(r, g, b)`.
+    Rgb(u8, u8, u8),
+    /// An ANSI-256 index.
+    Indexed(u8),
+}
 
 /// A semantic colour role (§21.8 `[ui]`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]

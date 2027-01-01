@@ -3,7 +3,7 @@
 
 use std::time::Duration;
 
-use codex_tui::pty::{PtySession, Screen, handover_reason};
+use codex_workspace::pty::{PtySession, Screen, handover_reason};
 
 #[test]
 fn a_program_runs_in_a_pane_prints_and_exits_clean() {

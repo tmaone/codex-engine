@@ -175,26 +175,16 @@ pub(crate) fn bare_default() -> ExitCode {
     }
 }
 
-/// Hand over to the workspace (`codex tui` with defaults).
+/// Hand over to the workspace front (`codex-workspace`, no arguments; ORD-196).
 fn tui_default() -> ExitCode {
-    let code = crate::tui_cmd::run(crate::tui_cmd::TuiOptions {
-        triggers: false,
-        keys: false,
-        theme_lint: false,
-        snapshot: None,
-        theme: None,
-        preset: None,
-        widgets: None,
-        ascii: false,
-        view: None,
-        glyph_tier: None,
-        glyphs_test: false,
-        planes: None,
-        cards: None,
-        harness: None,
-        bench_frames: None,
-    });
-    ExitCode::from(u8::try_from(code).unwrap_or(1))
+    match crate::workspace_cmd::exec(&[]) {
+        Ok(_) => ExitCode::SUCCESS,
+        Err(error) => {
+            let rendered = crate::render_cli_error(&error);
+            let _ = std::io::stderr().write_all(rendered.as_bytes());
+            ExitCode::from(1)
+        }
+    }
 }
 
 #[cfg(test)]

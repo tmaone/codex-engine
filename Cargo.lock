@@ -1135,12 +1135,10 @@ dependencies = [
  "codex-secrets",
  "codex-slots",
  "codex-toolchain",
- "codex-tui",
  "codex-vfs",
  "codex-write",
  "dirs",
  "serde_json",
- "signal-hook",
  "tempfile",
  "tokio",
  "toml 0.8.23",
@@ -1150,10 +1148,14 @@ dependencies = [
 name = "codex-client"
 version = "0.1.0-rc.1"
 dependencies = [
+ "codex-graph",
+ "codex-journal",
  "codex-proto",
+ "codex-redact",
  "codex-write",
  "serde_json",
  "tempfile",
+ "toml 0.8.23",
 ]
 
 [[package]]
@@ -1522,27 +1524,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "codex-tui"
-version = "0.1.0-rc.1"
-dependencies = [
- "codex-graph",
- "codex-jobs",
- "codex-journal",
- "codex-proto",
- "codex-redact",
- "codex-write",
- "crossterm",
- "nucleo-matcher",
- "portable-pty",
- "ratatui",
- "serde",
- "serde_json",
- "sysinfo",
- "tempfile",
- "vt100",
-]
-
-[[package]]
 name = "codex-vfs"
 version = "0.1.0-rc.1"
 dependencies = [
@@ -1555,6 +1536,28 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
+]
+
+[[package]]
+name = "codex-workspace"
+version = "0.1.0-rc.1"
+dependencies = [
+ "codex-client",
+ "codex-graph",
+ "codex-journal",
+ "codex-proto",
+ "codex-redact",
+ "codex-write",
+ "crossterm",
+ "nucleo-matcher",
+ "portable-pty",
+ "ratatui",
+ "serde",
+ "serde_json",
+ "sysinfo",
+ "tempfile",
+ "toml 0.8.23",
+ "vt100",
 ]
 
 [[package]]

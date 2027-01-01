@@ -5,19 +5,19 @@ use std::collections::BTreeMap;
 use std::time::{Duration, Instant};
 
 use codex_proto::DataValue;
-use codex_tui::app::{Effect, Motion};
-use codex_tui::bars::{
+use codex_workspace::app::{Effect, Motion};
+use codex_workspace::bars::{
     WidthClass, cap_count, compose, default_segments, three_sig_figures, truncate_dir_left,
     width_class,
 };
-use codex_tui::find::{FindItem, FindModal, Section, StagedEdit};
-use codex_tui::jobs::{JobRow, sheet_lines};
-use codex_tui::keys::{Action, Code, Key, Keymap, Mods, Preset, Resolution};
-use codex_tui::layout::{Direction, MIN_PANE_WIDTH, PaneKind, SplitDir, Workspace};
-use codex_tui::micro::{BUILTINS, Engine, Facts};
-use codex_tui::prompt::{Candidate, Prompt, PromptOutcome};
-use codex_tui::theme::{ColorDepth, Role, Theme, Themes};
-use codex_tui::{App, render_to_text};
+use codex_workspace::find::{FindItem, FindModal, Section, StagedEdit};
+use codex_workspace::jobs::{JobRow, sheet_lines};
+use codex_workspace::keys::{Action, Code, Key, Keymap, Mods, Preset, Resolution};
+use codex_workspace::layout::{Direction, MIN_PANE_WIDTH, PaneKind, SplitDir, Workspace};
+use codex_workspace::micro::{BUILTINS, Engine, Facts};
+use codex_workspace::prompt::{Candidate, Prompt, PromptOutcome};
+use codex_workspace::theme::{ColorDepth, Role, Theme, Themes};
+use codex_workspace::{App, render_to_text};
 use ratatui::layout::Rect;
 
 fn key(code: Code, mods: (bool, bool, bool)) -> Key {
@@ -339,27 +339,27 @@ fn themes_builtins_tokens_and_contrast() {
     assert!(mocha.attribution.contains("catppuccin"));
     assert_eq!(
         mocha.color(Role::Accent, ColorDepth::TrueColor),
-        ratatui::style::Color::Rgb(0x89, 0xb4, 0xfa)
+        codex_workspace::theme::Color::Rgb(0x89, 0xb4, 0xfa)
     );
     assert!(matches!(
         mocha.color(Role::Accent, ColorDepth::Ansi256),
-        ratatui::style::Color::Indexed(_)
+        codex_workspace::theme::Color::Indexed(_)
     ));
     assert_eq!(
         mocha.color(Role::Accent, ColorDepth::Ansi16),
-        ratatui::style::Color::Indexed(12)
+        codex_workspace::theme::Color::Indexed(12)
     );
     assert_eq!(
         mocha.color(Role::Accent, ColorDepth::Mono),
-        ratatui::style::Color::Reset
+        codex_workspace::theme::Color::Reset
     );
     assert_eq!(
         terminal.color(Role::Text, ColorDepth::TrueColor),
-        ratatui::style::Color::Reset
+        codex_workspace::theme::Color::Reset
     );
     assert_eq!(
         mono.color(Role::Err, ColorDepth::TrueColor),
-        ratatui::style::Color::Reset
+        codex_workspace::theme::Color::Reset
     );
     // text on bg passes AA for both palettes; the linter reports nothing
     assert!(mocha.contrast(Role::Text, Role::Bg).unwrap_or(0.0) >= 4.5);
@@ -735,14 +735,13 @@ fn jobs_rows_and_sheet() {
 #[test]
 fn the_job_store_feeds_the_rows() {
     let dir = tempfile::tempdir().expect("tempdir");
-    let store = codex_jobs::JobStore::new(dir.path().to_path_buf());
-    // jobs.toml in the store's own format
+    // jobs.toml in the store's own format (the read model parses the same files)
     std::fs::write(
-        store.jobs_path(),
+        dir.path().join("jobs.toml"),
         "[harvest]\nname = \"harvest\"\ncommand = \"echo hi\"\nschedule = { type = \"cron\", expression = \"0 3 * * *\" }\n",
     )
     .expect("write jobs");
-    let rows = codex_tui::job_rows(&store).expect("rows");
+    let rows = codex_workspace::job_rows(dir.path()).expect("rows");
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].name, "harvest");
     assert_eq!(rows[0].schedule, "0 3 * * *");

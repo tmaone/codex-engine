@@ -7,8 +7,7 @@ use codex_journal::file::SessionFile;
 use codex_journal::record::{Kind, Record};
 use codex_redact::SecretScrubber;
 
-use crate::find::{FindItem, Section};
-use crate::glyphs::fold_ascii;
+use crate::views::{FindItem, Section, fold_ascii};
 
 /// Turn a session's records into echo blocks: a `prompt` opens a block, the following `eval`/
 /// `output` rows become its output, and the next prompt (or the end) closes it.

@@ -7,15 +7,15 @@
 use std::collections::BTreeSet;
 use std::time::Instant;
 
-use codex_tui::app::App;
-use codex_tui::cursor::{LocationCursor, Notation, parse_notation};
-use codex_tui::depth::{Gradient, GradientDir};
-use codex_tui::find::{FindItem, Section};
-use codex_tui::glyphs::GlyphProfile;
-use codex_tui::jobs::JobRow;
-use codex_tui::mouse::{MouseButton, MouseEvent, MouseKind};
-use codex_tui::theme::{ColorDepth, Role, Theme};
-use codex_tui::views::ViewId;
+use codex_workspace::app::App;
+use codex_workspace::cursor::{LocationCursor, Notation, parse_notation};
+use codex_workspace::depth::{Gradient, GradientDir};
+use codex_workspace::find::{FindItem, Section};
+use codex_workspace::glyphs::GlyphProfile;
+use codex_workspace::jobs::JobRow;
+use codex_workspace::mouse::{MouseButton, MouseEvent, MouseKind};
+use codex_workspace::theme::{ColorDepth, Role, Theme};
+use codex_workspace::views::ViewId;
 use ratatui::Terminal;
 use ratatui::backend::TestBackend;
 use ratatui::layout::Position;
@@ -136,7 +136,7 @@ fn wheel_scrolls_the_view_body_and_a_click_in_a_modal_focuses_the_clicked_row() 
         .map(|index| format!("session-row-{index:02}"))
         .collect();
     app.view_bodies.insert(ViewId::Sessions, body);
-    let lines = codex_tui::render_to_text(&mut app, 80, 16).expect("render");
+    let lines = codex_workspace::render_to_text(&mut app, 80, 16).expect("render");
     let text = lines.join("\n");
     assert!(text.contains("session-row-00"), "{text}");
     // the wheel scrolls the view body (3 lines a notch)
@@ -149,7 +149,7 @@ fn wheel_scrolls_the_view_body_and_a_click_in_a_modal_focuses_the_clicked_row() 
         },
         Instant::now(),
     );
-    let text = codex_tui::render_to_text(&mut app, 80, 16)
+    let text = codex_workspace::render_to_text(&mut app, 80, 16)
         .expect("render")
         .join("\n");
     assert!(
@@ -166,7 +166,7 @@ fn wheel_scrolls_the_view_body_and_a_click_in_a_modal_focuses_the_clicked_row() 
         },
         Instant::now(),
     );
-    let text = codex_tui::render_to_text(&mut app, 80, 16)
+    let text = codex_workspace::render_to_text(&mut app, 80, 16)
         .expect("render")
         .join("\n");
     assert!(text.contains("session-row-00"), "scrolled back:\n{text}");
@@ -266,7 +266,7 @@ fn the_location_cursor_appears_in_the_prompt_and_the_bars_in_both_notations() {
     let home_path = home.path().to_path_buf();
     let loc = app.cursor.loc_segment(app.glyph_profile(), &home_path);
     app.set_value("loc", loc);
-    let text = codex_tui::render_to_text(&mut app, 100, 28)
+    let text = codex_workspace::render_to_text(&mut app, 100, 28)
         .expect("render")
         .join("\n");
     assert!(
@@ -278,7 +278,7 @@ fn the_location_cursor_appears_in_the_prompt_and_the_bars_in_both_notations() {
         "fs notation in the prompt:\n{text}"
     );
     // an unwired workspace has no prefix line (the default prompt is unchanged)
-    let default = codex_tui::render_to_text(&mut App::new(), 100, 28)
+    let default = codex_workspace::render_to_text(&mut App::new(), 100, 28)
         .expect("render")
         .join("\n");
     assert!(!default.contains("▦"), "{default}");
@@ -291,7 +291,7 @@ fn plane_unset_stages_the_gate_remove_op_and_removes_the_line() {
     std::fs::create_dir_all(&root).expect("root");
     let fish = root.join("config.fish");
     std::fs::write(&fish, "set -x EDITOR vi\nset -x PAGER less\n").expect("fish");
-    let edit = codex_tui::planview::StagedPlaneEdit {
+    let edit = codex_workspace::planview::StagedPlaneEdit {
         var: "PAGER".to_string(),
         plane: "user-shell".to_string(),
         file: fish.clone(),
@@ -299,7 +299,7 @@ fn plane_unset_stages_the_gate_remove_op_and_removes_the_line() {
         value: "(unset)".to_string(),
         before: Some("less".to_string()),
     };
-    let written = codex_tui::planview::save_staged(&root, &[edit], false, "user:test")
+    let written = codex_workspace::planview::save_staged(&root, &[edit], false, "user:test")
         .expect("unset through the gate");
     assert_eq!(written, vec![fish.clone()]);
     let text = std::fs::read_to_string(&fish).expect("fish");

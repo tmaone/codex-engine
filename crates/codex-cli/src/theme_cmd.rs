@@ -1,6 +1,6 @@
 //! `codex theme` — the theme set and the WCAG check (M5.5b, ORD-164; §21.8, §21.18.3).
 
-use codex_tui::theme::Themes;
+use codex_client::theme::Themes;
 
 use crate::cli::ThemeCommand;
 
@@ -40,7 +40,7 @@ pub(crate) fn run(command: &ThemeCommand) -> i32 {
         }
         ThemeCommand::Check { name } => {
             let themes: Vec<_> = match name {
-                Some(name) => match codex_tui::theme::Theme::builtin(name) {
+                Some(name) => match codex_client::theme::Theme::builtin(name) {
                     Some(theme) => vec![theme],
                     None => {
                         eprintln!("codex theme: unknown theme `{name}`");

@@ -7,9 +7,9 @@ use std::path::Path;
 use std::time::{Duration, Instant};
 
 use codex_journal::file::read_session;
-use codex_tui::app::App;
-use codex_tui::live::{Live, run_harness};
-use codex_tui::metrics::{Sample, Sampler, Want};
+use codex_workspace::app::App;
+use codex_workspace::live::{Live, run_harness};
+use codex_workspace::metrics::{Sample, Sampler, Want};
 use tempfile::TempDir;
 
 struct Scripted {
@@ -65,9 +65,9 @@ fn live_metrics_sample_at_their_cadences_without_input_and_idle_wakes_stay_one_p
     assert_eq!(
         kinds,
         vec![
-            codex_tui::MetricKind::Cpu,
-            codex_tui::MetricKind::Mem,
-            codex_tui::MetricKind::DiskIo
+            codex_workspace::MetricKind::Cpu,
+            codex_workspace::MetricKind::Mem,
+            codex_workspace::MetricKind::DiskIo
         ]
     );
     assert_eq!(
@@ -118,13 +118,13 @@ fn live_metrics_sample_at_their_cadences_without_input_and_idle_wakes_stay_one_p
     assert_eq!(app.metrics.widgets[2].samples, 2, "disk io due at 5 s");
     // the idle deadline is still one wake per second (and one second at most): paint once,
     // then nothing displayed changed
-    let _ = codex_tui::render_to_text(&mut app, 90, 28).expect("render");
+    let _ = codex_workspace::render_to_text(&mut app, 90, 28).expect("render");
     assert_eq!(
         app.next_deadline(Instant::now()),
         Some(Duration::from_secs(1)),
         "idle wake stays at 1/s"
     );
-    assert!(codex_tui::live::next_wait(&app, Instant::now()) <= Duration::from_secs(1));
+    assert!(codex_workspace::live::next_wait(&app, Instant::now()) <= Duration::from_secs(1));
     live.close("ok");
 }
 
@@ -182,14 +182,14 @@ fn harness_records_prompt_and_command_steps_into_the_journal_and_the_store() {
     // the views were filled from the live state
     let metrics_view = app
         .view_bodies
-        .get(&codex_tui::ViewId::Metrics)
+        .get(&codex_workspace::ViewId::Metrics)
         .cloned()
         .unwrap_or_default()
         .join("\n");
     assert!(metrics_view.contains("cpu"), "{metrics_view}");
     let sessions_view = app
         .view_bodies
-        .get(&codex_tui::ViewId::Sessions)
+        .get(&codex_workspace::ViewId::Sessions)
         .cloned()
         .unwrap_or_default()
         .join("\n");

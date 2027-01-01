@@ -1,15 +1,19 @@
-//! Text and JSON rendering shared by `get` and `tree`.
+//! Text and JSON rendering shared by the local reads (`get`, `tree`) and every other surface
+//! (2-R101 §3.6: one presentation layer, the surfaces do not re-implement it).
+//!
+//! Moved out of `codex-cli`'s `render.rs` in ORD-196 (T200) so the workspace front and the CLI
+//! print the same values the same way.
 
 use codex_proto::{CodexError, DataValue, FacetEntry};
 
 /// A `DataValue` in the proto JSON form (§7.1 wire form: a path is `{"$path": …}`).
-pub(crate) fn value_json(value: &DataValue) -> serde_json::Value {
+pub fn value_json(value: &DataValue) -> serde_json::Value {
     serde_json::to_value(value).unwrap_or(serde_json::Value::Null)
 }
 
 /// A `DataValue` as text: scalars as written, a list one item per line, anything else in its
 /// JSON form.
-pub(crate) fn render_value(value: &DataValue) -> String {
+pub fn render_value(value: &DataValue) -> String {
     match value {
         DataValue::Null => "null".to_string(),
         DataValue::Bool(flag) => flag.to_string(),
@@ -26,7 +30,7 @@ pub(crate) fn render_value(value: &DataValue) -> String {
 }
 
 /// A facet entry as one text line: the value, or `null (reason)` for a null facet (R10).
-pub(crate) fn render_facet(entry: Option<&FacetEntry>) -> String {
+pub fn render_facet(entry: Option<&FacetEntry>) -> String {
     match entry {
         Some(FacetEntry::Value(value)) => render_value(value),
         Some(FacetEntry::Null(reason)) => format!("null ({})", reason.why),
@@ -35,7 +39,7 @@ pub(crate) fn render_facet(entry: Option<&FacetEntry>) -> String {
 }
 
 /// One JSON value, compact or pretty, with a trailing newline.
-pub(crate) fn finish(value: &serde_json::Value, pretty: bool) -> String {
+pub fn finish(value: &serde_json::Value, pretty: bool) -> String {
     let mut text = if pretty {
         serde_json::to_string_pretty(value)
     } else {
@@ -47,7 +51,7 @@ pub(crate) fn finish(value: &serde_json::Value, pretty: bool) -> String {
 }
 
 /// A typed error as stderr text (§17.3): `CODE: message`, then optional detail lines.
-pub(crate) fn render_error(error: &CodexError) -> String {
+pub fn render_error(error: &CodexError) -> String {
     let payload = error.to_payload();
     let mut out = format!("{}: {}\n", payload.code, payload.message);
     if let Some(span) = &payload.span {

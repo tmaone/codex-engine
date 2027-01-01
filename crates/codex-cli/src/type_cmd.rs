@@ -7,7 +7,7 @@ use codex_ground::{HostProbe, Seed, recognize};
 use codex_proto::CodexError;
 use serde_json::Value;
 
-use crate::render::finish;
+use codex_client::display::finish;
 
 /// Map the CLI `seed@version|@built|@refreshed` spelling onto the graph's `seed.version`
 /// cells; `None` for any other cell.

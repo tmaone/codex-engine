@@ -8,9 +8,9 @@
 
 use std::path::Path;
 
+use codex_client::planes::{MASK, StagedPlaneEdit, is_secret_name, save_staged};
 use codex_graph::env_card::CardStore;
 use codex_graph::planes::PlaneSet;
-use codex_tui::planview::{MASK, StagedPlaneEdit, is_secret_name, save_staged};
 
 use crate::cli::{EnvArgs, EnvCommand};
 

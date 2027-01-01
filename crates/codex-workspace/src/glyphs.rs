@@ -4,6 +4,9 @@
 
 use ratatui::symbols::border;
 
+// The ASCII fold is shared with the CLI's session echo (ORD-196): one helper, in `codex-client`.
+pub use codex_client::views::fold_ascii;
+
 /// The glyph tier of a screen (§21.13.1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum GlyphProfile {
@@ -312,22 +315,4 @@ impl BorderToken {
     pub fn set(self, profile: GlyphProfile) -> border::Set<'static> {
         self.default_family().for_profile(profile).set()
     }
-}
-
-/// Fold the UI's non-ASCII punctuation into ASCII for the ASCII tier (`·` → `|`, `—` → `-`,
-/// `…` → `.`, `▸` → `>`); any remaining non-ASCII character becomes `?`. Data text that is
-/// genuinely Unicode (a user's words) is only folded where the tier promises ASCII chrome.
-pub fn fold_ascii(text: &str) -> String {
-    text.chars()
-        .map(|ch| match ch {
-            '·' => '|',
-            '—' => '-',
-            '…' => '.',
-            '▸' => '>',
-            '●' => '*',
-            '░' => '-',
-            ch if ch.is_ascii() => ch,
-            _ => '?',
-        })
-        .collect()
 }

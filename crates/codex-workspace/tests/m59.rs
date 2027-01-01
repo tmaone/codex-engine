@@ -5,20 +5,20 @@ use std::path::PathBuf;
 
 use codex_graph::env_card::{CardStore, EnvCard, EnvVarDoc, Tier};
 use codex_graph::planes::{ChainState, PlaneSet};
-use codex_tui::app::App;
-use codex_tui::cursor::{
+use codex_workspace::app::App;
+use codex_workspace::cursor::{
     LocationCursor, Notation, is_graph_address, notation_text, parse_notation, resolve_location,
 };
-use codex_tui::glyph_tier::{GlyphTest, GlyphTier};
-use codex_tui::glyphs::GlyphProfile;
-use codex_tui::grammar;
-use codex_tui::keys::{Code, Key, Mods};
-use codex_tui::planview::{
+use codex_workspace::glyph_tier::{GlyphTest, GlyphTier};
+use codex_workspace::glyphs::GlyphProfile;
+use codex_workspace::grammar;
+use codex_workspace::keys::{Code, Key, Mods};
+use codex_workspace::planview::{
     GROUPS, MASK, PlanAction, PlanFocus, PlanView, group_of, is_secret_name, save_staged,
 };
-use codex_tui::theme::hex_to_rgb;
-use codex_tui::theme::{Role, Theme, Themes};
-use codex_tui::viewport::{THREE_PANE_MIN_WIDTH, Viewport};
+use codex_workspace::theme::hex_to_rgb;
+use codex_workspace::theme::{Role, Theme, Themes};
+use codex_workspace::viewport::{THREE_PANE_MIN_WIDTH, Viewport};
 use ratatui::layout::Rect;
 use tempfile::TempDir;
 
@@ -108,7 +108,7 @@ fn cursor_to_var(view: &mut PlanView, name: &str) {
     let index = items
         .iter()
         .position(
-            |item| matches!(item, codex_tui::planview::TreeItem::Var(row) if row.name == name),
+            |item| matches!(item, codex_workspace::planview::TreeItem::Var(row) if row.name == name),
         )
         .unwrap_or_else(|| panic!("no var {name}"));
     view.cursor = index;
@@ -218,7 +218,7 @@ fn editing_a_program_plane_value_stages_and_saves_through_the_gate() {
         .tree_items()
         .iter()
         .position(
-            |item| matches!(item, codex_tui::planview::TreeItem::Var(row) if row.name == "TMPDIR"),
+            |item| matches!(item, codex_workspace::planview::TreeItem::Var(row) if row.name == "TMPDIR"),
         )
         .expect("TMPDIR row");
     // Enter opens the edit modal with the current value
@@ -277,7 +277,7 @@ fn editing_a_program_plane_value_stages_and_saves_through_the_gate() {
     let outside = TempDir::new().expect("outside");
     let outside_config = outside.path().join("config.toml");
     std::fs::write(&outside_config, "[env]\nTMPDIR = \"/old\"\n").expect("write");
-    let staged = codex_tui::planview::StagedPlaneEdit {
+    let staged = codex_workspace::planview::StagedPlaneEdit {
         var: "TMPDIR".to_string(),
         plane: "program".to_string(),
         file: outside_config.clone(),
@@ -299,7 +299,7 @@ fn editing_a_program_plane_value_stages_and_saves_through_the_gate() {
         dir.path().to_path_buf(),
         outside_config.clone(),
     );
-    view2.edit = Some(codex_tui::planview::PlaneEdit {
+    view2.edit = Some(codex_workspace::planview::PlaneEdit {
         var: "TMPDIR".to_string(),
         plane: "program".to_string(),
         file: outside_config.clone(),
@@ -354,7 +354,7 @@ fn an_agents_env_is_one_sidebar_row_and_secrets_stay_masked() {
         .collect();
     assert_eq!(agents.len(), 1, "one row per agent");
     assert_eq!(agents[0].label, "agent:claude");
-    assert_eq!(agents[0].kind, codex_tui::planview::RowKind::Env);
+    assert_eq!(agents[0].kind, codex_workspace::planview::RowKind::Env);
     assert!(!agents[0].read_only);
     assert!(agents[0].vars >= 1);
     assert_eq!(agents[0].detail, "scoped env file");
@@ -418,12 +418,12 @@ fn an_agents_env_is_one_sidebar_row_and_secrets_stay_masked() {
     let items = view.tree_items();
     assert!(matches!(
         items.get(view.cursor),
-        Some(codex_tui::planview::TreeItem::Group { .. })
+        Some(codex_workspace::planview::TreeItem::Group { .. })
     ));
     assert!(
         items.iter().any(|item| matches!(
             item,
-            codex_tui::planview::TreeItem::Group {
+            codex_workspace::planview::TreeItem::Group {
                 name: "path & temp",
                 folded: true,
                 ..
@@ -432,11 +432,11 @@ fn an_agents_env_is_one_sidebar_row_and_secrets_stay_masked() {
         "{tree:?}"
     );
     assert!(!items.iter().any(
-        |item| matches!(item, codex_tui::planview::TreeItem::Var(row) if row.name == "TMPDIR")
+        |item| matches!(item, codex_workspace::planview::TreeItem::Var(row) if row.name == "TMPDIR")
     ));
     let _ = view.handle_key(&key(Code::Char(' '), false));
     assert!(view.tree_items().iter().any(
-        |item| matches!(item, codex_tui::planview::TreeItem::Var(row) if row.name == "TMPDIR")
+        |item| matches!(item, codex_workspace::planview::TreeItem::Var(row) if row.name == "TMPDIR")
     ));
 }
 
@@ -719,7 +719,7 @@ fn the_25_curated_themes_lint_clean_with_a_derived_muted() {
     ] {
         let theme = Theme::builtin(id).unwrap_or_else(|| panic!("{id}"));
         let bg = hex_to_rgb(theme.hex(Role::Bg).expect("bg")).expect("rgb");
-        let luminance = codex_tui::theme::luminance(bg);
+        let luminance = codex_workspace::theme::luminance(bg);
         assert!(
             luminance > 0.5,
             "{id} should be light, luminance {luminance}"
@@ -737,7 +737,7 @@ fn the_three_pane_viewport_and_the_location_cursor_both_notations() {
     let sidebar = sidebar.expect("sidebar");
     let list = list.expect("list");
     let detail = detail.expect("detail");
-    assert_eq!(sidebar.width, codex_tui::viewport::SIDEBAR_WIDTH);
+    assert_eq!(sidebar.width, codex_workspace::viewport::SIDEBAR_WIDTH);
     assert_eq!(sidebar.x, 0);
     assert_eq!(list.x, sidebar.x + sidebar.width + 1);
     assert_eq!(

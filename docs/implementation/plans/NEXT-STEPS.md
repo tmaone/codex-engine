@@ -701,3 +701,30 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   7. the size/cold-start movement (records).
 - Records: D342; exit `tests/ENGINE-SPLIT-EXIT.md`; results `ENGINE-SPLIT-RESULTS.md`; 2-R101 §5
   ORD-195 row updated (partly done + carried). Commit on `main`, not pushed.
+
+## T200 the surfaces on `codex-client` — the workspace front as its own binary, the UI config, the startup program (2027-01-01)
+
+- **One front library.** `codex-client` gained the local graph reader (`graph::host/get/tree`,
+  `display`) and the shared view model (`theme` with a plain `Color`, `palette`, `themes_data`,
+  `fonts`, `session`, `planes`, `views`, `jobs` read model over `jobs.toml`/`job-state.json`), and
+  `state::config_root()`. The CLI's `get`/`tree` and `theme`/`fonts`/`session`/`env` verbs read
+  `codex_client::*`; no surface module imports the workspace crate or `ratatui`.
+- **The workspace is its own binary.** `crates/codex-tui` → `crates/codex-workspace` (bin
+  `codex-workspace`): `codex i`, `codex --interactive` and hidden `codex tui` exec the sibling
+  (`$CODEX_WORKSPACE`; missing → typed `E_WORKSPACE_DOWN` + build hint). `codex-cli` dropped
+  `codex-tui` and `signal-hook`; `cargo tree -p codex-cli -e normal` has no ratatui/crossterm/
+  codex-tui/codex-workspace.
+- **`workspace.toml`** (`~/.config/codex/workspace.toml`): one schema (`codex_workspace::config`),
+  `--init [--force]` writes it fully defaulted, `--show-config` prints the effective values; the
+  keys drive layout, panes, bars, widgets, view, theme (name/glyphs/depth/motion), keymap preset and
+  prompt ghost; unknown/mistyped keys are errors naming the key. **`workspace.codex`** runs at start
+  through the `codex` language front (`--no-startup`, `--verbose`).
+- **Guard + tests**: `crates/codex-cli/tests/surface_guard.rs` (4), `surface_front.rs` (2),
+  `codex-workspace/tests/config_and_startup.rs` (3); `tui_wiring_a.rs` moved to the workspace crate;
+  CI runs the two `cargo tree` guard checks. Help: the surface is `i, tui [options]` (canonical `i`);
+  `cli_help.rs`/`surfaces.rs` updated.
+- **Carried to ORD-200**: the daemon-verb crates still in `codex-cli`'s tree (the verb move + the
+  full `tools/guard/cli-deps.sh`); `codex-workspace` → `codex-graph` → `codex-models` (`domain`
+  only; split `domain` out or feature-gate `ort`).
+- Records: D343; exit `tests/SURFACES-EXIT.md`; results `SURFACES-RESULTS.md`. Commit on `main`,
+  not pushed.

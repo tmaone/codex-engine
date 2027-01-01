@@ -8,24 +8,26 @@ use codex_journal::echo::{EchoGlyphs, EchoInput, render_echo};
 use codex_journal::record::Kind;
 use codex_journal::writer::{SessionMeta, SessionWriter};
 use codex_redact::SecretScrubber;
-use codex_tui::app::App;
-use codex_tui::bars::default_segments;
-use codex_tui::find::Section;
-use codex_tui::glyphs::{BorderFamily, BorderToken, GlyphProfile};
-use codex_tui::hist::HistRing;
-use codex_tui::jobs::JobRow;
-use codex_tui::layout::{PaneKind, SplitDir};
-use codex_tui::metrics::{MetricKind, MetricSet, MetricView, Sample, Sampler, SysSampler, Want};
-use codex_tui::micro::Facts;
-use codex_tui::render_to_text;
-use codex_tui::session::{session_find_items, session_lines};
-use codex_tui::theme::{Theme, Themes};
+use codex_workspace::app::App;
+use codex_workspace::bars::default_segments;
+use codex_workspace::find::Section;
+use codex_workspace::glyphs::{BorderFamily, BorderToken, GlyphProfile};
+use codex_workspace::hist::HistRing;
+use codex_workspace::jobs::JobRow;
+use codex_workspace::layout::{PaneKind, SplitDir};
+use codex_workspace::metrics::{
+    MetricKind, MetricSet, MetricView, Sample, Sampler, SysSampler, Want,
+};
+use codex_workspace::micro::Facts;
+use codex_workspace::render_to_text;
+use codex_workspace::session::{session_find_items, session_lines};
+use codex_workspace::theme::{Theme, Themes};
 use tempfile::TempDir;
 
 fn app_with_ascii() -> App {
     let mut app = App::new();
     app.theme = Themes::catppuccin_mocha().with_ascii_glyphs();
-    app.depth = codex_tui::theme::ColorDepth::Mono;
+    app.depth = codex_workspace::theme::ColorDepth::Mono;
     app
 }
 
@@ -395,7 +397,7 @@ fn find_modal_fourth_section_finds_a_session_from_fish() {
     let items = session_find_items(&cards);
     assert_eq!(items.len(), 2);
     assert!(items.iter().all(|item| item.section == Section::Sessions));
-    let mut modal = codex_tui::FindModal::new();
+    let mut modal = codex_workspace::FindModal::new();
     modal.open();
     for ch in "fish".chars() {
         modal.type_char(ch);
@@ -483,7 +485,7 @@ fn ascii_profile_renders_every_screen() {
         vec!["$ git status".to_string(), "on branch main".to_string()],
     );
     app.prompt.set_input("rip");
-    app.prompt.offer(vec![codex_tui::Candidate::new(
+    app.prompt.offer(vec![codex_workspace::Candidate::new(
         "ripgrep",
         "executable",
         "installed",

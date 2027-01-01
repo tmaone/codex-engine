@@ -177,7 +177,7 @@ pub(crate) fn run(command: &SessionCommand) -> i32 {
                 return 0;
             }
             let scrubber = SecretScrubber::new();
-            for line in codex_tui::session::session_lines(&parsed, &scrubber, 78, *ascii) {
+            for line in codex_client::session::session_lines(&parsed, &scrubber, 78, *ascii) {
                 println!("{line}");
             }
             0

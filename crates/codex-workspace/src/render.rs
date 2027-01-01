@@ -25,12 +25,21 @@ impl App {
         let area = frame.area();
         let profile = self.glyph_profile();
         let bars = self.bars_view();
-        let style_text = Style::default().fg(self.theme.color(Role::Text, self.depth));
-        let style_muted = Style::default().fg(self.theme.color(Role::Muted, self.depth));
-        let style_accent = Style::default().fg(self.theme.color(Role::Accent, self.depth));
-        let style_border = Style::default().fg(self.theme.color(Role::Border, self.depth));
-        let style_focus = Style::default().fg(self.theme.color(Role::BorderFocus, self.depth));
-        let style_warn = Style::default().fg(self.theme.color(Role::Warn, self.depth));
+        let style_text =
+            Style::default().fg(crate::paint::role(&self.theme, Role::Text, self.depth));
+        let style_muted =
+            Style::default().fg(crate::paint::role(&self.theme, Role::Muted, self.depth));
+        let style_accent =
+            Style::default().fg(crate::paint::role(&self.theme, Role::Accent, self.depth));
+        let style_border =
+            Style::default().fg(crate::paint::role(&self.theme, Role::Border, self.depth));
+        let style_focus = Style::default().fg(crate::paint::role(
+            &self.theme,
+            Role::BorderFocus,
+            self.depth,
+        ));
+        let style_warn =
+            Style::default().fg(crate::paint::role(&self.theme, Role::Warn, self.depth));
         self.hits.clear();
 
         // the two bars (they are never covered and never scrimmed: C34)
@@ -571,8 +580,8 @@ impl App {
             _ => style_text,
         };
         let active_style = Style::default()
-            .fg(self.theme.color(Role::Text, self.depth))
-            .bg(self.theme.color(Role::Selection, self.depth))
+            .fg(crate::paint::role(&self.theme, Role::Text, self.depth))
+            .bg(crate::paint::role(&self.theme, Role::Selection, self.depth))
             .add_modifier(Modifier::BOLD);
         let mut spans: Vec<Span<'static>> = Vec::new();
         for (index, tab) in self.strip.tabs(profile).iter().enumerate() {
@@ -764,10 +773,10 @@ fn scrim_region(
                 }
                 ColorDepth::Ansi16 | ColorDepth::Mono => {
                     // the dim set: body text drops to `muted`, borders to `bg`; no palette arithmetic
-                    let text = theme.color(Role::Text, depth);
-                    let muted = theme.color(Role::Muted, depth);
-                    let border = theme.color(Role::Border, depth);
-                    let bg = theme.color(Role::Bg, depth);
+                    let text = crate::paint::role(theme, Role::Text, depth);
+                    let muted = crate::paint::role(theme, Role::Muted, depth);
+                    let border = crate::paint::role(theme, Role::Border, depth);
+                    let bg = crate::paint::role(theme, Role::Bg, depth);
                     if cell.fg == text {
                         cell.fg = muted;
                     } else if cell.fg == border {

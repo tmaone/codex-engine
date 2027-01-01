@@ -2,11 +2,10 @@
 //! variable tree, the chain block (`env.TMPDIR@chain`), the discovery cards (`bin.rg.env`) and
 //! the edit modal that stages an edit and saves it through the write gate.
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use codex_graph::env_card::CardStore;
 use codex_graph::planes::PlaneSet;
-use codex_proto::DataValue;
 
 use crate::keys::{Code, Key, Mods};
 
@@ -63,23 +62,9 @@ pub fn group_of(name: &str) -> &'static str {
     }
 }
 
-/// Whether a variable name is a credential (R103: masked everywhere: view, echo, journal).
-pub fn is_secret_name(name: &str) -> bool {
-    let upper = name.to_ascii_uppercase();
-    upper.ends_with("_TOKEN")
-        || upper.ends_with("_SECRET")
-        || upper.ends_with("_PASSWORD")
-        || upper.ends_with("_PASSWD")
-        || upper.ends_with("_KEY")
-        || upper.ends_with("_API_KEY")
-        || upper.contains("SECRET")
-        || upper == "GITHUB_TOKEN"
-        || upper == "OPENAI_API_KEY"
-        || upper == "AWS_SECRET_ACCESS_KEY"
-}
-
-/// The masked stand-in a secret value shows in the view (R103).
-pub const MASK: &str = "••••••";
+// The plane edit model (`MASK`, `is_secret_name`, `StagedPlaneEdit`, `save_staged`) is shared
+// with the CLI's `env` verb and lives in `codex-client` (ORD-196).
+pub use codex_client::planes::{MASK, StagedPlaneEdit, describe, is_secret_name, save_staged};
 
 /// The sidebar row kind.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -162,24 +147,6 @@ pub struct PlaneEdit {
     pub refusal: Option<String>,
     /// Whether the user confirmed the outside-root write (`Ctrl+Y`).
     pub consent: bool,
-}
-
-/// One staged plane edit: the value and the gate cell (`root.env.<VAR>`).
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct StagedPlaneEdit {
-    /// The variable name.
-    pub var: String,
-    /// The plane.
-    pub plane: String,
-    /// The file to edit.
-    pub file: PathBuf,
-    /// The gate cell inside the file (`root.env.TMPDIR`).
-    pub cell: String,
-    /// The value to write (`(unset)` stages the gate's remove op).
-    pub value: String,
-    /// The value before the edit: the removed word for an unset (the shell adapters remove the
-    /// value's own word), `None` when unknown.
-    pub before: Option<String>,
 }
 
 /// What a key did in the plane view.
@@ -881,55 +848,6 @@ impl PlanView {
             _ => PlanAction::None,
         }
     }
-}
-
-/// Commit the staged plane edits through the write gate (§10.6; M1 gate only): `plan_write` then
-/// `commit_request`. `root` is the allowed tree; `allow_outside` is the consent for a target
-/// outside it (the refusal `E_UNSAFE_PATH` is what asks for it).
-pub fn save_staged(
-    root: &Path,
-    staged: &[StagedPlaneEdit],
-    allow_outside: bool,
-    who: &str,
-) -> Result<Vec<PathBuf>, String> {
-    let mut written = Vec::new();
-    for edit in staged {
-        let cell = codex_proto::parse_path(&edit.cell).map_err(|error| format!("{error:?}"))?;
-        let target = codex_write::WriteTarget::new(edit.file.clone(), cell);
-        let options = codex_write::PlanOptions::new(root).with_allow_outside_state(allow_outside);
-        // `(unset)` stages the gate's remove op (T179 `Op::SetRemove`), not an empty string
-        let unset = edit.value == "(unset)";
-        let (op, value, verb) = if unset {
-            // the gate's remove op takes one string word: the shell adapters remove that word
-            // (the variable's current value), so the unset carries the `before` value
-            (
-                codex_write::Op::SetRemove,
-                DataValue::Str(edit.before.clone().unwrap_or_default()),
-                "unset",
-            )
-        } else {
-            (
-                codex_write::Op::Set,
-                DataValue::Str(edit.value.clone()),
-                "set",
-            )
-        };
-        let plan = codex_write::plan_write(&target, op, &value, &options)
-            .map_err(|error| describe(&error))?;
-        let request = codex_write::CommitRequest::from_plan(&plan, verb);
-        let state =
-            codex_write::StateDir::at(root.join(".codex-state")).map_err(|e| describe(&e))?;
-        let commit_options = codex_write::CommitOptions::new(state, who, 0);
-        codex_write::commit_request(&request, &commit_options).map_err(|error| describe(&error))?;
-        written.push(edit.file.clone());
-    }
-    Ok(written)
-}
-
-/// A one-line description of a gate error: its code and message.
-fn describe(error: &codex_proto::CodexError) -> String {
-    let payload = error.to_payload();
-    format!("{:?}: {}", payload.code, payload.message)
 }
 
 /// Whether a key is a plain key the plane view may take (not an Alt chord and not a Ctrl chord

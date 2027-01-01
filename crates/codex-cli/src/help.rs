@@ -2323,8 +2323,8 @@ pub(crate) const ALT_OLDS: &[&str] = &[
 pub(crate) const SURFACES: &[Surface] = &[
     Surface {
         names: "i, tui",
-        canonical: "tui",
-        args: "[loc]",
+        canonical: "i",
+        args: "[options]",
         about: "The terminal workspace: panes, bars, find",
         default: false,
     },

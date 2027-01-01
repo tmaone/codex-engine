@@ -2,7 +2,7 @@
 //! an offer that never installs silently. Tests use `--stub-root` so nothing touches the user's
 //! fonts directory.
 
-use codex_tui::fonts::{
+use codex_client::fonts::{
     FontInstaller, StubInstaller, TerminalKind, family_count, font_set, install_plan_with_tier,
 };
 

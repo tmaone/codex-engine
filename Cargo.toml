@@ -2,7 +2,7 @@
 resolver = "3"
 members = [
     "crates/codex-journal",
-    "crates/codex-tui",
+    "crates/codex-workspace",
     "crates/codex-proto",
     "crates/codex-graph",
     "crates/codex-cli",

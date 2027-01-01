@@ -12,7 +12,7 @@ USAGE
   codex help [<domain> | all]
 
 SURFACES                                what you come here for
-  i, tui [loc]                the terminal workspace: panes, bars, find
+  i, tui [options]            the terminal workspace: panes, bars, find
   e, eval [expr]              evaluate an expression; no argument opens the REPL   (default)
   s, script <file> [args…]    run a .codex script — or `codex path/to/file[.codex]` directly
   j, session <verb>           the journal of what you did
@@ -209,7 +209,7 @@ fn help_all_lists_every_new_path_including_hidden_tooling() {
     assert!(ok, "{err}");
     assert_eq!(code, 0);
     for needle in [
-        "codex tui",
+        "codex i",
         "codex eval",
         "codex script",
         "codex session",

@@ -361,7 +361,7 @@ fn short_aliases_resolve_to_their_surfaces() {
     let home = tempfile::tempdir().expect("tempdir");
     let path = path_env(home.path(), &home.path().join("bin"));
     for (alias, surface) in [
-        ("i", "tui"),
+        ("i", "workspace"),
         ("e", "eval"),
         ("s", "script"),
         ("j", "session"),

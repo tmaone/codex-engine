@@ -10,7 +10,25 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 use std::time::{Duration, Instant};
 
-use codex_tui::pty::{PtySession, Screen};
+use codex_workspace::pty::{PtySession, Screen};
+
+/// The `codex` front beside this test binary (the test binaries live under
+/// `target/debug/build/<crate>/<hash>/out/`, so walking up finds `target/debug/codex`): the
+/// workspace tests drive the CLI's `codex i`/`codex tui` hand-off end to end and need both
+/// workspace binaries built (`cargo test --workspace`).
+fn codex_bin() -> String {
+    let exe = std::env::current_exe().expect("test exe");
+    for dir in exe.ancestors().skip(1) {
+        let candidate = dir.join("codex");
+        if candidate.is_file() {
+            return candidate.display().to_string();
+        }
+    }
+    panic!(
+        "the codex binary is not built beside {} (run `cargo test --workspace`)",
+        exe.display()
+    );
+}
 use serde_json::Value;
 use tempfile::TempDir;
 
@@ -46,7 +64,7 @@ impl Fixture {
     }
 
     fn command(&self, args: &[&str]) -> Command {
-        let mut command = Command::new(env!("CARGO_BIN_EXE_codex"));
+        let mut command = Command::new(codex_bin());
         command
             .args(args)
             .current_dir(&self.work)
@@ -244,11 +262,7 @@ fn harness_session_records_journal_footer_views_and_store() {
 #[test]
 fn pty_tui_session_is_listed_while_running_and_sigkill_leaves_a_readable_prefix() {
     let fixture = Fixture::new();
-    let script = format!(
-        "{}exec '{}' tui",
-        fixture.shell_env(),
-        env!("CARGO_BIN_EXE_codex")
-    );
+    let script = format!("{}exec '{}' tui", fixture.shell_env(), codex_bin());
     let mut session = PtySession::spawn(&["/bin/sh", "-c", &script], 28, 100).expect("spawn tui");
     let mut screen = Screen::new(28, 100);
     assert!(
@@ -293,11 +307,7 @@ fn pty_tui_session_is_listed_while_running_and_sigkill_leaves_a_readable_prefix(
 
     // SIGKILL mid-session: the file keeps a readable prefix (card, records, no footer)
     let fixture = Fixture::new();
-    let script = format!(
-        "{}exec '{}' tui",
-        fixture.shell_env(),
-        env!("CARGO_BIN_EXE_codex")
-    );
+    let script = format!("{}exec '{}' tui", fixture.shell_env(), codex_bin());
     let mut session = PtySession::spawn(&["/bin/sh", "-c", &script], 28, 100).expect("spawn tui");
     let mut screen = Screen::new(28, 100);
     assert!(

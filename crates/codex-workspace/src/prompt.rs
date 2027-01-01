@@ -44,8 +44,11 @@ pub enum PromptOutcome {
 }
 
 /// The prompt state: typed input, the ghost, the popup and the slot counter.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct Prompt {
+    /// Whether a single strong candidate may be offered as ghost text (`prompt.ghost` in
+    /// `workspace.toml`; ORD-196). The popup is unaffected.
+    pub ghost_enabled: bool,
     /// The typed input.
     pub input: String,
     /// The slot's candidates (the popup list, at most five visible).
@@ -68,6 +71,23 @@ pub struct Prompt {
 
 /// The most candidates the popup shows at once (§14.5: at most five with a `2/5` counter).
 pub const MAX_POPUP: usize = 5;
+
+impl Default for Prompt {
+    fn default() -> Self {
+        Self {
+            ghost_enabled: true,
+            input: String::new(),
+            candidates: Vec::new(),
+            highlighted: None,
+            ghost: None,
+            popup_open: false,
+            popup_evidence: None,
+            slot_index: 0,
+            slot_total: 0,
+            ghost_drawn: false,
+        }
+    }
+}
 
 impl Prompt {
     /// A new empty prompt.
@@ -106,7 +126,8 @@ impl Prompt {
             0 => {}
             1 => {
                 let text = self.candidates[0].text.clone();
-                if let Some(suffix) = text.strip_prefix(self.input.as_str())
+                if self.ghost_enabled
+                    && let Some(suffix) = text.strip_prefix(self.input.as_str())
                     && !suffix.is_empty()
                 {
                     self.ghost = Some(suffix.to_string());

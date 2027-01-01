@@ -33,7 +33,6 @@ mod env_cmd;
 mod eval_cmd;
 mod fn_cmd;
 mod fonts_cmd;
-mod get;
 mod help;
 mod home_cmd;
 mod index_cmd;
@@ -47,7 +46,6 @@ mod net_cmd;
 mod pkg_cmd;
 mod provider_cmd;
 mod recall_cmd;
-mod render;
 mod run;
 mod secret_cmd;
 mod segment;
@@ -56,9 +54,8 @@ mod session_cmd;
 mod slot_cmd;
 mod theme_cmd;
 mod toolchain_cmd;
-mod tree;
-mod tui_cmd;
 mod type_cmd;
+mod workspace_cmd;
 mod write;
 
 use std::io::Write;
@@ -257,6 +254,21 @@ fn prepare(raw: Vec<String>) -> Prep {
         );
         return Prep::Done(ExitCode::from(2));
     }
+    if first == "--interactive" {
+        // `codex --interactive [args…]` is the `i` surface (2-R101 §9.3: the workspace front);
+        // `-i` is not a flag at all (§10.5)
+        let rest = &raw[1..];
+        if rest.first().is_some_and(|t| t == "--help" || t == "-h")
+            && let Some(surface) = help::surface("i")
+            && let Some(text) = help::render_surface_help(surface, on)
+        {
+            print!("{text}");
+            return Prep::Done(ExitCode::SUCCESS);
+        }
+        let mut argv = vec!["codex".to_string(), "i".to_string()];
+        argv.extend(rest.iter().cloned());
+        return Prep::Cli(argv);
+    }
     if let Some(surface) = help::surface(first) {
         let rest = &raw[1..];
         if rest.first().is_some_and(|t| t == "--help" || t == "-h")
@@ -316,7 +328,7 @@ fn main() -> ExitCode {
             } else {
                 let graph = host_graph();
                 let cell = pkg_cmd::normalize_get_cell(&type_cmd::normalize_get_cell(&cell));
-                get::run(&graph, &cell, json, pretty)
+                codex_client::graph::get(&graph, &cell, json, pretty)
             }
         }
         Command::Tree {
@@ -326,7 +338,7 @@ fn main() -> ExitCode {
             pretty,
         } => {
             let graph = host_graph();
-            tree::run(&graph, &cell, depth, json, pretty)
+            codex_client::graph::tree(&graph, &cell, depth, json, pretty)
         }
         Command::Type { arg, json } => type_cmd::run(&arg, json),
         Command::Pkg { command } => pkg_cmd::run(command),
@@ -342,44 +354,7 @@ fn main() -> ExitCode {
         Command::Session { command } => {
             return ExitCode::from(u8::try_from(session_cmd::run(&command)).unwrap_or(1));
         }
-        Command::Tui {
-            triggers,
-            keys,
-            theme_lint,
-            snapshot,
-            theme,
-            preset,
-            widgets,
-            ascii,
-            view,
-            glyph_tier,
-            glyphs_test,
-            planes,
-            cards,
-            harness,
-            bench_frames,
-        } => {
-            return ExitCode::from(
-                u8::try_from(tui_cmd::run(tui_cmd::TuiOptions {
-                    triggers,
-                    keys,
-                    theme_lint,
-                    snapshot,
-                    theme,
-                    preset,
-                    widgets,
-                    ascii,
-                    view,
-                    glyph_tier,
-                    glyphs_test,
-                    planes,
-                    cards,
-                    harness,
-                    bench_frames,
-                }))
-                .unwrap_or(1),
-            );
-        }
+        Command::I { args } => return finish(workspace_cmd::exec(&args)),
         Command::Cd { loc } => ctx_cmd::run_cd(loc.as_deref()),
         Command::Pushd { loc } => ctx_cmd::run_pushd(&loc),
         Command::Popd => ctx_cmd::run_popd(),
@@ -564,7 +539,7 @@ fn finish(result: Result<String, codex_proto::CodexError>) -> ExitCode {
 /// reports the spec's `E_UNBOUND_IDENT` wire code at the CLI boundary while `codex-lang`
 /// remains unchanged. Plain unbound identifiers keep `E_NOT_FOUND` (the prior run tests).
 fn render_cli_error(error: &codex_proto::CodexError) -> String {
-    let rendered = render::render_error(error);
+    let rendered = codex_client::display::render_error(error);
     let payload = error.to_payload();
     for custom in [
         "E_UPGRADE_CHECK",
@@ -572,6 +547,7 @@ fn render_cli_error(error: &codex_proto::CodexError) -> String {
         "E_DAEMON_DOWN",
         "E_PROTOCOL_MISMATCH",
         "E_DAEMON_IO",
+        "E_WORKSPACE_DOWN",
     ] {
         if let Some(rest) = payload.message.strip_prefix(&format!("{custom}: ")) {
             let mut out = format!("{custom}: {rest}\n");

@@ -1,6 +1,6 @@
 [package]
-name = "codex-tui"
-description = "Codex Engine terminal workspace: pane tree, keymap, bars, micro-panes, find modal, themes, prompt ghost, PTY relay (§21; M5.5; ORD-162)"
+name = "codex-workspace"
+description = "Codex Engine workspace front (`codex-workspace`): the terminal workspace — pane tree, keymap, bars, micro-panes, find modal, themes, prompt ghost, PTY relay (§21; M5.5; ORD-162; 2-R101 §9.3; ORD-196)"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,17 +8,26 @@ license.workspace = true
 authors.workspace = true
 repository.workspace = true
 homepage.workspace = true
+readme.workspace = true
 keywords.workspace = true
 categories.workspace = true
 publish.workspace = true
+
+[lib]
+name = "codex_workspace"
+path = "src/lib.rs"
+
+[[bin]]
+name = "codex-workspace"
+path = "src/main.rs"
 
 [lints]
 workspace = true
 
 [dependencies]
+codex-client = { version = "0.1.0-rc.1", path = "../codex-client" }
 codex-proto = { version = "0.1.0-rc.1", path = "../codex-proto" }
 codex-graph = { version = "0.1.0-rc.1", path = "../codex-graph" }
-codex-jobs = { version = "0.1.0-rc.1", path = "../codex-jobs" }
 codex-journal = { version = "0.1.0-rc.1", path = "../codex-journal" }
 codex-redact = { version = "0.1.0-rc.1", path = "../codex-redact" }
 codex-write = { version = "0.1.0-rc.1", path = "../codex-write" }
@@ -30,6 +39,7 @@ vt100 = "0.18"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sysinfo = "0.40"
+toml = "0.8"
 
 [dev-dependencies]
 tempfile = "3"

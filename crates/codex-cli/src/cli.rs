@@ -474,56 +474,12 @@ command run)."
         #[command(subcommand)]
         command: SessionCommand,
     },
-    /// The terminal workspace (M5.5, §21): pane tree, bars, micro-panes, find, themes
-    #[command(visible_alias = "i")]
-    Tui {
-        /// Print the micro-pane rule table and exit
-        #[arg(long)]
-        triggers: bool,
-        /// Print the keymap and segment tables and exit
-        #[arg(long)]
-        keys: bool,
-        /// Check the built-in themes against the WCAG AA/3:1 lint and exit
-        #[arg(long)]
-        theme_lint: bool,
-        /// Draw one frame headlessly at WxH (a TestBackend) and print it
-        #[arg(long, value_name = "WxH")]
-        snapshot: Option<String>,
-        /// Theme name: catppuccin-mocha (default), gruvbox-dark, terminal, mono
-        #[arg(long)]
-        theme: Option<String>,
-        /// Keymap preset: codex (default), tmux, zellij
-        #[arg(long)]
-        preset: Option<String>,
-        /// Widgets to dock in a snapshot: comma-separated (cpu, mem, disk)
-        #[arg(long)]
-        widgets: Option<String>,
-        /// Render with the ASCII glyph/border profile
-        #[arg(long)]
-        ascii: bool,
-        /// Start on this view: work (default), sessions, jobs, metrics, planes
-        #[arg(long)]
-        view: Option<String>,
-        /// The glyph tier: nerd, unicode (default), ascii
-        #[arg(long)]
-        glyph_tier: Option<String>,
-        /// Run `:glyphs test` before the snapshot (switches the tier and shows the table)
-        #[arg(long)]
-        glyphs_test: bool,
-        /// Load a plane set fixture (JSON) for the planes view
-        #[arg(long)]
-        planes: Option<std::path::PathBuf>,
-        /// Discovery cards directory (JSON cards) for the planes view
-        #[arg(long)]
-        cards: Option<std::path::PathBuf>,
-        /// Run the documented headless harness on the live workspace: `keys:<text>; tick:<ms>;
-        /// cmd:<line>` (prints the final frame; journals into the session root)
-        #[arg(long, value_name = "SCRIPT")]
-        harness: Option<String>,
-        /// Measure the frame budget: render N frames of the wired workspace (size from
-        /// --snapshot WxH, default 120x40) and print avg/p95/max ms
-        #[arg(long, value_name = "N")]
-        bench_frames: Option<u32>,
+    /// The workspace front: panes, bars, graphs, find, themes (execs `codex-workspace`; §21)
+    #[command(alias = "tui")]
+    I {
+        /// Arguments for `codex-workspace` (`--snapshot 90x24`, `--theme …`, `--init`, …)
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
     },
 }
 

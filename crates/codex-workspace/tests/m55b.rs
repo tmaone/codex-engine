@@ -4,27 +4,27 @@
 
 use std::time::{Duration, Instant};
 
-use codex_tui::app::App;
-use codex_tui::depth::{Depth, Gradient, GradientDir, JOB_ALPHA, Layer, scrim_colors};
-use codex_tui::fonts::{
+use codex_workspace::app::App;
+use codex_workspace::depth::{Depth, Gradient, GradientDir, JOB_ALPHA, Layer, scrim_colors};
+use codex_workspace::fonts::{
     CANDIDATES, FontInstaller, SYMBOLS_FACE, StubInstaller, TerminalKind, family_count, font_set,
     install_plan,
 };
-use codex_tui::glyph_tier::{
+use codex_workspace::glyph_tier::{
     GlyphTier, Noun, WIDTH_PROBE_REQUEST, parse_cpr, probe_table, probe_width,
 };
-use codex_tui::glyphs::GlyphProfile;
-use codex_tui::layout::{PaneKind, SplitDir};
-use codex_tui::mouse::{
+use codex_workspace::glyphs::GlyphProfile;
+use codex_workspace::layout::{PaneKind, SplitDir};
+use codex_workspace::mouse::{
     ClickTracker, HitList, MOUSE_DISABLE, MOUSE_ENABLE, MouseButton, MouseEvent, MouseKind,
     MouseMode, parse_sgr,
 };
-use codex_tui::palette::{
+use codex_workspace::palette::{
     TerminalPalette, blend_hex, delta_e, parse_osc_color, parse_osc_replies, theme_from_palette,
     theme_from_terminal,
 };
-use codex_tui::theme::{ColorDepth, Role, Theme, Themes};
-use codex_tui::views::{ViewId, ViewStrip};
+use codex_workspace::theme::{ColorDepth, Role, Theme, Themes};
+use codex_workspace::views::{ViewId, ViewStrip};
 use ratatui::Terminal;
 use ratatui::backend::TestBackend;
 use ratatui::buffer::Buffer;
@@ -89,8 +89,11 @@ fn a_modal_visibly_dims_the_grid_but_not_the_bars() {
     let (mut app, _pane) = app_with_native_body();
     let before = render(&mut app, 100, 30);
     // the find modal covers the centre 80% x 80% of the screen; pick grid text outside it
-    let modal_rect = codex_tui::render::centered(ratatui::layout::Rect::new(0, 0, 100, 30), 80, 24);
-    let text_color = Themes::catppuccin_mocha().color(Role::Text, ColorDepth::TrueColor);
+    let modal_rect =
+        codex_workspace::render::centered(ratatui::layout::Rect::new(0, 0, 100, 30), 80, 24);
+    let text_color = codex_workspace::paint::of(
+        Themes::catppuccin_mocha().color(Role::Text, ColorDepth::TrueColor),
+    );
     let mut grid_pos = None;
     for y in 1..29u16 {
         for x in 0..100u16 {
@@ -208,7 +211,7 @@ fn foreground_job_dims_the_grid_after_100ms_and_a_background_job_dims_nothing() 
     let restored = render(&mut app, 100, 30);
     let fg_restored = restored.cell(pos).expect("cell").fg;
     assert_ne!(fg_restored, fg_late);
-    let text_color = theme.color(Role::Text, ColorDepth::TrueColor);
+    let text_color = codex_workspace::paint::of(theme.color(Role::Text, ColorDepth::TrueColor));
     assert_eq!(
         fg_restored, text_color,
         "restored to the theme's text colour"
@@ -357,14 +360,16 @@ fn click_raises_a_floating_job_pane_and_keys_have_parity() {
     let _ = buffer;
     let text = buffer_text(&render(&mut app, 100, 30));
     assert_eq!(text.matches("job a").count(), 1, "float title drawn once");
-    let alt = codex_tui::keys::Mods {
+    let alt = codex_workspace::keys::Mods {
         ctrl: false,
         alt: true,
         shift: false,
     };
     for digit in 1..=5u8 {
-        let key =
-            codex_tui::keys::Key::with(codex_tui::keys::Code::Char((b'0' + digit) as char), alt);
+        let key = codex_workspace::keys::Key::with(
+            codex_workspace::keys::Code::Char((b'0' + digit) as char),
+            alt,
+        );
         let _ = app.handle_key(key, now);
         assert_eq!(
             app.strip.active,
@@ -372,9 +377,9 @@ fn click_raises_a_floating_job_pane_and_keys_have_parity() {
         );
     }
     assert_eq!(app.strip.active, ViewId::Planes);
-    let btab = codex_tui::keys::Key::with(
-        codex_tui::keys::Code::BackTab,
-        codex_tui::keys::Mods {
+    let btab = codex_workspace::keys::Key::with(
+        codex_workspace::keys::Code::BackTab,
+        codex_workspace::keys::Mods {
             ctrl: true,
             alt: false,
             shift: true,
@@ -442,7 +447,7 @@ fn glyphs_test_switches_the_tier_and_answers_settle_it() {
     assert!(text.contains("ascii"));
     // answering "boxes" steps down: ascii stays, the table closes
     let chosen = app
-        .handle_key(codex_tui::keys::Key::ch('a'), Instant::now())
+        .handle_key(codex_workspace::keys::Key::ch('a'), Instant::now())
         .len();
     assert_eq!(chosen, 0);
     assert!(app.glyph_test.is_none());
@@ -456,7 +461,7 @@ fn glyphs_test_switches_the_tier_and_answers_settle_it() {
             .iter()
             .any(|row| row.meaning == "folder" && row.glyph == "\u{f07b}")
     );
-    let _ = app.handle_key(codex_tui::keys::Key::ch('i'), Instant::now());
+    let _ = app.handle_key(codex_workspace::keys::Key::ch('i'), Instant::now());
     assert_eq!(
         app.glyph_tier,
         GlyphTier::Nerd,
@@ -471,7 +476,7 @@ fn glyphs_test_switches_the_tier_and_answers_settle_it() {
     let _ = app.run_command(":glyphs test").expect("test");
     assert_eq!(app.glyph_tier, GlyphTier::Ascii);
     let _ = app.handle_key(
-        codex_tui::keys::Key::with(codex_tui::keys::Code::Esc, Default::default()),
+        codex_workspace::keys::Key::with(codex_workspace::keys::Code::Esc, Default::default()),
         Instant::now(),
     );
     assert_eq!(
@@ -482,7 +487,7 @@ fn glyphs_test_switches_the_tier_and_answers_settle_it() {
     // the prompt route: typing `:glyphs test` and pressing Enter runs the command (no Submit effect)
     app.prompt.set_input(":glyphs test");
     let effects = app.handle_key(
-        codex_tui::keys::Key::with(codex_tui::keys::Code::Enter, Default::default()),
+        codex_workspace::keys::Key::with(codex_workspace::keys::Code::Enter, Default::default()),
         Instant::now(),
     );
     assert!(
@@ -583,7 +588,7 @@ fn theme_terminal_matches_a_kitty_and_an_iterm2_session() {
     assert_eq!(theme.hex(Role::Text), Some("#dddddd"));
     // the accent derives from ANSI 4 and passes AA (clamped from #0000cc toward white)
     let accent = theme.hex(Role::Accent).expect("accent");
-    let ratio = codex_tui::theme::contrast_ratio(hex_rgb(accent), hex_rgb("#111111"));
+    let ratio = codex_workspace::theme::contrast_ratio(hex_rgb(accent), hex_rgb("#111111"));
     assert!(ratio >= 4.5, "accent contrast {ratio}");
     assert!(
         theme.lint().is_empty(),
@@ -620,7 +625,7 @@ fn theme_terminal_matches_a_kitty_and_an_iterm2_session() {
     assert_eq!(
         iterm.hex(Role::Ok),
         Some(
-            codex_tui::palette::clamp_against("#859900", &["#002b36", panel.as_str()], 4.5)
+            codex_workspace::palette::clamp_against("#859900", &["#002b36", panel.as_str()], 4.5)
                 .expect("clamp")
                 .as_str()
         )
@@ -691,9 +696,12 @@ fn wcag_check_passes_for_every_builtin_and_the_six_curated_are_present() {
     let nord = Theme::builtin("nord").expect("nord");
     assert_eq!(
         nord.color(Role::Text, ColorDepth::Ansi16),
-        Color::Indexed(15)
+        codex_workspace::theme::Color::Indexed(15)
     );
-    assert_eq!(nord.color(Role::Bg, ColorDepth::Mono), Color::Reset);
+    assert_eq!(
+        nord.color(Role::Bg, ColorDepth::Mono),
+        codex_workspace::theme::Color::Reset
+    );
     // `:theme <name>` switches live
     let mut app = App::new();
     assert_eq!(
