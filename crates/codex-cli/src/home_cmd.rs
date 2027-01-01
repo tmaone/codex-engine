@@ -63,39 +63,31 @@ fn mount_view(set: &str, peer: &str, peer_node: &str, peer_addr: &str) -> JsonVa
             ),
         });
     };
-    let plan = mount_cmd::plan_for(
+    let plan = mount_cmd::plan_for(&mount_cmd::MountRequest {
         platform,
         driver,
-        peer,
-        peer_node,
-        peer_addr,
-        "",
-        &mountpoint,
-    );
-    let helper = plan.argv.first().cloned().unwrap_or_default();
-    let outcome = std::process::Command::new(&helper)
-        .args(&plan.argv[1..])
-        .status();
+        alias: peer,
+        node: peer_node,
+        addr: peer_addr,
+        share: set,
+        prefix: "",
+        mountpoint: &mountpoint,
+        read_only: false,
+    });
+    let state_dir = codex_netnode::state::default_state_dir();
     let mut record = plan.to_json();
-    match outcome {
-        Ok(status) if status.success() => {
+    match mount_cmd::mount_via_plan(&plan, &state_dir, set, &mountpoint) {
+        Ok((_, pid)) => {
             record["state"] = json!("mounted");
             record["typed"] = JsonValue::Null;
-            record["message"] = json!(format!("mounted at {mountpoint} ({driver})"));
+            record["pid"] = json!(pid);
+            record["message"] = json!(format!("mounted at {mountpoint} ({driver}, pid {pid})"));
         }
-        Ok(status) => {
+        Err(message) => {
             record["state"] = json!("helper-failed");
             record["typed"] = json!("E_MOUNT_HELPER");
             record["message"] = json!(format!(
-                "the {driver} helper `{helper}` exited {:?}: the restored paths are the address layer and still work",
-                status.code()
-            ));
-        }
-        Err(error) => {
-            record["state"] = json!("helper-unavailable");
-            record["typed"] = json!("E_MOUNT_HELPER");
-            record["message"] = json!(format!(
-                "the {driver} helper `{helper}` could not be started ({error}): the restored paths are the address layer and still work"
+                "the {driver} mount failed ({message}): the restored paths are the address layer and still work"
             ));
         }
     }
@@ -111,6 +103,26 @@ pub(crate) fn run_attach(
     json: bool,
 ) -> Result<String, CodexError> {
     let state_dir = default_state_dir();
+    let path = attach_path(&state_dir, set);
+    // an earlier attachment's view is replaced by this one: unmount it first so the mountpoint is
+    // free and nothing is left mounted behind the new record
+    if path.is_file() {
+        let previous: JsonValue = std::fs::read_to_string(&path)
+            .ok()
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .unwrap_or_else(|| json!({}));
+        let previous_mount = &previous["mount"];
+        let mountpoint = previous_mount["mountpoint"].as_str().unwrap_or("");
+        if !mountpoint.is_empty()
+            && (previous_mount["state"].as_str() == Some("mounted")
+                || mount_cmd::is_mounted(mountpoint))
+        {
+            let pid = previous_mount["pid"]
+                .as_u64()
+                .and_then(|pid| u32::try_from(pid).ok());
+            mount_cmd::unmount_mountpoint(&state_dir, pid, mountpoint);
+        }
+    }
     let mut record = crate::net_cmd::restore_workspace_set(&state_dir, set, from, only_paths)?;
     let mount = if no_mount {
         json!({"state": "skipped", "typed": JsonValue::Null, "message": "`--no-mount`: restored only"})
@@ -321,15 +333,11 @@ pub(crate) fn run_detach(set: &str, json: bool) -> Result<String, CodexError> {
     let mount = &record["mount"];
     let mounted = mount["state"].as_str() == Some("mounted");
     let mountpoint = mount["mountpoint"].as_str().unwrap_or("").to_string();
-    if mounted && !mountpoint.is_empty() {
-        let platform = mount["platform"].as_str().unwrap_or("macos");
-        let argv: Vec<&str> = match platform {
-            "linux" => vec!["fusermount3", "-u", mountpoint.as_str()],
-            _ => vec!["umount", mountpoint.as_str()],
-        };
-        let _ = std::process::Command::new(argv[0])
-            .args(&argv[1..])
-            .status();
+    let pid = mount["pid"]
+        .as_u64()
+        .and_then(|pid| u32::try_from(pid).ok());
+    if !mountpoint.is_empty() && (mounted || mount_cmd::is_mounted(&mountpoint)) {
+        mount_cmd::unmount_mountpoint(&state_dir, pid, &mountpoint);
     }
     std::fs::remove_file(&path).map_err(|error| validation(error.to_string()))?;
     let value = json!({

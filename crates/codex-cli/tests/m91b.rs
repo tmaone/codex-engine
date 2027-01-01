@@ -505,33 +505,41 @@ fn home_attach_status_detach_over_a_workspace_set_with_the_mount_gap_typed() {
         !bob.home.join("outside.txt").exists(),
         "a path outside the set is never restored"
     );
-    // the mount view: a host with no driver records the typed capability gap, never a silent no-op
+    // the mount view: with a driver installed (FUSE-T on this host) the view is a real mount at
+    // the host's mountpoint; without one (CI) the typed capability gap is recorded, never a
+    // silent no-op
     let mount = &attached["mount"];
     let state = mount["state"].as_str().unwrap_or("");
-    assert_ne!(
-        state, "mounted",
-        "no mount driver is installed in CI: {mount}"
-    );
     assert!(
         !mount["message"].as_str().unwrap_or("").is_empty(),
         "{mount}"
     );
-    if state == "driver-absent" {
-        assert_eq!(mount["typed"], "E_MOUNT_NO_DRIVER", "{mount}");
+    if state == "mounted" {
+        assert!(mount["driver"].is_string(), "{mount}");
+        let mountpoint = mount["mountpoint"].as_str().expect("mountpoint");
         assert!(
-            mount["candidates"]
-                .as_array()
-                .map(|items| !items.is_empty())
-                .unwrap_or(false),
-            "the gap names the driver candidates: {mount}"
+            std::path::Path::new(mountpoint).is_dir(),
+            "the mountpoint exists: {mount}"
         );
-        assert!(
-            mount["message"]
-                .as_str()
-                .unwrap_or("")
-                .contains("address layer"),
-            "the gap names the address layer that still works: {mount}"
-        );
+    } else {
+        assert_ne!(state, "mounted");
+        if state == "driver-absent" {
+            assert_eq!(mount["typed"], "E_MOUNT_NO_DRIVER", "{mount}");
+            assert!(
+                mount["candidates"]
+                    .as_array()
+                    .map(|items| !items.is_empty())
+                    .unwrap_or(false),
+                "the gap names the driver candidates: {mount}"
+            );
+            assert!(
+                mount["message"]
+                    .as_str()
+                    .unwrap_or("")
+                    .contains("address layer"),
+                "the gap names the address layer that still works: {mount}"
+            );
+        }
     }
 
     // status: the mount state, the replicas, the policy verdict
@@ -566,6 +574,19 @@ fn home_attach_status_detach_over_a_workspace_set_with_the_mount_gap_typed() {
     let detached = bob.json(&["home", "detach", "work", "--json"]);
     assert_eq!(detached["detached"], true, "{detached}");
     assert_eq!(detached["files_kept"], 2);
+    if let Some(mountpoint) = mount["mountpoint"].as_str() {
+        let text = String::from_utf8_lossy(
+            &std::process::Command::new("/sbin/mount")
+                .output()
+                .map(|output| output.stdout)
+                .unwrap_or_default(),
+        )
+        .to_string();
+        assert!(
+            !text.contains(&format!(" on {mountpoint} ")),
+            "detach unmounted the view at {mountpoint}"
+        );
+    }
     assert!(
         read(&bob.home, "notes/todo.md") == b"- ship the network\n",
         "detach keeps the restored files"
@@ -607,6 +628,9 @@ fn home_attach_status_detach_over_a_workspace_set_with_the_mount_gap_typed() {
             .contains("policy violation"),
         "{violated}"
     );
+
+    // end the attached view (a real mount when a driver is installed) before the temp tree goes
+    let _ = bob.run(&["home", "detach", "work", "--json"]);
 
     for child in children {
         stop(child);

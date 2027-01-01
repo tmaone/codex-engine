@@ -1,0 +1,23 @@
+[package]
+name = "codex-vfs"
+description = "The transport-neutral filesystem core: the Volume trait (getattr, lookup, readdir, read, write, create, unlink, mkdir, rmdir, rename, truncate, statfs, xattr) and the ShareSource that serves a netnode share through the grant gate and audit (2-R100 §13; ORD-190 T194)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-netnode = { version = "0.1.0-rc.1", path = "../codex-netnode" }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"

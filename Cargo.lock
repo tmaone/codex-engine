@@ -1344,6 +1344,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-mount-fuse"
+version = "0.1.0-rc.1"
+dependencies = [
+ "cc",
+ "codex-netnode",
+ "codex-vfs",
+ "serde_json",
+]
+
+[[package]]
 name = "codex-net"
 version = "0.1.0-rc.1"
 dependencies = [
@@ -1470,6 +1480,15 @@ dependencies = [
  "sysinfo",
  "tempfile",
  "vt100",
+]
+
+[[package]]
+name = "codex-vfs"
+version = "0.1.0-rc.1"
+dependencies = [
+ "codex-netnode",
+ "serde_json",
+ "tempfile",
 ]
 
 [[package]]

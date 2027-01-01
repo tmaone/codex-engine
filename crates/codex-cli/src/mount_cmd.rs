@@ -124,28 +124,50 @@ impl MountPlan {
     }
 }
 
+/// One mount request: what to mount, from where, and the options.
+#[derive(Debug, Clone)]
+pub(crate) struct MountRequest<'a> {
+    pub(crate) platform: &'a str,
+    pub(crate) driver: &'a str,
+    pub(crate) alias: &'a str,
+    pub(crate) node: &'a str,
+    pub(crate) addr: &'a str,
+    pub(crate) share: &'a str,
+    pub(crate) prefix: &'a str,
+    pub(crate) mountpoint: &'a str,
+    pub(crate) read_only: bool,
+}
+
 /// The pure mount plan (argv + options) for a platform and driver.
-pub(crate) fn plan_for(
-    platform: &str,
-    driver: &str,
-    alias: &str,
-    node: &str,
-    addr: &str,
-    prefix: &str,
-    mountpoint: &str,
-) -> MountPlan {
-    let server_args: Vec<String> = vec![
+pub(crate) fn plan_for(request: &MountRequest<'_>) -> MountPlan {
+    let MountRequest {
+        platform,
+        driver,
+        alias,
+        node,
+        addr,
+        share,
+        prefix,
+        mountpoint,
+        read_only,
+    } = *request;
+    let mut server_args: Vec<String> = vec![
         "--alias".to_string(),
         alias.to_string(),
         "--node".to_string(),
         node.to_string(),
         "--addr".to_string(),
         addr.to_string(),
+        "--share".to_string(),
+        share.to_string(),
         "--prefix".to_string(),
         prefix.to_string(),
         "--mountpoint".to_string(),
         mountpoint.to_string(),
     ];
+    if read_only {
+        server_args.push("--ro".to_string());
+    }
     let mut argv = Vec::new();
     match driver {
         "fskit" => {
@@ -186,7 +208,6 @@ pub(crate) fn plan_for(
         options,
     }
 }
-
 fn mount_root() -> PathBuf {
     std::env::var_os("HOME")
         .filter(|value| !value.is_empty())
@@ -225,10 +246,225 @@ fn split_target(target: &str) -> (String, String) {
     }
 }
 
-/// `codex mount <alias>[:<prefix>] [<mountpoint>]` / `--list` / `--plan`.
+/// The helper binary: a sibling of this executable first (a cargo build puts `codex` and
+/// `codex-mount-fuse` in the same directory), else the name on PATH.
+pub(crate) fn helper_binary(name: &str) -> String {
+    if let Ok(current) = std::env::current_exe()
+        && let Some(dir) = current.parent()
+    {
+        let sibling = dir.join(name);
+        if sibling.is_file() {
+            return sibling.to_string_lossy().to_string();
+        }
+    }
+    name.to_string()
+}
+
+/// Whether `mountpoint` currently appears in the host's mount table (the table shows resolved
+/// paths: on macOS `/var` is `/private/var`, so both forms are checked).
+pub(crate) fn is_mounted(mountpoint: &str) -> bool {
+    let binary = if Path::new("/sbin/mount").is_file() {
+        "/sbin/mount"
+    } else {
+        "mount"
+    };
+    let Ok(output) = std::process::Command::new(binary).output() else {
+        return false;
+    };
+    let text = String::from_utf8_lossy(&output.stdout);
+    let resolved = std::fs::canonicalize(mountpoint)
+        .map(|path| path.to_string_lossy().to_string())
+        .unwrap_or_else(|_| mountpoint.to_string());
+    text.lines().any(|line| {
+        line.contains(&format!(" on {mountpoint} ")) || line.contains(&format!(" on {resolved} "))
+    })
+}
+
+/// Why the last mount attempt failed: the tail of the helper's log, or the exit status.
+fn helper_log_tail(state_dir: &Path, alias: &str) -> String {
+    let path = state_dir.join("mounts").join(format!("{alias}.log"));
+    std::fs::read_to_string(&path)
+        .unwrap_or_default()
+        .lines()
+        .rev()
+        .take(6)
+        .collect::<Vec<_>>()
+        .into_iter()
+        .rev()
+        .collect::<Vec<_>>()
+        .join(" | ")
+}
+
+/// A live mount: the helper runs in the background (its death is the unmount), the mount table is
+/// polled until the mountpoint appears, and the helper's pid is recorded so `codex unmount` can
+/// end it.
+pub(crate) struct LiveMount {
+    pub pid: u32,
+    pub log: PathBuf,
+}
+
+pub(crate) fn spawn_mount(
+    plan: &MountPlan,
+    state_dir: &Path,
+    mountpoint: &str,
+) -> Result<LiveMount, String> {
+    if is_mounted(mountpoint) {
+        return Err(format!("`{mountpoint}` is already mounted"));
+    }
+    let log_dir = state_dir.join("mounts");
+    std::fs::create_dir_all(&log_dir).map_err(|error| error.to_string())?;
+    let log = log_dir.join(format!("{}.log", plan.alias));
+    let log_file = std::fs::File::create(&log).map_err(|error| error.to_string())?;
+    let log_err = log_file.try_clone().map_err(|error| error.to_string())?;
+    let mut helper = plan.argv.first().cloned().unwrap_or_default();
+    if !Path::new(&helper).is_absolute() {
+        helper = helper_binary(&helper);
+    }
+    let child = std::process::Command::new(&helper)
+        .args(&plan.argv[1..])
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::from(log_file))
+        .stderr(std::process::Stdio::from(log_err))
+        .spawn()
+        .map_err(|error| {
+            format!(
+                "the {} helper `{helper}` could not be started ({error})",
+                plan.driver
+            )
+        })?;
+    let pid = child.id();
+    // the child is detached: it must outlive this command (its death is the unmount)
+    std::mem::forget(child);
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(15);
+    while std::time::Instant::now() < deadline {
+        if is_mounted(mountpoint) {
+            return Ok(LiveMount { pid, log });
+        }
+        std::thread::sleep(std::time::Duration::from_millis(100));
+    }
+    // the helper died or the mount never appeared: report its log tail
+    Err(format!(
+        "the {} helper did not mount `{mountpoint}` within 15 s (pid {pid}); helper log: {}",
+        plan.driver,
+        helper_log_tail(state_dir, &plan.alias)
+    ))
+}
+
+/// End a live mount: the helper's death unmounts (FUSE-T unmounts when the process dies); if the
+/// mount table still shows the mountpoint after the wait, `umount` is the fallback.
+pub(crate) fn end_mount(state_dir: &Path, pid: Option<u32>, mountpoint: &str) {
+    if let Some(pid) = pid {
+        let kill = if Path::new("/bin/kill").is_file() {
+            "/bin/kill"
+        } else {
+            "kill"
+        };
+        let _ = std::process::Command::new(kill)
+            .args(["-TERM", &pid.to_string()])
+            .status();
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+        while std::time::Instant::now() < deadline && is_mounted(mountpoint) {
+            std::thread::sleep(std::time::Duration::from_millis(100));
+        }
+        if is_mounted(mountpoint) {
+            // a wedged helper is killed outright: FUSE-T unmounts when the process dies
+            let _ = std::process::Command::new(kill)
+                .args(["-KILL", &pid.to_string()])
+                .status();
+            let deadline = std::time::Instant::now() + std::time::Duration::from_secs(3);
+            while std::time::Instant::now() < deadline && is_mounted(mountpoint) {
+                std::thread::sleep(std::time::Duration::from_millis(100));
+            }
+        }
+    }
+    if is_mounted(mountpoint) {
+        let _ = std::process::Command::new("umount")
+            .arg(mountpoint)
+            .status();
+    }
+    let _ = state_dir;
+}
+
+/// Mount a plan that is already made: create the mountpoint when needed, start the helper in the
+/// background, wait for the mount table to show it, and record it in the mount registry. Returns
+/// the record and the helper pid. Shared by `codex mount` and `codex home attach`.
+pub(crate) fn mount_via_plan(
+    plan: &MountPlan,
+    state_dir: &Path,
+    share: &str,
+    mountpoint: &str,
+) -> Result<(JsonValue, u32), String> {
+    if !Path::new(mountpoint).is_dir() {
+        std::fs::create_dir_all(mountpoint)
+            .map_err(|error| format!("cannot create the mountpoint `{mountpoint}`: {error}"))?;
+    }
+    let live = spawn_mount(plan, state_dir, mountpoint)?;
+    let mut mounts = load_registry(state_dir);
+    mounts.retain(|mount| mount["mountpoint"].as_str() != Some(mountpoint));
+    let mut record = plan.to_json();
+    record["share"] = json!(share);
+    record["mounted"] = json!(true);
+    record["at"] = json!(now());
+    record["pid"] = json!(live.pid);
+    record["log"] = json!(live.log.to_string_lossy());
+    mounts.push(record.clone());
+    save_registry(state_dir, &mounts).map_err(|error| format!("{error:?}"))?;
+    Ok((record, live.pid))
+}
+
+/// End the mount at `mountpoint` (helper TERM → KILL → `umount` fallback) and drop its row from
+/// the mount registry. Used by `codex unmount`, `codex home detach` and by `codex home attach`
+/// when it replaces an earlier attachment. Returns whether the mountpoint is still mounted.
+pub(crate) fn unmount_mountpoint(state_dir: &Path, pid: Option<u32>, mountpoint: &str) -> bool {
+    if pid.is_some() || is_mounted(mountpoint) {
+        end_mount(state_dir, pid, mountpoint);
+    }
+    let mut mounts = load_registry(state_dir);
+    let before = mounts.len();
+    mounts.retain(|mount| mount["mountpoint"].as_str() != Some(mountpoint));
+    if mounts.len() != before {
+        let _ = save_registry(state_dir, &mounts);
+    }
+    is_mounted(mountpoint)
+}
+
+fn status_json(state_dir: &Path) -> JsonValue {
+    let platform = platform();
+    let driver = host_driver();
+    let mounts: Vec<JsonValue> = load_registry(state_dir)
+        .into_iter()
+        .map(|mount| {
+            let mountpoint = mount["mountpoint"].as_str().unwrap_or("").to_string();
+            let live = is_mounted(&mountpoint);
+            json!({
+                "alias": mount["alias"],
+                "mountpoint": mountpoint,
+                "driver": mount["driver"],
+                "share": mount["share"],
+                "pid": mount["pid"],
+                "mounted_now": live,
+            })
+        })
+        .collect();
+    let mounted_now = mounts
+        .iter()
+        .any(|mount| mount["mounted_now"].as_bool().unwrap_or(false));
+    json!({
+        "platform": platform,
+        "driver": driver,
+        "candidates": candidates(platform),
+        "mounted": mounted_now,
+        "mounts": mounts,
+    })
+}
+
+/// `codex mount <alias>[:<prefix>] [--mountpoint <dir>] [--share <name>] [--ro]` / `--list` /
+/// `--plan` / `status`.
 pub(crate) fn run_mount(
     target: Option<String>,
     mountpoint: Option<String>,
+    share: Option<String>,
+    read_only: bool,
     list: bool,
     plan_only: bool,
     json_output: bool,
@@ -248,7 +484,7 @@ pub(crate) fn run_mount(
         let mut out = String::new();
         for mount in mounts {
             out.push_str(&format!(
-                "{}  {}  alias={} node={} prefix={} driver={} mounted={}\n",
+                "{}  {}  alias={} node={} prefix={} driver={} mounted={} mounted_now={}\n",
                 mount["mountpoint"].as_str().unwrap_or(""),
                 mount["platform"].as_str().unwrap_or(""),
                 mount["alias"].as_str().unwrap_or(""),
@@ -256,6 +492,39 @@ pub(crate) fn run_mount(
                 mount["prefix"].as_str().unwrap_or(""),
                 mount["driver"].as_str().unwrap_or(""),
                 mount["mounted"].as_bool().unwrap_or(false),
+                is_mounted(mount["mountpoint"].as_str().unwrap_or("")),
+            ));
+        }
+        return Ok(out);
+    }
+    if target.as_deref() == Some("status") && mountpoint.is_none() {
+        let status = status_json(&state_dir);
+        if json_output {
+            return Ok(format!(
+                "{}\n",
+                serde_json::to_string_pretty(&status).unwrap_or_default()
+            ));
+        }
+        let mut out = String::new();
+        out.push_str(&format!(
+            "platform: {}  driver: {}  candidates: {}\n",
+            status["platform"].as_str().unwrap_or(""),
+            status["driver"].as_str().unwrap_or("absent"),
+            candidates(status["platform"].as_str().unwrap_or("")).join(", ")
+        ));
+        out.push_str(&format!(
+            "mounted: {}\n",
+            status["mounted"].as_bool().unwrap_or(false)
+        ));
+        for mount in status["mounts"].as_array().into_iter().flatten() {
+            out.push_str(&format!(
+                "  {}  alias={} driver={} share={} pid={} live={}\n",
+                mount["mountpoint"].as_str().unwrap_or(""),
+                mount["alias"].as_str().unwrap_or(""),
+                mount["driver"].as_str().unwrap_or(""),
+                mount["share"].as_str().unwrap_or(""),
+                mount["pid"],
+                mount["mounted_now"].as_bool().unwrap_or(false),
             ));
         }
         return Ok(out);
@@ -281,6 +550,7 @@ pub(crate) fn run_mount(
             .to_string_lossy()
             .to_string()
     });
+    let share = share.unwrap_or_else(|| entry.alias.clone());
     let address_layer = format!(
         "node.{}.{}",
         entry.alias,
@@ -292,6 +562,7 @@ pub(crate) fn run_mount(
                 "alias": entry.alias,
                 "node": entry.node,
                 "addr": entry.addr,
+                "share": share,
                 "prefix": prefix,
                 "mountpoint": mountpoint,
                 "platform": platform,
@@ -306,48 +577,33 @@ pub(crate) fn run_mount(
             ));
         }
         return Err(validation(format!(
-            "no mount driver is installed on this host ({} candidates {} are absent): the mount is an optimisation — the address layer still works (`{address_layer}` reads through the gate); install FUSE-T or the FSKit helper to mount",
-            platform,
+            "E_MOUNT_NO_DRIVER: no mount driver is installed on this host ({platform}: candidates {} are absent): the mount is an optimisation — the address layer still works (`{address_layer}` reads through the gate); install FUSE-T or the FSKit helper to mount",
             candidates(platform).join(", ")
         )));
     };
-    let mounted_plan = plan_for(
+    let mounted_plan = plan_for(&MountRequest {
         platform,
         driver,
-        &entry.alias,
-        &entry.node,
-        &entry.addr,
-        &prefix,
-        &mountpoint,
-    );
+        alias: &entry.alias,
+        node: &entry.node,
+        addr: &entry.addr,
+        share: &share,
+        prefix: &prefix,
+        mountpoint: &mountpoint,
+        read_only,
+    });
     if plan_only {
         return Ok(format!(
             "{}\n",
             serde_json::to_string_pretty(&mounted_plan.to_json()).unwrap_or_default()
         ));
     }
-    // Live mount: run the helper and record the result.
-    let helper = &mounted_plan.argv[0];
-    let mut command = std::process::Command::new(helper);
-    command.args(&mounted_plan.argv[1..]);
-    let status = command.status().map_err(|error| {
-        validation(format!(
-            "the {driver} helper `{helper}` could not be started ({error}): the address layer still works (`{address_layer}`)"
-        ))
-    })?;
-    if !status.success() {
-        return Err(validation(format!(
-            "the {driver} helper `{helper}` exited {:?}",
-            status.code()
-        )));
-    }
-    let mut mounts = load_registry(&state_dir);
-    mounts.retain(|mount| mount["mountpoint"].as_str() != Some(mountpoint.as_str()));
-    let mut record = mounted_plan.to_json();
-    record["mounted"] = json!(true);
-    record["at"] = json!(now());
-    mounts.push(record.clone());
-    save_registry(&state_dir, &mounts)?;
+    let (record, pid) =
+        mount_via_plan(&mounted_plan, &state_dir, &share, &mountpoint).map_err(|message| {
+            validation(format!(
+                "{message}: the address layer still works (`{address_layer}`)"
+            ))
+        })?;
     if json_output {
         Ok(format!(
             "{}\n",
@@ -355,7 +611,7 @@ pub(crate) fn run_mount(
         ))
     } else {
         Ok(format!(
-            "mounted {} at {mountpoint} ({driver})\n",
+            "mounted {} at {mountpoint} ({driver}, share {share}, pid {pid})\n",
             entry.alias
         ))
     }
@@ -373,21 +629,22 @@ pub(crate) fn run_unmount(target: &str, json_output: bool) -> Result<String, Cod
     let record = mounts.remove(index);
     let mountpoint = record["mountpoint"].as_str().unwrap_or("").to_string();
     let was_mounted = record["mounted"].as_bool().unwrap_or(false);
-    if was_mounted {
-        let platform = record["platform"].as_str().unwrap_or(platform());
-        let argv: Vec<&str> = match platform {
-            "linux" => vec!["fusermount3", "-u", mountpoint.as_str()],
-            _ => vec!["umount", mountpoint.as_str()],
-        };
-        let _ = std::process::Command::new(argv[0])
-            .args(&argv[1..])
-            .status();
+    let pid = record["pid"]
+        .as_u64()
+        .and_then(|pid| u32::try_from(pid).ok());
+    if was_mounted || is_mounted(&mountpoint) {
+        end_mount(&state_dir, pid, &mountpoint);
     }
     save_registry(&state_dir, &mounts)?;
+    let still_mounted = is_mounted(&mountpoint);
     if json_output {
         Ok(format!(
             "{}\n",
-            json!({"unmounted": mountpoint, "was_mounted": was_mounted, "alias": record["alias"]})
+            json!({"unmounted": mountpoint, "was_mounted": was_mounted, "alias": record["alias"], "still_mounted": still_mounted})
+        ))
+    } else if still_mounted {
+        Ok(format!(
+            "unmounted {mountpoint} (still in the mount table)\n"
         ))
     } else {
         Ok(format!("unmounted {mountpoint}\n"))
@@ -400,18 +657,30 @@ mod tests {
 
     #[test]
     fn plans_name_the_platform_driver_argv_and_options() {
-        let fskit = plan_for(
-            "macos",
-            "fskit",
-            "titan",
-            "node-abc",
-            "127.0.0.1:7000",
-            "etc",
-            "/Users/x/codex-mounts/titan",
-        );
+        let fskit = plan_for(&MountRequest {
+            platform: "macos",
+            driver: "fskit",
+            alias: "titan",
+            node: "node-abc",
+            addr: "127.0.0.1:7000",
+            share: "titan",
+            prefix: "etc",
+            mountpoint: "/Users/x/codex-mounts/titan",
+            read_only: false,
+        });
         assert_eq!(fskit.argv[0], "codex-mount-fskit");
         assert!(fskit.argv.contains(&"--prefix".to_string()));
         assert!(fskit.argv.contains(&"etc".to_string()));
+        assert_eq!(
+            fskit.argv[fskit
+                .argv
+                .iter()
+                .position(|a| a == "--share")
+                .expect("share")
+                + 1],
+            "titan"
+        );
+        assert!(!fskit.argv.contains(&"--ro".to_string()));
         assert_eq!(fskit.options[0], "fsname=codex:titan");
         assert!(fskit.options.contains(&"rw=grant-gated".to_string()));
         assert!(
@@ -420,13 +689,47 @@ mod tests {
                 .contains(&"address=node.titan.etc".to_string())
         );
 
-        let fuset = plan_for("macos", "fuse-t", "titan", "n", "a:1", "", "/mnt");
+        let fuset = plan_for(&MountRequest {
+            platform: "macos",
+            driver: "fuse-t",
+            alias: "titan",
+            node: "n",
+            addr: "a:1",
+            share: "titan",
+            prefix: "",
+            mountpoint: "/mnt",
+            read_only: false,
+        });
         assert_eq!(fuset.argv[0], "codex-mount-fuse");
         assert_eq!(&fuset.argv[1..3], ["--driver", "fuse-t"]);
         assert!(fuset.options.contains(&"subtype=codex-fuse-t".to_string()));
         assert!(fuset.options.contains(&"address=node.titan.*".to_string()));
 
-        let fuse3 = plan_for("linux", "fuse3", "titan", "n", "a:1", "var", "/mnt");
+        let read_only = plan_for(&MountRequest {
+            platform: "macos",
+            driver: "fuse-t",
+            alias: "titan",
+            node: "n",
+            addr: "a:1",
+            share: "proj",
+            prefix: "etc",
+            mountpoint: "/mnt",
+            read_only: true,
+        });
+        assert!(read_only.argv.contains(&"--ro".to_string()));
+        assert!(read_only.argv.contains(&"proj".to_string()));
+
+        let fuse3 = plan_for(&MountRequest {
+            platform: "linux",
+            driver: "fuse3",
+            alias: "titan",
+            node: "n",
+            addr: "a:1",
+            share: "titan",
+            prefix: "var",
+            mountpoint: "/mnt",
+            read_only: false,
+        });
         assert_eq!(fuse3.argv[0], "codex-mount-fuse");
         assert_eq!(&fuse3.argv[1..3], ["--driver", "fuse3"]);
         assert!(fuse3.options.contains(&"subtype=codex-fuse3".to_string()));

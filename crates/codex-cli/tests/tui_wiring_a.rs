@@ -311,20 +311,24 @@ fn pty_tui_session_is_listed_while_running_and_sigkill_leaves_a_readable_prefix(
     session.pump_into(&mut screen, Duration::from_millis(400));
     let id = fixture.session_id();
     // the typed line reaches the journal through the session writer, not through the terminal:
-    // wait for the record with a generous timeout before the kill (a fixed sleep here flaked
-    // under parallel load — T192)
+    // poll the journal file itself (no `session show` fork per tick — a fork storm under the
+    // full-suite load starved the writer), and re-send Enter while the line is still sitting in
+    // the prompt: a carriage return at a freshly started prompt can be swallowed (seen in the
+    // workspace suite run)
+    let mut ticks = 0_u32;
     assert!(
         wait_until(Duration::from_secs(60), || {
             session.pump_into(&mut screen, Duration::from_millis(50));
-            let show = fixture.run(&["session", "show", &id, "--json"]);
-            serde_json::from_slice::<Value>(&show.stdout)
-                .ok()
-                .and_then(|json| json["records"].as_array().cloned())
-                .is_some_and(|records| {
-                    records
-                        .iter()
-                        .any(|record| record["text"].as_str() == Some("before the kill"))
-                })
+            ticks += 1;
+            let recorded = fixture.session_files().iter().any(|path| {
+                fs::read_to_string(path)
+                    .map(|text| text.contains("before the kill"))
+                    .unwrap_or(false)
+            });
+            if !recorded && ticks % 30 == 0 {
+                let _ = session.write_input(b"\r");
+            }
+            recorded
         }),
         "the typed line reached the journal before the kill; screen:\n{}",
         screen.contents()

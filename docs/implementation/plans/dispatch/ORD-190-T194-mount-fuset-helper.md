@@ -65,4 +65,71 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+Accepted 2026-12-31 (development session, `main`, sequential). Read: `AGENTS.md`, this order,
+`2-R100` §10 + §13, §37.7 / §37.9, `mount_cmd.rs`, `home_cmd.rs`, `crates/codex-netnode/src/{share,
+identity, state, catalog, server, grants,client}.rs`, `m90b.rs` / `m91b.rs` / `m90c.rs`.
+Scope taken as written: `crates/codex-vfs/**` (new), `crates/codex-mount-fuse/**` (new),
+`crates/codex-cli/src/{mount_cmd.rs, home_cmd.rs, cli.rs, main.rs, help.rs}`,
+`crates/codex-cli/tests/**` (`mount_live.rs` new, `m91b.rs` driver-aware), `Cargo.toml` /
+`Cargo.lock`, `MOUNT-FUSET-RESULTS.md`, record D0337, `tests/MOUNT-EXIT.md`, `NEXT-STEPS.md`,
+2-R100 §10 note. Out of scope and untouched: the address layer, the driver preference, FSKit,
+the Linux fuse3 shim, `data/`.
+
 ## RESULT
+
+Delivered 2026-12-31 on `main` (not pushed — the researcher pushes). Account:
+`docs/implementation/plans/MOUNT-FUSET-RESULTS.md`; acceptance: `tests/MOUNT-EXIT.md`; record:
+`docs/implementation/records/dec/D0337-t194-fuse-t-mount-helper-codex-vfs-core-libfuse-t-adapter-live-mount.md`;
+`NEXT-STEPS.md` entry; 2-R100 §10 note ("Landed (T194 / ORD-190)").
+
+1. **`crates/codex-vfs` (new, transport-neutral, no FUSE types)** — `Volume` trait (`getattr`,
+   `readdir`, `read`, `write`, `flush`, `create`, `unlink`, `mkdir`, `rmdir`, `rename`,
+   `truncate`, `statfs`, `read_only`); `VfsError` with POSIX errno + `Unsupported`
+   (`E_UNSUPPORTED`, a directory rename); `share::ShareSource` serving one netnode share over
+   the op-protocol client (reads `SHARE_GET` + `BLOB_GET` with block id and root verification and
+   `share::decrypt` for confidential shares; writes `SHARE_PUT` of the manifest with the new
+   entries and tombstones, then `BLOB_PUT` of the `wanted` blocks) — through the peer's grant
+   gate (`share.read`/`blob.read`/`share.write`/`blob.write`) with every decision appended to
+   this node's `net/audit-out.jsonl`. AppleDouble `._*` side files are kept in a local shadow map
+   (served, never listed, never pushed). A refused write drops the buffer (no phantom file).
+2. **`crates/codex-mount-fuse` (new, thin adapter)** — `csrc/fuset_adapter.{c,h}` (libfuse 2.9 /
+   `FUSE_USE_VERSION 26` as FUSE-T ships it, `backend=nfs`, `subtype=codex-<driver>`, `ro` when
+   read-only or the share cannot publish; `getxattr` → `-ENOTSUP`), `src/main.rs` `codex_fs_*`
+   callbacks over plain C values answered from the `Volume`, `build.rs` probe for `fuse/fuse.h` +
+   `libfuse-t.dylib` (env override, `/usr/local`, `/opt/homebrew`) — absent: the stub prints
+   `E_MOUNT_NO_DRIVER` and exits 2, so the workspace builds and tests everywhere. The crate is the
+   workspace's only `unsafe_code = "allow"`.
+3. **`codex mount` live** — `codex mount <alias>[:<prefix>] --mountpoint <dir> [--share <name>]
+   [--ro] [--json]`: helper spawned in the background (log `state/mounts/<alias>.log`), poll of
+   `/sbin/mount` (both the given and the canonicalised path) up to 15 s, helper pid recorded;
+   `codex mount status [--json]` reports platform, driver (`fuse-t` here), candidates, `mounted`
+   and each mount's `mounted_now`; `codex unmount` SIGTERM → SIGKILL → `umount`; `codex home
+   attach` mounts through the same `mount_via_plan` (share = the set), `codex home detach` and a
+   re-attach unmount the view (`mount_cmd::unmount_mountpoint`).
+4. **The live test** — `crates/codex-cli/tests/mount_live.rs` (3 tests): the round trip on two
+   loopback daemons (mount → read → write through the mount → alice's share dir; alice `net share
+   push` → read through the mount), the grant-denied write (never lands; `SHARE_PUT deny` in the
+   outbound audit; no phantom file; reads keep working), `mount status`, clean `unmount` (helper
+   gone). Runs on a FUSE-T host, returns early elsewhere; a `Cleanup` guard unmounts on panic too,
+   and each run leaves 0 mounts and 0 daemons. `m91b`'s home-attach test is now driver-aware
+   (accepts a real mount and unmounts) — the suite hung on it once FUSE-T was really used.
+   `m91b`, `m90c` and `mount_live` all pass in the workspace suite.
+5. **Order wording vs the real CLI** — `codex net get` is the config-store verb and `codex net put`
+   the bundle verb, neither reads share files; the round trip is shown through the share holder's
+   directory and `codex net share push` (recorded in D337 item 7).
+6. **A grant-denied write is refused but the syscall may return success**: FUSE-T's NFS backend
+   acknowledges the write before the FUSE flush; the flush answers `-EACCES`, the peer never gets
+   the manifest or the file, the audit records the deny (D337 item 5).
+7. **Flake fixed in the same class**: `tui_wiring_a`'s pty SIGKILL leg failed twice inside the
+   workspace suite (60 s wait on `session show`) while passing standalone; the wait now polls the
+   journal file itself (no `session show` fork per tick) and re-sends Enter while the line sits in
+   the prompt. 3/3 standalone and in the suite.
+8. **Checks**: `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets --
+   -D warnings` clean; `python3 tools/docs/build.py` → 913 records / 507 sections (D337 indexed);
+   `cargo test --workspace --no-fail-fast --offline` → **1302 passed, 0 failed, 2 ignored**
+   (ignored: `m9_bench`, `audit_append_cost`), run twice (run 3 and run 4 of this session; the two
+   earlier runs failed only `tui_wiring_a`'s pty leg, which item 7 fixes).
+9. **Carried**: FSKit (2-R100 §10 Phase 3 / ORD-193), a Linux fuse3 shim (the helper is the stub
+   there), `xattr` (not carried), ORD-191 (`codex-mountd` + local RPC + conformance suite, the
+   other sources).
+10. **Commit** on `main` with explicit staged paths; not pushed (development-session protocol).

@@ -1314,8 +1314,8 @@ pub(crate) const CMDS: &[Cmd] = &[
     Cmd {
         path: "net mount",
         old: "mount",
-        args: "<alias> <mountpoint>",
-        about: "Mount a remote node's namespace as a filesystem",
+        args: "<alias>[:<prefix>] [--mountpoint <dir>]",
+        about: "Mount a remote share (FUSE-T / FSKit)",
         caption: "MOUNTS",
         hidden: false,
         on_page: true,

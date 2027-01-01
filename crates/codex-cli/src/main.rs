@@ -488,10 +488,21 @@ fn main() -> ExitCode {
         Command::Mount {
             target,
             mountpoint,
+            mountpoint_flag,
+            share,
+            ro,
             list,
             plan,
             json,
-        } => mount_cmd::run_mount(target, mountpoint, list, plan, json),
+        } => mount_cmd::run_mount(
+            target,
+            mountpoint_flag.or(mountpoint),
+            share,
+            ro,
+            list,
+            plan,
+            json,
+        ),
         Command::Unmount { target, json } => mount_cmd::run_unmount(&target, json),
         Command::Dispatch {
             peer,

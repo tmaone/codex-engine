@@ -497,3 +497,29 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - Records: D336; exit `tests/M3.5-EVAL-EXIT.md` § Part 2b prep; results
   `M3.5-EVAL-RESULTS.md` § Part 2b prep. Commit on `main`, not pushed.
 - Carried: the first real measure (4B/35B weights, GPU lease); no generation path in the runner.
+
+## T194 FUSE-T mount helper — the live mount (2026-12-31)
+
+- **`crates/codex-vfs`** (new, transport-neutral, no FUSE types): `Volume` trait (`getattr`,
+  `readdir`, `read`, `write`, `flush`, `create`, `unlink`, `mkdir`, `rmdir`, `rename`,
+  `truncate`, `statfs`, `read_only`), `VfsError` with POSIX errno and `Unsupported`
+  (`E_UNSUPPORTED`); `ShareSource` serves a netnode share over the op protocol (reads
+  `SHARE_GET` + `BLOB_GET`, writes `SHARE_PUT` then `BLOB_PUT` of the wanted blocks) through the
+  grant gate and this node's outbound audit; AppleDouble `._*` files stay in a local shadow map.
+- **`crates/codex-mount-fuse`** (new, thin adapter): `csrc/fuset_adapter.c` (libfuse 2.9 /
+  `FUSE_USE_VERSION 26`, `backend=nfs`, `subtype=codex-<driver>`, `ro` when read-only),
+  `src/main.rs` `codex_fs_*` callbacks, `build.rs` probe for `fuse/fuse.h` + `libfuse-t.dylib`;
+  absent → stub printing `E_MOUNT_NO_DRIVER`. The workspace's only `unsafe_code = "allow"`.
+- **`codex mount` live** — `codex mount <alias>[:<prefix>] --mountpoint <dir> [--share <name>]
+  [--ro]` spawns the helper in the background (log `state/mounts/<alias>.log`), polls
+  `/sbin/mount` (canonicalised), records the pid; `codex mount status [--json]` reports driver
+  `fuse-t` here and `mounted_now`; `codex unmount` TERM → KILL → `umount`; `codex home attach`
+  mounts through the same path and `detach` unmounts (an earlier view is unmounted when an
+  attachment is replaced).
+- **Live test** — `crates/codex-cli/tests/mount_live.rs` (runs here, skips without FUSE-T): round
+  trip both ways, the grant-denied write (lost write + `SHARE_PUT deny` audit + dropped buffer),
+  status, clean unmount.
+- Records: D337; exit `tests/MOUNT-EXIT.md`; results `MOUNT-FUSET-RESULTS.md`; 2-R100 §10 note.
+  Commit on `main`, not pushed.
+- Carried: FSKit (Phase 3, ORD-193); Linux fuse3 shim; `xattr` not carried; ORD-191
+  (`codex-mountd` + RPC + conformance) queued.

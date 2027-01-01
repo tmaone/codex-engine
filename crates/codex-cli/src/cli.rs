@@ -117,12 +117,21 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: NetCommand,
     },
-    /// Mount a remote node's namespace as a filesystem (macOS FSKit / FUSE-T; Linux fuse3)
+    /// Mount a remote node's share as a filesystem (macOS FSKit / FUSE-T; Linux fuse3)
     Mount {
-        /// <alias>[:<prefix>] (omit with --list)
+        /// <alias>[:<prefix>] (omit with --list; `status` reports the driver and the mounts)
         target: Option<String>,
         /// The mountpoint (default ~/codex-mounts/<alias>)
         mountpoint: Option<String>,
+        /// The mountpoint (the flag spelling: `codex mount <alias> --mountpoint <dir>`)
+        #[arg(long = "mountpoint")]
+        mountpoint_flag: Option<String>,
+        /// The peer's share name (default: the alias)
+        #[arg(long)]
+        share: Option<String>,
+        /// Mount read-only
+        #[arg(long)]
+        ro: bool,
         /// List this host's mounts
         #[arg(long)]
         list: bool,

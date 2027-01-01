@@ -27,6 +27,8 @@ members = [
     "crates/codex-netnode",
     "crates/codex-models",
     "crates/codex-fuzz",
+    "crates/codex-vfs",
+    "crates/codex-mount-fuse",
 ]
 
 [workspace.package]
