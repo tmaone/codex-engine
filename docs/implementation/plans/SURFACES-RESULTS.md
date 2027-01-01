@@ -207,3 +207,13 @@ The `codex` binary lost 1.07 MB — `ratatui`, `crossterm`, `nucleo-matcher`, `p
 - `codex-workspace` now depends on `codex-client` and dropped `codex-jobs`.
 - `--snapshot`'s `--widgets` sampler is a fixed rising series (deterministic frames) — unchanged
   from the old `tui_cmd`.
+
+**Sign-off (2026-12-31).** Verified by the researcher after the continuation: fmt clean, clippy
+`-D warnings` clean, `cargo test --workspace --no-fail-fast` **1376 passed / 0 failed** (1363 +
+13 net), `tests/SURFACES-EXIT.md` rows PASS/PARTIAL as recorded (row 1 partial: `codex-cli` still
+links the daemon-verb crates — ORD-200's scope; the ratatui/codex-workspace exclusion holds and
+the CI step runs it). Numbers accepted: `codex` 81,324,192 → **80,252,672 B**, `codex-workspace`
+**6,631,760 B**, `codexd` 3,567,456 B; `codex get` worst single-cell median 60.8 ms (PASS ≤ 80
+ms). Commit `7207cd6`. The recurring test nit (`codex-mountd serve` left running by a live test)
+noted again — two stale processes (pids 40431, 43458) killed; carried to the hardening list.
+Closed; next ORD-197 (engine autonomy).
