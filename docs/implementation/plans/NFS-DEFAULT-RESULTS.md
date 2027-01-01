@@ -81,3 +81,8 @@ FUSE-T 1.2.9, `fuser` 0.21.0 (macFUSE) + 0.23.0 (NFS).
 - One bench run per adapter (T197 caveat); `macfuse`'s `find` warm figure (220 ms) is above its
   cold one (149 ms) — single-run noise; a repeat would firm it.
 - `cargo test -p codex-cli` alone still needs `cargo build -p codex-daemon` (T204 note).
+- **Hygiene finding (T207 run)**: after the workspace suite the four `macfuse://<uuid>` FSKit
+  mounts of the conformance test stayed mounted (and three `codex-mountd serve` helpers with
+  them) — the test's `Cleanup` drop does not unmount an FSKit mount. Cleaned by hand (`umount`
+  each, `pkill -f "codex-mountd serve"`, the user's `codex daemon run` untouched); carried: the
+  cleanup should unmount the mountpoint by path in its drop.
