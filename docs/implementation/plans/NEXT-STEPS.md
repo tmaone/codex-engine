@@ -850,3 +850,26 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - **Carried**: `codex-graph::layers` XDG source-layer table; mountd/vfs volume runtime dir;
   `codex-mcp::Session::for_home`; the deprecation window closes when the legacy variables are
   dropped (a later order).
+
+## T204 the CLI verb seam — `codex <verb>` execs `codexd <verb>`, the guard blocks heavy crates (2027-01-01, ORD-200)
+
+- **Seam**: `codex <engine verb> <args…>` → `exec codexd <verb> <args…>` (inherited stdio; `$CODEXD`
+  / sibling lookup; `E_DAEMON_DOWN` + build hint). `codexd <verb>` runs one-shot without a daemon.
+- **Engine verbs** (`crates/codex-daemon/src/verbs/`, `VERBS` 16): net, models, index, switches,
+  embed, recall, job, seed, cron, mount, unmount, dispatch, mcp, audit, agents, home (attach |
+  status | detach); plus hidden `get|tree` for the `node` / `jobs` roots and the mount adapters
+  `mount-fuse`, `mount-fuser`, `mount-fuser-nfs`, `9p`. One clap tree in `codex-client::cli`.
+- **Front keeps**: repl/eval/script/session, config, help, version, home path|size|prune|migrate,
+  env, secret, contract, daemon/service control, set/rollback, local get/tree/graph ls, `codex i`.
+- **Guard**: `tools/guard/cli-deps.sh` (codex-cli normal tree 521 crates, ok) in CI after
+  `surface.sh`; the 7 heavy deps are dev-dependencies of codex-cli (integration tests only).
+- **Model domain split** (D0349 §6, scope extension): `crates/codex-model-domain` (pure tables, no
+  ORT) is what `codex-graph` depends on; `codex-models` re-exports it as `domain`.
+- **Mount adapters**: `codex-mount-fuse`, `codex-mount-fuser`, `codex-9p` are libraries now; no
+  `codex-mount-*` / `codex-9p` binaries; `codex-daemon/build.rs` carries the FUSE-T rpath.
+- **D0349**; results `CLI-VERB-SEAM-RESULTS.md`; exit `tests/CLI-VERB-SEAM-EXIT.md`; numbers
+  `benches/RELEASE.md` § T204.
+- **Carried**: the `nfs` feature of codex-mount-fuser is unified into the engine (macfuse non-nfs
+  variant not separately buildable — a runtime backend switch or a second crate); `cargo test -p
+  codex-cli` alone needs `cargo build -p codex-daemon` first (the workspace run builds both);
+  `codex-graph::layers` and the mountd/vfs volume runtime dir unchanged.

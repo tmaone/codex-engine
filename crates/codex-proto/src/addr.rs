@@ -20,7 +20,7 @@
 
 use std::path::{Path, PathBuf};
 
-use codex_proto::{CellPath, CodexError, ErrorCode, ErrorPayload, SegmentKind, parse_path};
+use crate::{CellPath, CodexError, ErrorCode, ErrorPayload, SegmentKind, parse_path};
 
 /// The environment the address resolver reads: `$HOME` (for `~`) and `$XDG_CONFIG_HOME`.
 #[derive(Debug, Clone, Default)]
@@ -100,7 +100,7 @@ pub fn resolve(addr: &str, env: &AddressEnv) -> Result<Address, CodexError> {
     }
 }
 
-fn key_of(segment: &codex_proto::Segment) -> Option<String> {
+fn key_of(segment: &crate::Segment) -> Option<String> {
     match &segment.kind {
         SegmentKind::Key(name) => Some(name.clone()),
         _ => None,

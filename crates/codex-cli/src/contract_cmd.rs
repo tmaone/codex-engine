@@ -25,7 +25,10 @@ fn now_epoch() -> u64 {
 }
 
 fn arbiter_path() -> PathBuf {
-    codex_jobs::config_home().join("contract-queue.json")
+    codex_proto::home::config_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir)
+        .unwrap_or_else(|| std::path::PathBuf::from(".codex"))
+        .join("contract-queue.json")
 }
 
 fn load_arbiter() -> Arbiter {
@@ -138,7 +141,7 @@ fn contract_run(
         envelope.mode = mode;
     }
     let contract_id = envelope.ensure_id();
-    let graph = crate::host_graph();
+    let graph = codex_client::host_graph::host_graph();
     let epoch = graph.epoch().get();
     let state = state_from_json(&raw, &envelope.nodes, epoch);
 

@@ -6,7 +6,7 @@
 //! exposes `Literal` but no public standalone literal entry point, so the CLI carries this small
 //! parser and produces `DataValue` directly.
 
-use codex_proto::{CodexError, DataValue, ErrorCode, ErrorPayload, Map, Span};
+use crate::{CodexError, DataValue, ErrorCode, ErrorPayload, Map, Span};
 
 const MAX_DEPTH: usize = 64;
 

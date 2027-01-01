@@ -84,7 +84,7 @@ fn exec_codexd(
 }
 
 /// Where `codexd` lives: `$CODEXD` overrides; the default is the engine binary beside `codex`.
-fn codexd_path() -> PathBuf {
+pub(crate) fn codexd_path() -> PathBuf {
     if let Some(explicit) = env::var_os("CODEXD")
         && !explicit.is_empty()
     {

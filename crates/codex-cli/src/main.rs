@@ -17,37 +17,29 @@
 //! - Errors (`E_PARSE`, `E_NOT_FOUND`, `E_NO_FACET`, `E_UNKNOWN_DOMAIN`, …) are one line
 //!   `CODE: message` on stderr, optional `  at line:col`, `  hint: …`, `  candidates: …` lines,
 //!   exit 1. clap's own usage errors keep clap's exit code 2; `--help` / `--version` exit 0.
+//!
+//! T204 (ORD-200): the verb seam. The front holds the light surfaces (REPL/eval/script/session,
+//! `config`, `help`, `version`, `home path|size|prune|migrate`, `env`, `secret`, the `daemon` /
+//! `service` control clients, the local reads); a verb that needs an engine crate is handed off —
+//! `exec codexd <verb> <args…>`, inherited stdio, so the terminal, the exit code and the signals
+//! pass through unchanged and the heavy code has one home (`codex-daemon`).
 
-mod addr;
-mod audit_cmd;
-mod cli;
 mod config_cmd;
 mod contract_cmd;
-mod cron_cmd;
 mod ctx_cmd;
 mod daemon_cmd;
 mod dev_cmd;
 mod elevated_cmd;
-mod embed_cmd;
 mod env_cmd;
 mod eval_cmd;
 mod fn_cmd;
 mod fonts_cmd;
 mod help;
 mod home_cmd;
-mod index_cmd;
 mod intent_cmd;
-mod job_cmd;
-mod literal;
-mod mcp_cmd;
-mod models_cmd;
-mod mount_cmd;
-mod net_cmd;
 mod pkg_cmd;
 mod provider_cmd;
-mod recall_cmd;
 mod repl_cmd;
-mod run;
 mod secret_cmd;
 mod segment;
 mod service_cmd;
@@ -57,103 +49,83 @@ mod theme_cmd;
 mod toolchain_cmd;
 mod type_cmd;
 mod workspace_cmd;
-mod write;
 
-use std::io::Write;
+pub(crate) use codex_client::cli;
+pub(crate) use codex_client::cli_write as write;
+pub(crate) use codex_client::exit::{finish, render_cli_error};
+pub(crate) use codex_client::script as run;
+
 use std::process::ExitCode;
 
 use clap::Parser;
 
-use crate::cli::{AgentsCommand, Cli, Command, FnCommand, IndexCommand, SwitchesCommand};
+use crate::cli::{Cli, Command, FnCommand, HomeCommand};
+use codex_client::host_graph::host_graph;
 
-/// The host graph plus the compiled-seed domains (`type`, `seed`), mounted alongside the
-/// registered domains so `codex get 'type."x.ts"'` and `seed.version` use the existing get path.
-fn host_graph() -> codex_graph::Graph {
-    // T173: `CODEX_STARTUP_TIMING=1` prints where a cold `codex get` spends its time (stderr).
-    let timing = std::env::var_os("CODEX_STARTUP_TIMING").is_some();
-    macro_rules! timed {
-        ($label:expr, $body:expr) => {{
-            let started = std::time::Instant::now();
-            let value = $body;
-            if timing {
-                eprintln!(
-                    "startup: {:>28} {:>6.1} ms",
-                    $label,
-                    started.elapsed().as_secs_f64() * 1000.0
-                );
-            }
-            value
-        }};
+/// The verbs the engine owns (the front hands them off to `codexd`).
+const ENGINE_VERBS: [&str; 15] = [
+    "net", "models", "index", "switches", "embed", "recall", "job", "seed", "cron", "mount",
+    "unmount", "dispatch", "mcp", "audit", "agents",
+];
+
+/// Whether argv (`["codex", verb, …]`) is a verb the engine owns: one of [`ENGINE_VERBS`] or the
+/// `home attach|status|detach` set (`home path|size|prune|migrate` stay in the front).
+fn engine_owned(argv: &[String]) -> bool {
+    let Some(verb) = argv.get(1).map(String::as_str) else {
+        return false;
+    };
+    if ENGINE_VERBS.contains(&verb) {
+        return true;
     }
-    let mut graph = timed!("Graph::host", codex_graph::Graph::host());
-    timed!(
-        "TypeResolver",
-        graph.mount(Box::new(codex_ground::TypeResolver::new()))
-    );
-    timed!(
-        "SeedResolver",
-        graph.mount(Box::new(codex_ground::SeedResolver::new()))
-    );
-    timed!(
-        "PkgResolver",
-        graph.mount(Box::new(codex_pkg::PkgResolver::new()))
-    );
-    timed!(
-        "CapabilityResolver",
-        graph.mount(Box::new(codex_pkg::CapabilityResolver::new()))
-    );
-    timed!(
-        "JobResolver",
-        graph.mount(Box::new(codex_jobs::JobResolver::new(
-            codex_jobs::JobStore::new(codex_jobs::config_home()),
-        )))
-    );
-    timed!(
-        "NetResolver",
-        graph.mount(Box::new(codex_net::NetResolver::new()))
-    );
-    timed!(
-        "IntentResolver",
-        graph.mount(Box::new(codex_intent::IntentResolver::new(
-            codex_intent::IntentStore::from_env(),
-        )))
-    );
-    timed!(
-        "ToolchainResolver",
-        graph.mount(Box::new(codex_toolchain::ToolchainResolver::from_env()))
-    );
-    timed!(
-        "ToolResolver",
-        graph.mount(Box::new(codex_toolchain::ToolResolver::from_env()))
-    );
-    timed!(
-        "DevResolver",
-        graph.mount(Box::new(codex_dev::DevResolver::from_env()))
-    );
-    timed!(
-        "ContainerResolver",
-        graph.mount(Box::new(codex_dev::ContainerResolver::from_env()))
-    );
-    timed!(
-        "ProviderResolver",
-        graph.mount(Box::new(codex_graph::ProviderResolver::from_env()))
-    );
-    timed!(
-        "ModelsResolver",
-        graph.mount(Box::new(codex_graph::ModelsResolver::new()))
-    );
-    timed!(
-        "NodeResolver",
-        graph.mount(Box::new(codex_graph::NodeResolver::new(Box::new(
-            codex_netnode::RemoteBackend::from_env(),
-        ))))
-    );
-    graph
+    // the engine-side local read: `codex get|tree node.*|jobs.*` (the front mounts no
+    // codex-jobs / codex-netnode resolver; T204)
+    if (verb == "get" || verb == "tree")
+        && let Some(cell) = argv.get(2)
+        && (cell.starts_with("node.")
+            || cell == "node"
+            || cell.starts_with("jobs.")
+            || cell == "jobs")
+    {
+        return true;
+    }
+    verb == "home"
+        && matches!(
+            argv.get(2).map(String::as_str),
+            Some("attach" | "status" | "detach")
+        )
 }
 
-/// Run a future on a small current-thread runtime. Only the async commands (job, cron,
-/// elevated, seed) use it — building a runtime around the whole dispatch panicked under
-/// `codex mcp` (nested runtime).
+/// Hand the verb off to the engine: `exec codexd <verb> <args…>`, inherited stdio. The exec only
+/// returns on failure (no `codexd` next to `codex`, or `$CODEXD` missing) — `E_DAEMON_DOWN` with
+/// the build hint, exit 1.
+fn hand_off(argv: &[String]) -> ExitCode {
+    use std::os::unix::process::CommandExt;
+    let exe = daemon_cmd::codexd_path();
+    if !exe.is_file() {
+        let message = format!(
+            "E_DAEMON_DOWN: no `codexd` engine at {} for `codex {}`",
+            exe.display(),
+            argv.get(1).map(String::as_str).unwrap_or("")
+        );
+        return finish(Err(codex_proto::CodexError::Coded(
+            codex_proto::ErrorPayload::new(codex_proto::ErrorCode::Validation, message).with_hint(
+                "build the engine: `cargo build -p codex-daemon` (or set CODEXD)".to_string(),
+            ),
+        )));
+    }
+    let error = std::process::Command::new(&exe).args(&argv[1..]).exec();
+    let message = format!(
+        "E_DAEMON_DOWN: cannot exec `{}` for `codex {}`: {error}",
+        exe.display(),
+        argv.get(1).map(String::as_str).unwrap_or("")
+    );
+    finish(Err(codex_proto::CodexError::Coded(
+        codex_proto::ErrorPayload::new(codex_proto::ErrorCode::Validation, message),
+    )))
+}
+
+/// Run a future on a small current-thread runtime. Only the async commands (elevated) use it —
+/// building a runtime around the whole dispatch panicked under `codex mcp` (nested runtime).
 fn block_on<F: std::future::Future>(future: F) -> F::Output {
     tokio::runtime::Builder::new_current_thread()
         .enable_all()
@@ -314,6 +286,9 @@ fn main() -> ExitCode {
         Prep::Done(code) => return code,
         Prep::Cli(argv) => argv,
     };
+    if engine_owned(&argv) {
+        return hand_off(&argv);
+    }
     let cli = Cli::parse_from(argv);
     let result = match cli.command {
         Command::Eval {
@@ -410,7 +385,6 @@ fn main() -> ExitCode {
             dry_run,
             json,
         } => write::run_rollback(addr.as_deref(), file.as_deref(), steps, dry_run, json),
-        Command::Embed { texts, json, tiny } => embed_cmd::run(&texts, json, tiny),
         Command::Run {
             script,
             args,
@@ -420,214 +394,48 @@ fn main() -> ExitCode {
         Command::Fn { command } => match command {
             FnCommand::List { json } => fn_cmd::run_list(json),
         },
-        Command::Index { command } => match command {
-            IndexCommand::Rebuild { json } => index_cmd::run_rebuild(json),
-            IndexCommand::Status { json } => index_cmd::run_status(json),
-            IndexCommand::SemanticBuild {
-                units,
-                json,
-                tiny,
-                limit,
-            } => index_cmd::run_semantic_build(&units, json, tiny, limit),
-            IndexCommand::SemanticStatus { json, tiny } => {
-                index_cmd::run_semantic_status(json, tiny)
-            }
-            IndexCommand::SemanticRollback { json } => index_cmd::run_semantic_rollback(json),
-        },
-        Command::Switches { command } => match command {
-            SwitchesCommand::Derive { limit, json } => index_cmd::run_switches_derive(limit, json),
-            SwitchesCommand::List { json } => index_cmd::run_switches_list(json),
-        },
-        Command::Recall {
-            query,
-            json,
-            limit,
-            route,
-            mode,
-        } => recall_cmd::run(&query, json, limit, route, mode),
-        Command::Audit {
-            since,
-            path,
-            json,
-            verify,
-        } => audit_cmd::run_audit(since.as_deref(), path.as_deref(), json, verify),
-        Command::Agents { command } => match command {
-            AgentsCommand::Init { id } => audit_cmd::run_agents_init(&id),
-            AgentsCommand::List { json } => audit_cmd::run_agents_list(json),
-        },
-        Command::Mcp { read_only, agent } => mcp_cmd::run(read_only, agent),
         Command::Service { command } => service_cmd::run_command(command),
         Command::Daemon { command } => daemon_cmd::run_command(command),
         Command::Config { command } => config_cmd::run_config(command),
         Command::Secret { command } => secret_cmd::run_secret(command),
-        Command::Job { command } => block_on(job_cmd::run_job(command)),
-        Command::Cron { command } => block_on(cron_cmd::run_cron(command)),
         Command::Elevated { command } => block_on(elevated_cmd::run_elevated(command)),
-        Command::Seed { command } => block_on(job_cmd::run_seed(command)),
         Command::Contract { command } => contract_cmd::run_contract(command),
         Command::Slot { command } => slot_cmd::run_slot(command),
         Command::Plan { sentence, json } => slot_cmd::run_plan(&sentence, json),
         Command::Intent { command } => intent_cmd::run_intent(command),
         Command::Toolchain { command } => toolchain_cmd::run_toolchain(command),
         Command::Provider { command } => provider_cmd::run_provider(command),
-        Command::Net { command } => net_cmd::run_net(command),
         Command::Home { command } => match command {
-            crate::cli::HomeCommand::Attach {
-                set,
-                from,
-                path,
-                no_mount,
-                json,
-            } => home_cmd::run_attach(&set, &from, &path, no_mount, json),
-            crate::cli::HomeCommand::Status { set, json } => {
-                home_cmd::run_status(set.as_deref(), json)
-            }
-            crate::cli::HomeCommand::Detach { set, json } => home_cmd::run_detach(&set, json),
-            crate::cli::HomeCommand::Path { json } => home_cmd::run_path(json),
-            crate::cli::HomeCommand::Size { json } => home_cmd::run_size(json),
-            crate::cli::HomeCommand::Prune {
+            HomeCommand::Attach { .. }
+            | HomeCommand::Status { .. }
+            | HomeCommand::Detach { .. } => unreachable!("handed off to codexd"),
+            HomeCommand::Path { json } => home_cmd::run_path(json),
+            HomeCommand::Size { json } => home_cmd::run_size(json),
+            HomeCommand::Prune {
                 deep,
                 dry_run,
                 json,
             } => home_cmd::run_prune(deep, dry_run, json),
-            crate::cli::HomeCommand::Migrate { prune, json } => home_cmd::run_migrate(prune, json),
+            HomeCommand::Migrate { prune, json } => home_cmd::run_migrate(prune, json),
         },
-        Command::Mount {
-            target,
-            mountpoint,
-            mountpoint_flag,
-            share,
-            source,
-            domain,
-            root,
-            rw,
-            driver,
-            ro,
-            list,
-            plan,
-            json,
-        } => mount_cmd::run_mount(
-            target,
-            mountpoint_flag.or(mountpoint),
-            share,
-            ro,
-            list,
-            plan,
-            json,
-            source,
-            domain,
-            root,
-            rw,
-            driver,
-        ),
-        Command::Unmount { target, json } => mount_cmd::run_unmount(&target, json),
-        Command::Dispatch {
-            peer,
-            script,
-            overlay,
-            json,
-        } => net_cmd::run_net(crate::cli::NetCommand::Dispatch {
-            peer,
-            script,
-            overlay,
-            json,
-        }),
         Command::Dev { command } => dev_cmd::run_dev(command),
         Command::Container { command } => dev_cmd::run_container(command),
-        Command::Models { command } => {
-            let (result, code) = models_cmd::run_models_with_code(command);
-            if code == 0 {
-                result
-            } else {
-                let _ = finish(result);
-                return ExitCode::from(code);
-            }
-        }
+        // the engine verbs are handed off before clap parses (see `engine_owned`)
+        Command::Net { .. }
+        | Command::Dispatch { .. }
+        | Command::Models { .. }
+        | Command::Index { .. }
+        | Command::Switches { .. }
+        | Command::Embed { .. }
+        | Command::Recall { .. }
+        | Command::Audit { .. }
+        | Command::Agents { .. }
+        | Command::Mcp { .. }
+        | Command::Job { .. }
+        | Command::Cron { .. }
+        | Command::Seed { .. }
+        | Command::Mount { .. }
+        | Command::Unmount { .. } => unreachable!("handed off to codexd"),
     };
     finish(result)
-}
-
-/// Print a command's output on stdout (exit 0) or its rendered error on stderr (exit 1).
-pub(crate) fn finish(result: Result<String, codex_proto::CodexError>) -> ExitCode {
-    match result {
-        Ok(output) => {
-            let mut stdout = std::io::stdout().lock();
-            if stdout.write_all(output.as_bytes()).is_err() {
-                return ExitCode::from(1);
-            }
-            ExitCode::SUCCESS
-        }
-        Err(error) => {
-            let rendered = render_cli_error(&error);
-            let mut stderr = std::io::stderr().lock();
-            let _ = stderr.write_all(rendered.as_bytes());
-            ExitCode::from(1)
-        }
-    }
-}
-
-/// CLI error rendering: script identifiers stay outside the session (Round-14 C87-21), so an
-/// unbound identifier that names the session context (`ctx`) or a bound session/user alias
-/// reports the spec's `E_UNBOUND_IDENT` wire code at the CLI boundary while `codex-lang`
-/// remains unchanged. Plain unbound identifiers keep `E_NOT_FOUND` (the prior run tests).
-pub(crate) fn render_cli_error(error: &codex_proto::CodexError) -> String {
-    let rendered = codex_client::display::render_error(error);
-    let payload = error.to_payload();
-    for custom in [
-        "E_UPGRADE_CHECK",
-        "E_UPGRADE_ROLLED_BACK",
-        "E_DAEMON_DOWN",
-        "E_PROTOCOL_MISMATCH",
-        "E_DAEMON_IO",
-        "E_WORKSPACE_DOWN",
-    ] {
-        if let Some(rest) = payload.message.strip_prefix(&format!("{custom}: ")) {
-            let mut out = format!("{custom}: {rest}\n");
-            if let Some(hint) = &payload.hint {
-                out.push_str(&format!("  hint: {hint}\n"));
-            }
-            return out;
-        }
-    }
-    let unbound_name = payload
-        .message
-        .strip_prefix("unbound identifier `")
-        .and_then(|rest| rest.strip_suffix('`'));
-    let unbound = unbound_name.is_some_and(session_bound_identifier)
-        && matches!(
-            payload.code,
-            codex_proto::ErrorCode::NotFound | codex_proto::ErrorCode::Validation
-        );
-    if unbound {
-        if let Some(rest) = rendered.strip_prefix("E_NOT_FOUND: ") {
-            return format!("E_UNBOUND_IDENT: {rest}");
-        }
-        if let Some(rest) = rendered.strip_prefix("E_VALIDATION: ") {
-            return format!("E_UNBOUND_IDENT: {rest}");
-        }
-    }
-    rendered
-}
-
-/// Whether an unbound script identifier names the session context or a bound alias — the
-/// Round-14 case the CLI reports as `E_UNBOUND_IDENT`.
-fn session_bound_identifier(name: &str) -> bool {
-    if name == "ctx" || name.starts_with("ctx.") {
-        return true;
-    }
-    let store = codex_graph::SessionStore::discover();
-    let Ok(state) = store.load() else {
-        return false;
-    };
-    if state.aliases.contains_key(name) || state.imports.contains_key(name) {
-        return true;
-    }
-    let first = name.split('.').next().unwrap_or(name);
-    if first != name && (state.aliases.contains_key(first) || state.imports.contains_key(first)) {
-        return true;
-    }
-    store
-        .user_aliases()
-        .map(|aliases| aliases.contains_key(name) || aliases.contains_key(first))
-        .unwrap_or(false)
 }

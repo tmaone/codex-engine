@@ -11,15 +11,15 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
     long_about = None,
     disable_help_subcommand = true
 )]
-pub(crate) struct Cli {
+pub struct Cli {
     /// The verb to run.
     #[command(subcommand)]
-    pub(crate) command: Command,
+    pub command: Command,
 }
 
 /// The M0 verbs.
 #[derive(Debug, Subcommand)]
-pub(crate) enum Command {
+pub enum Command {
     /// Resolve a cell and print its value, or the requested facet(s)
     Get {
         /// Cell path, optionally with facet selectors: `env.PATH`, `env.PATH@type`, `env.PATH@type,@desc`
@@ -510,35 +510,35 @@ Exit: 0 ok, 1 the program failed, 2 usage, 130 SIGINT."
 
 /// `codex env …` (M5.9, §10): the plane chain, env cells, discovery cards, the write-gate set.
 #[derive(Debug, Args)]
-pub(crate) struct EnvArgs {
+pub struct EnvArgs {
     #[command(subcommand)]
-    pub(crate) command: Option<EnvCommand>,
+    pub command: Option<EnvCommand>,
     /// `env.NAME`, `env.NAME@chain`, `env.NAME@<plane>`, `bin.<cmd>.env[.VAR]`, or a bare NAME
     /// with `--chain`
-    pub(crate) expr: Option<String>,
+    pub expr: Option<String>,
     /// Print the precedence chain for NAME
     #[arg(long)]
-    pub(crate) chain: bool,
+    pub chain: bool,
     /// Only the row of this plane (`user-login`, `user-shell`, `program`, `daemon`, …)
     #[arg(long)]
-    pub(crate) plane: Option<String>,
+    pub plane: Option<String>,
     /// List the planes of the set
     #[arg(long)]
-    pub(crate) planes: bool,
+    pub planes: bool,
     /// Load a plane set fixture (JSON) instead of the process environment
     #[arg(long)]
-    pub(crate) fixture: Option<std::path::PathBuf>,
+    pub fixture: Option<std::path::PathBuf>,
     /// Discovery card directory (JSON cards), added to the curated seed
     #[arg(long)]
-    pub(crate) cards: Option<std::path::PathBuf>,
+    pub cards: Option<std::path::PathBuf>,
     /// ASCII marks in the chain output
     #[arg(long)]
-    pub(crate) ascii: bool,
+    pub ascii: bool,
 }
 
 /// The `codex env` subcommands (M5.9).
 #[derive(Debug, Subcommand)]
-pub(crate) enum EnvCommand {
+pub enum EnvCommand {
     /// Stage (and with --yes, save) NAME=VALUE on a plane through the write gate
     Set {
         /// `NAME=VALUE`
@@ -586,7 +586,7 @@ pub(crate) enum EnvCommand {
 
 /// The `codex theme` subcommands (M5.5b).
 #[derive(Debug, Subcommand)]
-pub(crate) enum ThemeCommand {
+pub enum ThemeCommand {
     /// List the built-in themes (the six curated, terminal and mono)
     List {
         #[arg(long)]
@@ -601,7 +601,7 @@ pub(crate) enum ThemeCommand {
 
 /// The `codex fonts` subcommands (M5.5b).
 #[derive(Debug, Subcommand)]
-pub(crate) enum FontsCommand {
+pub enum FontsCommand {
     /// List the curated families with licences
     List {
         #[arg(long)]
@@ -630,7 +630,7 @@ pub(crate) enum FontsCommand {
 
 /// The `codex session` subcommands (M5.7, §22).
 #[derive(Debug, Subcommand)]
-pub(crate) enum SessionCommand {
+pub enum SessionCommand {
     /// Open a new session file under the session root (prints id= and path=)
     New {
         /// The cwd recorded in the card (default: the current directory)
@@ -718,7 +718,7 @@ pub(crate) enum SessionCommand {
 
 /// The `codex daemon` subcommands.
 #[derive(Debug, Subcommand)]
-pub(crate) enum DaemonCommand {
+pub enum DaemonCommand {
     /// Run the foreground supervised daemon loop (socket, state file, signals, log)
     Run {
         /// Unix socket path (default: CODEX_SOCKET else the §18.3 rule)
@@ -797,7 +797,7 @@ pub(crate) enum DaemonCommand {
 
 /// §21.19 motion selector accepted by `codex daemon segment --motion`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
-pub(crate) enum DaemonMotionArg {
+pub enum DaemonMotionArg {
     /// Progress and spinner motion (default)
     Full,
     /// Keep only spinner-grade motion
@@ -808,7 +808,7 @@ pub(crate) enum DaemonMotionArg {
 
 /// The `codex service` operations (§18.2).
 #[derive(Debug, Subcommand)]
-pub(crate) enum ServiceCommand {
+pub enum ServiceCommand {
     /// Print the shipped unit template for a manager (`--print` is accepted for symmetry)
     Unit {
         #[command(flatten)]
@@ -869,28 +869,28 @@ pub(crate) enum ServiceCommand {
 
 /// Shared options of every `codex service` verb.
 #[derive(Debug, Args)]
-pub(crate) struct ServiceOptions {
+pub struct ServiceOptions {
     /// Print the exact commands and paths in order and execute nothing
     #[arg(long)]
-    pub(crate) print: bool,
+    pub print: bool,
     /// Print one JSON object instead of text (T137 status shape)
     #[arg(long)]
-    pub(crate) json: bool,
+    pub json: bool,
     /// Target the system scope (`/Library/LaunchDaemons`, `/etc/systemd/system`, `/etc/init.d`)
     #[arg(long)]
-    pub(crate) system: bool,
+    pub system: bool,
     /// Target the user scope (`~/Library/LaunchAgents`, `systemctl --user`); wins over the
     /// system-first default (2-R101 §8.1)
     #[arg(long)]
-    pub(crate) user: bool,
+    pub user: bool,
     /// Force a manager instead of detecting the host (`launchd`, `systemd`, `openrc`, `none`)
     #[arg(long, value_enum)]
-    pub(crate) manager: Option<ServiceManagerArg>,
+    pub manager: Option<ServiceManagerArg>,
 }
 
 /// The manager selector accepted by `codex service --manager`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
-pub(crate) enum ServiceManagerArg {
+pub enum ServiceManagerArg {
     /// macOS launchd (LaunchAgent user scope / LaunchDaemon system scope)
     Launchd,
     /// Linux systemd (user instance or system unit)
@@ -903,7 +903,7 @@ pub(crate) enum ServiceManagerArg {
 
 /// Subcommands of `codex agents`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum AgentsCommand {
+pub enum AgentsCommand {
     /// Create an agent TOML skeleton and 0600 token without overwriting an existing token
     Init {
         /// Agent id (also the config file stem)
@@ -919,7 +919,7 @@ pub(crate) enum AgentsCommand {
 
 /// The CLI route selector, including `semantic` so it can return the M2 `E_VALIDATION`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
-pub(crate) enum RecallRouteArg {
+pub enum RecallRouteArg {
     /// Classify the query by shape and route automatically
     Auto,
     /// Dictionary/nucleo fuzzy only
@@ -932,7 +932,7 @@ pub(crate) enum RecallRouteArg {
 
 /// The `--mode` search mode (`auto`, `lexical`, `hybrid`, `semantic`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
-pub(crate) enum RecallModeArg {
+pub enum RecallModeArg {
     /// Let the router pick from the query class
     Auto,
     /// Tantivy BM25 lexical only — exactly the lexical order
@@ -945,7 +945,7 @@ pub(crate) enum RecallModeArg {
 
 /// Subcommands of `codex switches`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum SwitchesCommand {
+pub enum SwitchesCommand {
     /// Derive the top-N switch tables from the captured corpus (cached in `<cache>/switches.json`)
     Derive {
         /// Maximum number of top-list binaries to derive
@@ -965,7 +965,7 @@ pub(crate) enum SwitchesCommand {
 
 /// Subcommands of `codex pkg`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum PkgCommand {
+pub enum PkgCommand {
     /// Show one catalogue record (`codex pkg catalog <mgr> <name> [--json]`)
     Catalog {
         /// Package manager: brew, nix, debian, arch or alpine
@@ -1073,7 +1073,7 @@ pub(crate) enum PkgCommand {
 
 /// Subcommands of `codex job`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum JobCommand {
+pub enum JobCommand {
     /// List all jobs
     List {
         /// Print as JSON
@@ -1110,7 +1110,7 @@ pub(crate) enum JobCommand {
 
 /// Subcommands of `codex cron`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum CronCommand {
+pub enum CronCommand {
     /// List scheduled jobs with next run times
     List {
         /// Print as JSON
@@ -1134,7 +1134,7 @@ pub(crate) enum CronCommand {
 
 /// Subcommands of `codex elevated`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum ElevatedCommand {
+pub enum ElevatedCommand {
     /// List allowlisted operations
     List,
     /// Check if an operation is allowed
@@ -1194,7 +1194,7 @@ pub(crate) enum ElevatedCommand {
 
 /// Subcommands of `codex seed`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum SeedCommand {
+pub enum SeedCommand {
     /// Check the committed seed files reproduce (`build_types.py --check`, `build_pkg_seed.py --check`)
     Check {
         /// Print the result as JSON
@@ -1220,7 +1220,7 @@ pub(crate) enum SeedCommand {
 
 /// Subcommands of `codex contract`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum ContractCommand {
+pub enum ContractCommand {
     /// Run an envelope JSON (a file path, or `-` for stdin)
     Run {
         /// Envelope file (`-` reads stdin)
@@ -1264,7 +1264,7 @@ pub(crate) enum ContractCommand {
 
 /// Subcommands of `codex net` (M9.0-A; §37.1–§37.4).
 #[derive(Debug, Subcommand)]
-pub(crate) enum NetCommand {
+pub enum NetCommand {
     /// Create this node's key and the network roster (this node is the founding coordinator)
     Init {
         /// The network name
@@ -1522,7 +1522,7 @@ pub(crate) enum NetCommand {
 
 /// Subcommands of `codex net model`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum NetModelCommand {
+pub enum NetModelCommand {
     /// The model catalog (this node's, or a peer's)
     Caps {
         /// The peer alias
@@ -1592,7 +1592,7 @@ pub(crate) enum NetModelCommand {
 
 /// Subcommands of `codex net peer`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum NetPeerCommand {
+pub enum NetPeerCommand {
     /// Sign a peering record: `--grant` exposes capabilities of this network to <network-id>,
     /// `--ask` names the capabilities this network may ask of it
     Add {
@@ -1643,7 +1643,7 @@ pub(crate) enum NetPeerCommand {
 
 /// Subcommands of `codex net share`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum NetShareCommand {
+pub enum NetShareCommand {
     /// Create a share over a local directory (`--kind workspace` makes it a workspace set)
     Create {
         /// The share name
@@ -1774,7 +1774,7 @@ pub(crate) enum NetShareCommand {
 
 /// Subcommands of `codex net bundle`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum NetBundleCommand {
+pub enum NetBundleCommand {
     /// Send a directory as a bundle to a peer (and run its entry there)
     Put {
         /// The peer alias
@@ -1807,7 +1807,7 @@ pub(crate) enum NetBundleCommand {
 
 /// Subcommands of `codex net job`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum NetJobCommand {
+pub enum NetJobCommand {
     /// Start a dispatch script as a job on a peer
     Start {
         /// The peer alias
@@ -1845,7 +1845,7 @@ pub(crate) enum NetJobCommand {
 
 /// Subcommands of `codex net config`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum NetConfigCommand {
+pub enum NetConfigCommand {
     /// Set a config value
     Set {
         /// The dotted path
@@ -1874,7 +1874,7 @@ pub(crate) enum NetConfigCommand {
 
 /// Subcommands of `codex provider` (§7.7, R26).
 #[derive(Debug, Subcommand)]
-pub(crate) enum ProviderCommand {
+pub enum ProviderCommand {
     /// Every operation with the tool it resolves to on this PATH
     List {
         /// Print as JSON
@@ -1893,7 +1893,7 @@ pub(crate) enum ProviderCommand {
 
 /// Subcommands of `codex dev` (§12.1–§12.10).
 #[derive(Debug, Subcommand)]
-pub(crate) enum DevCommand {
+pub enum DevCommand {
     /// The dev tree: subdomains, toolsets, enabled subdomains, languages, tiers
     Tree {
         /// Print as JSON
@@ -1954,7 +1954,7 @@ pub(crate) enum DevCommand {
 
 /// Subcommands of `codex dev db`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum DevDbCommand {
+pub enum DevDbCommand {
     /// Whether the default set is installed and what it is
     Status {
         /// Print as JSON
@@ -1976,7 +1976,7 @@ pub(crate) enum DevDbCommand {
 
 /// `codex models …` — the models root domain (T186; §30.13–§30.16).
 #[derive(Debug, Subcommand)]
-pub(crate) enum ModelsCommand {
+pub enum ModelsCommand {
     /// The adopted roster with class, variant, gates, host fit and enlistment
     List {
         /// Print as JSON
@@ -2192,7 +2192,7 @@ pub(crate) enum ModelsCommand {
 
 /// Subcommands of `codex container` (§12.7).
 #[derive(Debug, Subcommand)]
-pub(crate) enum ContainerCommand {
+pub enum ContainerCommand {
     /// List the containers (`container.<runtime>.ps`)
     Ps {
         /// The runtime (docker or podman; defaults to the host's)
@@ -2236,7 +2236,7 @@ pub(crate) enum ContainerCommand {
 
 /// Subcommands of `codex toolchain` (§11.1–§11.6).
 #[derive(Debug, Subcommand)]
-pub(crate) enum ToolchainCommand {
+pub enum ToolchainCommand {
     /// List the current id, the host id and the recorded events
     List {
         /// Print as JSON
@@ -2303,7 +2303,7 @@ pub(crate) enum ToolchainCommand {
 
 /// Subcommands of `codex toolchain ext`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum ExtCommand {
+pub enum ExtCommand {
     /// List the extension families
     List {
         /// Print as JSON
@@ -2333,7 +2333,7 @@ pub(crate) enum ExtCommand {
 
 /// Subcommands of `codex intent` (§15.1–§15.9).
 #[derive(Debug, Subcommand)]
-pub(crate) enum IntentCommand {
+pub enum IntentCommand {
     /// Compile a sentence to a plan and print its dry-run
     Plan {
         /// The sentence
@@ -2390,7 +2390,7 @@ pub(crate) enum IntentCommand {
 
 /// Subcommands of `codex slot`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum SlotCommand {
+pub enum SlotCommand {
     /// Resolve a slot: candidates with a counter and provenance, or unresolved with reasons
     Resolve {
         /// Slot kind (`path`, `path<dir>`, `number`, `tool`, …)
@@ -2417,7 +2417,7 @@ pub(crate) enum SlotCommand {
 
 /// Subcommands of `codex index`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum IndexCommand {
+pub enum IndexCommand {
     /// Rebuild the lexical index over host config/fn/env/bin nodes
     Rebuild {
         /// Print the index stats as JSON instead of the summary text
@@ -2464,7 +2464,7 @@ pub(crate) enum IndexCommand {
 
 /// Subcommands of `codex fn`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum FnCommand {
+pub enum FnCommand {
     /// List mounted functions from `<config_home>/fn/**/*.codex`
     List {
         /// Print the array of FnNode records as JSON instead of a table
@@ -2475,7 +2475,7 @@ pub(crate) enum FnCommand {
 
 /// Subcommands of `codex config` (the section palette).
 #[derive(Debug, Subcommand)]
-pub(crate) enum ConfigCommand {
+pub enum ConfigCommand {
     /// Show effective values (defaults omitted unless --all; each value names its source)
     Get {
         /// section[.key] (or agents.<id>.<key>)
@@ -2539,7 +2539,7 @@ pub(crate) enum ConfigCommand {
 
 /// Subcommands of `codex secret` (the `.codex/.secrets` vault).
 #[derive(Debug, Subcommand)]
-pub(crate) enum SecretCommand {
+pub enum SecretCommand {
     /// Create the vault: password (twice) + the 12 recovery words, shown once
     Init {
         /// Print JSON (includes the recovery words)
@@ -2641,7 +2641,7 @@ pub(crate) enum SecretCommand {
 
 /// Subcommands of `codex net home` (the old spelling of `codex home`).
 #[derive(Debug, Subcommand)]
-pub(crate) enum NetHomeCommand {
+pub enum NetHomeCommand {
     /// Attach a workspace set: restore its paths under $HOME, every file hash-verified
     Attach {
         /// The workspace set (share) name
@@ -2660,7 +2660,7 @@ pub(crate) enum NetHomeCommand {
 
 /// Subcommands of `codex home` — the network-resident home (§37.9): the workspace-set mount view.
 #[derive(Debug, Subcommand)]
-pub(crate) enum HomeCommand {
+pub enum HomeCommand {
     /// Attach a workspace set: restore its paths under $HOME (BLAKE3-verified), then mount the
     /// set through this host's driver (FSKit → FUSE-T on macOS, fuse3 on Linux)
     Attach {
@@ -2733,7 +2733,7 @@ pub(crate) enum HomeCommand {
 
 /// Subcommands of `codex net mirror`.
 #[derive(Debug, Subcommand)]
-pub(crate) enum MirrorCommand {
+pub enum MirrorCommand {
     /// Attach a share as a mirror: hold the manifest and every block, serve them read-only
     Attach {
         /// The share name

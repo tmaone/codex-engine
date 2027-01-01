@@ -15,14 +15,19 @@
 
 #![allow(clippy::module_name_repetitions)]
 
+pub mod cli;
+pub mod cli_write;
 pub mod client;
 pub mod display;
+pub mod exit;
 pub mod fonts;
 pub mod graph;
+pub mod host_graph;
 pub mod jobs;
 pub mod palette;
 pub mod planes;
 pub mod protocol;
+pub mod script;
 pub mod session;
 pub mod state;
 pub mod theme;

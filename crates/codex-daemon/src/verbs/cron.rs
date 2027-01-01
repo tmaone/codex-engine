@@ -5,15 +5,17 @@ use codex_jobs::JobStore;
 use codex_proto::CodexError;
 
 /// Run the `codex cron` subcommand.
-pub(crate) async fn run_cron(cmd: crate::cli::CronCommand) -> Result<String, CodexError> {
+pub(crate) async fn run_cron(cmd: codex_client::cli::CronCommand) -> Result<String, CodexError> {
     let store = JobStore::new(codex_jobs::config_home());
     let scheduler = CronScheduler::new(store);
     scheduler.refresh_next_run_times().await?;
 
     match cmd {
-        crate::cli::CronCommand::List { json } => run_cron_list(&scheduler, json).await,
-        crate::cli::CronCommand::Next { name } => run_cron_next(&scheduler, &name).await,
-        crate::cli::CronCommand::Run { name, now } => run_cron_run(&scheduler, &name, now).await,
+        codex_client::cli::CronCommand::List { json } => run_cron_list(&scheduler, json).await,
+        codex_client::cli::CronCommand::Next { name } => run_cron_next(&scheduler, &name).await,
+        codex_client::cli::CronCommand::Run { name, now } => {
+            run_cron_run(&scheduler, &name, now).await
+        }
     }
 }
 
@@ -48,7 +50,7 @@ async fn run_cron_run(
     now: bool,
 ) -> Result<String, CodexError> {
     let run = scheduler.run_now(name).await?;
-    crate::job_cmd::record_job_audit("cron", name, &run);
+    super::job::record_job_audit("cron", name, &run);
     let mut output = String::new();
     output.push_str(&format!("Job '{}' completed: {}\n", name, run.status));
     if now {

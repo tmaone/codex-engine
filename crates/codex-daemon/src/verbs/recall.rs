@@ -19,7 +19,7 @@ use codex_index::{Card, IndexLayout, RecallOptions, RecallRoute, recall};
 use codex_models::{ModelRuntime, TinyEmbedder};
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 
-use crate::cli::{RecallModeArg, RecallRouteArg};
+use codex_client::cli::{RecallModeArg, RecallRouteArg};
 
 /// Run `codex recall`.
 pub(crate) fn run(

@@ -53,7 +53,7 @@ fn adapter_present(driver: &str) -> bool {
         "fuse-t-fskit" => fuse_t_present() && Path::new("/Applications/fuse-t.app").exists(),
         "macfuse" => {
             Path::new("/Library/Filesystems/macfuse.fs").exists()
-                && helper_path("codex-mount-fuser").exists()
+                && helper_path("codexd").exists()
                 && Command::new("/usr/bin/systemextensionsctl")
                     .arg("list")
                     .output()
@@ -64,7 +64,7 @@ fn adapter_present(driver: &str) -> bool {
                     })
                     .unwrap_or(false)
         }
-        "fuser-nfs" => helper_path("codex-mount-fuser-nfs").exists(),
+        "fuser-nfs" => helper_path("codexd").exists(),
         _ => false,
     }
 }

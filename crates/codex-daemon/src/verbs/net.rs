@@ -1,6 +1,6 @@
 //! `codex net …` — the codex network foundation (M9.0-A; ORD-156; §37.1–§37.4).
 
-use crate::cli::NetPeerCommand;
+use codex_client::cli::NetPeerCommand;
 use codex_netnode::backend::RemoteBackend;
 use codex_netnode::bundle::Bundle;
 use codex_netnode::catalog::Catalog;
@@ -58,8 +58,8 @@ fn catalog_for(state_dir: &std::path::Path) -> Result<Catalog, CodexError> {
 }
 
 /// Run `codex net …`.
-pub(crate) fn run_net(cmd: crate::cli::NetCommand) -> Result<String, CodexError> {
-    use crate::cli::{
+pub(crate) fn run_net(cmd: codex_client::cli::NetCommand) -> Result<String, CodexError> {
+    use codex_client::cli::{
         MirrorCommand, NetBundleCommand, NetCommand, NetConfigCommand, NetHomeCommand,
         NetJobCommand, NetModelCommand, NetShareCommand,
     };

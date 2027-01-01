@@ -2,6 +2,7 @@
 //! through the write grant), bind/unbind/status (the binding cells, resolution, coverage), tune
 //! (the derived profile with its version and audit) and why (rule → value → reason per knob).
 
+use crate::verbs::models_config::set_models_dir;
 use codex_models::domain::{self, ModelError};
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 use serde_json::{Value as JsonValue, json};
@@ -94,15 +95,15 @@ fn run_gate(
 /// gate-fail verdict, `models verify` exits 1 when the root does not verify; every other verb is
 /// [`run_models`] and exits 0 on success.
 pub(crate) fn run_models_with_code(
-    cmd: crate::cli::ModelsCommand,
+    cmd: codex_client::cli::ModelsCommand,
 ) -> (Result<String, CodexError>, u8) {
     match cmd {
-        crate::cli::ModelsCommand::Gate {
+        codex_client::cli::ModelsCommand::Gate {
             id,
             transcripts,
             json,
         } => run_gate(&id, transcripts.as_deref(), json),
-        crate::cli::ModelsCommand::Verify { json } => run_verify(json),
+        codex_client::cli::ModelsCommand::Verify { json } => run_verify(json),
         other => (run_models(other), 0),
     }
 }
@@ -261,14 +262,14 @@ fn run_relocate(
         )));
     }
     let report = codex_models::relocate::copy_verified(&from, &to).map_err(coded)?;
-    let config_path = crate::config_cmd::set_models_dir(Some(&to.display().to_string()))?;
+    let config_path = set_models_dir(Some(&to.display().to_string()))?;
     // the switch must leave a readable root behind
     let readable = to.is_dir() && std::fs::read_dir(&to).is_ok();
     let mut note = String::new();
     let mut fell_back = false;
     if !readable {
         if fallback {
-            crate::config_cmd::set_models_dir(None)?;
+            set_models_dir(None)?;
             fell_back = true;
             note = format!(
                 "the target `{}` is not a readable directory; --fallback kept the default root `{}`",
@@ -531,8 +532,8 @@ fn run_fetch(id: &str, from: Option<&str>, json: bool) -> Result<String, CodexEr
 }
 
 /// Run `codex models …`.
-pub(crate) fn run_models(cmd: crate::cli::ModelsCommand) -> Result<String, CodexError> {
-    use crate::cli::ModelsCommand;
+pub(crate) fn run_models(cmd: codex_client::cli::ModelsCommand) -> Result<String, CodexError> {
+    use codex_client::cli::ModelsCommand;
     match cmd {
         ModelsCommand::List { json } => {
             let rows = domain::list_rows();

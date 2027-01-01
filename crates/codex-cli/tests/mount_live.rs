@@ -285,7 +285,14 @@ fn mount_plan_names_the_helper_the_share_and_the_driver() {
         return;
     }
     assert_eq!(plan["driver"], "fuse-t");
-    assert_eq!(plan["argv"][0], "codex-mount-fuse");
+    // T204: the adapter is a hidden subcommand of the engine (`codexd mount-fuse …`)
+    assert!(
+        plan["argv"][0]
+            .as_str()
+            .is_some_and(|first| first == "codexd" || first.ends_with("/codexd")),
+        "{plan}"
+    );
+    assert_eq!(plan["argv"][1], "mount-fuse");
     let argv: Vec<&str> = plan["argv"]
         .as_array()
         .expect("argv")
@@ -335,13 +342,15 @@ fn the_helper_without_a_socket_is_a_typed_error_and_declares_its_capabilities() 
     let temp = TempDir::new().expect("tempdir");
     let home = temp.path().join("home");
     std::fs::create_dir_all(&home).expect("home");
-    let helper = codex_bin().with_file_name("codex-mount-fuse");
+    let helper = codex_bin().with_file_name("codexd");
     if !helper.is_file() {
         return;
     }
     let run = |args: &[&str]| {
+        let mut full = vec!["mount-fuse"];
+        full.extend_from_slice(args);
         Command::new(&helper)
-            .args(args)
+            .args(&full)
             .env_clear()
             .env("HOME", &home)
             .env("CODEX_STATE_DIR", temp.path().join("nostate"))

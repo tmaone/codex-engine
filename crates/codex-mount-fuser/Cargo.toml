@@ -12,9 +12,9 @@ keywords.workspace = true
 categories.workspace = true
 publish.workspace = true
 
-[[bin]]
-name = "codex-mount-fuser"
-path = "src/main.rs"
+[lib]
+name = "codex_mount_fuser"
+path = "src/lib.rs"
 
 [lints]
 workspace = true

@@ -395,8 +395,12 @@ mod adapter {
     }
 }
 
-fn main() {
-    let argv: Vec<String> = std::env::args().skip(1).collect();
+/// The adapter entry (`codexd mount-fuse …`, ORD-200 / T204): run the libfuse(-t) adapter.
+pub fn run() {
+    let mut argv: Vec<String> = std::env::args().skip(1).collect();
+    if argv.first().is_some_and(|arg| arg == "mount-fuse") {
+        argv.remove(0);
+    }
     let args = match parse_args(&argv) {
         Ok(args) => args,
         Err(message) => {

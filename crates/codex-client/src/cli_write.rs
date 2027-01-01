@@ -36,9 +36,9 @@ use codex_write::{
 };
 use serde_json::Value;
 
-use crate::addr::Address;
-use crate::addr::{AddressEnv, resolve};
-use crate::literal::parse_value;
+use codex_proto::addr::Address;
+use codex_proto::addr::{AddressEnv, resolve};
+use codex_proto::literal::parse_value;
 
 fn usage_error(message: impl Into<String>, hint: impl Into<String>) -> CodexError {
     CodexError::Coded(ErrorPayload::new(ErrorCode::Parse, message).with_hint(hint))
@@ -193,7 +193,8 @@ fn value_summary(value: &DataValue) -> String {
 }
 
 /// The result of one `set` cell operation through the gate (T116: also used by `codex run`).
-pub(crate) enum SetOutcome {
+#[allow(missing_debug_implementations)]
+pub enum SetOutcome {
     /// A commit was recorded; `warnings` are the plan's warnings.
     Committed {
         /// The commit record.
@@ -225,7 +226,7 @@ pub(crate) enum SetOutcome {
 /// The root the ENV configuration surfaces are written against: the codex config home, so a
 /// real `/etc/environment` (or any temp fixture elsewhere) is outside it and needs the explicit
 /// outside-roots consent (`--allow-outside-state`).
-pub(crate) fn env_surface_root() -> PathBuf {
+pub fn env_surface_root() -> PathBuf {
     codex_proto::home::config_root(&codex_proto::home::env_lookup)
         .map(|resolved| resolved.dir)
         .unwrap_or_else(|| PathBuf::from("."))
@@ -339,7 +340,7 @@ fn set_target_cell(
 }
 
 /// Remove a variable from a shell rc file or env surface through the gate (`config env unset`).
-pub(crate) fn unset_file_cell(
+pub fn unset_file_cell(
     file: &Path,
     cell: &codex_proto::CellPath,
     root: &Path,
@@ -360,7 +361,7 @@ pub(crate) fn unset_file_cell(
 
 /// Resolve one address, plan it through the write gate, commit it (one re-plan on the §9.4 CAS
 /// `E_CONFLICT`), or return the plan on `dry_run`. Shared by `codex set` and `codex run` `set`.
-pub(crate) fn set_cell(
+pub fn set_cell(
     addr: &str,
     op: Op,
     value: DataValue,
@@ -409,7 +410,7 @@ pub(crate) fn set_cell(
 }
 
 /// Run `codex set <addr> (=|+=|-=) <value>`.
-pub(crate) fn run_set(
+pub fn run_set(
     addr: &str,
     op_text: &str,
     value_text: &str,
@@ -435,7 +436,7 @@ pub(crate) fn run_set(
 }
 
 /// Render one `set` outcome (text or `--json`); shared by `codex set` and `config env unset`.
-pub(crate) fn render_outcome(
+pub fn render_outcome(
     addr: &str,
     op: Op,
     outcome: &SetOutcome,
@@ -528,7 +529,7 @@ fn should_replan(err: &CodexError, replanned: bool) -> bool {
 }
 
 /// Run `codex rollback <addr> [-n N]` or `codex rollback --file <path>@<hash>`.
-pub(crate) fn run_rollback(
+pub fn run_rollback(
     addr: Option<&str>,
     file_spec: Option<&str>,
     steps: u32,

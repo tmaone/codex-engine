@@ -44,7 +44,7 @@ pub(crate) fn run_intent(cmd: crate::cli::IntentCommand) -> Result<String, Codex
     let engine = Engine::from_env();
     match cmd {
         IntentCommand::Plan { text, json } => {
-            let graph = crate::host_graph();
+            let graph = codex_client::host_graph::host_graph();
             let epoch = graph.epoch().get();
             let record = engine.plan(&text, &actor(), epoch)?;
             if json {
@@ -69,7 +69,7 @@ pub(crate) fn run_intent(cmd: crate::cli::IntentCommand) -> Result<String, Codex
             yes,
             dry_run,
         } => {
-            let graph = crate::host_graph();
+            let graph = codex_client::host_graph::host_graph();
             let id = if engine.load(&target).is_ok() {
                 target.clone()
             } else {
@@ -165,7 +165,7 @@ pub(crate) fn run_intent(cmd: crate::cli::IntentCommand) -> Result<String, Codex
             }
         }
         IntentCommand::Undo { id, json } => {
-            let graph = crate::host_graph();
+            let graph = codex_client::host_graph::host_graph();
             let record = engine.undo(&id, &graph)?;
             if json {
                 record_json(&record)

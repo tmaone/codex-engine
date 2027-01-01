@@ -5,15 +5,19 @@ use codex_proto::CodexError;
 use std::path::PathBuf;
 
 /// Run the `codex job` subcommand.
-pub(crate) async fn run_job(cmd: crate::cli::JobCommand) -> Result<String, CodexError> {
+pub(crate) async fn run_job(cmd: codex_client::cli::JobCommand) -> Result<String, CodexError> {
     let store = JobStore::new(codex_jobs::config_home());
 
     match cmd {
-        crate::cli::JobCommand::List { json } => run_job_list(&store, json).await,
-        crate::cli::JobCommand::Run { name, now } => run_job_run(&store, &name, now).await,
-        crate::cli::JobCommand::Status { name, json } => run_job_status(&store, &name, json).await,
-        crate::cli::JobCommand::Enable { name } => run_job_enable(&store, &name, true).await,
-        crate::cli::JobCommand::Disable { name } => run_job_enable(&store, &name, false).await,
+        codex_client::cli::JobCommand::List { json } => run_job_list(&store, json).await,
+        codex_client::cli::JobCommand::Run { name, now } => run_job_run(&store, &name, now).await,
+        codex_client::cli::JobCommand::Status { name, json } => {
+            run_job_status(&store, &name, json).await
+        }
+        codex_client::cli::JobCommand::Enable { name } => run_job_enable(&store, &name, true).await,
+        codex_client::cli::JobCommand::Disable { name } => {
+            run_job_enable(&store, &name, false).await
+        }
     }
 }
 
@@ -49,7 +53,8 @@ async fn run_job_run(store: &JobStore, name: &str, _now: bool) -> Result<String,
     if let Some(job) = store.get_job(name)?
         && !job.verbs.is_empty()
     {
-        let outcome = crate::run::run_verbs(&job.verbs, false, false).map_err(|e| format!("{e}"));
+        let outcome =
+            codex_client::script::run_verbs(&job.verbs, false, false).map_err(|e| format!("{e}"));
         let run = runner.record_verb_result(name, outcome).map_err(|e| {
             CodexError::Coded(codex_proto::ErrorPayload::new(
                 codex_proto::ErrorCode::Validation,
@@ -159,7 +164,7 @@ async fn run_job_enable(store: &JobStore, name: &str, enabled: bool) -> Result<S
 
 /// Append a job run to the hash-chained audit log (`op: job.run`, path `job.<name>`).
 pub(crate) fn record_job_audit(agent: &str, name: &str, run: &codex_jobs::JobRun) {
-    if let Ok(root) = crate::audit_cmd::state_root() {
+    if let Ok(root) = super::audit::state_root() {
         let (result, code) = if run.status == "success" {
             ("ok", None)
         } else {
@@ -205,8 +210,8 @@ fn find_seed_root() -> Option<PathBuf> {
 /// Run the `codex seed check` / `codex seed build --check` / `codex seed install` command.
 ///
 /// Runs the M8.0 seed scripts with `--check` and reports the sha and elapsed time.
-pub(crate) async fn run_seed(cmd: crate::cli::SeedCommand) -> Result<String, CodexError> {
-    use crate::cli::SeedCommand;
+pub(crate) async fn run_seed(cmd: codex_client::cli::SeedCommand) -> Result<String, CodexError> {
+    use codex_client::cli::SeedCommand;
 
     let (check, json) = match cmd {
         SeedCommand::Install { json } => return install_seed_job(json).await,

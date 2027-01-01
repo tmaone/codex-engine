@@ -30,6 +30,29 @@ fn main() -> ExitCode {
         usage();
     };
     let rest = &argv[1..];
+    if codex_daemon::verbs::is_verb(verb) {
+        return codex_daemon::verbs::dispatch(&argv);
+    }
+    // T204 (ORD-200): the mount adapters are hidden subcommands of the engine — the
+    // `codex-mount-*` / `codex-9p` binaries are no longer installed.
+    match verb {
+        "mount-fuse" => {
+            codex_mount_fuse::run();
+            return ExitCode::SUCCESS;
+        }
+        "mount-fuser" | "mount-fuser-nfs" => {
+            codex_mount_fuser::run();
+            return ExitCode::SUCCESS;
+        }
+        "9p" => {
+            codex_9p::run::run();
+            return ExitCode::SUCCESS;
+        }
+        "get" | "tree" => {
+            return codex_daemon::verbs::engine_read::run(verb, rest);
+        }
+        _ => {}
+    }
     match verb {
         "--version" | "-V" => {
             println!("codexd {}", env!("CARGO_PKG_VERSION"));

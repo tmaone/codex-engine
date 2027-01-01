@@ -264,7 +264,7 @@ fn write_json<T: Serialize>(path: &PathBuf, value: &T) -> Result<(), ModelError>
         .map_err(|error| ModelError::validation(format!("cannot write state: {error}")))
 }
 
-pub(crate) fn audit(action: &str, detail: JsonValue) {
+pub fn audit(action: &str, detail: JsonValue) {
     let dir = models_dir();
     let _ = std::fs::create_dir_all(&dir);
     let line = json!({"at": now_secs(), "action": action, "detail": detail}).to_string();
@@ -278,7 +278,7 @@ pub(crate) fn audit(action: &str, detail: JsonValue) {
     }
 }
 
-pub(crate) fn now_secs() -> u64 {
+pub fn now_secs() -> u64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_secs())

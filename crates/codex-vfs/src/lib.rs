@@ -15,7 +15,7 @@
 
 #![allow(clippy::module_name_repetitions)]
 
-pub mod addr;
+pub use codex_proto::addr;
 pub mod caps;
 pub mod claims;
 pub mod conformance;
@@ -23,7 +23,7 @@ pub mod control;
 pub mod gate;
 pub mod graph;
 pub mod home;
-pub mod literal;
+pub use codex_proto::literal;
 pub mod mem;
 pub mod models;
 pub mod remote;

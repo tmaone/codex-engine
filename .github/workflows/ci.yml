@@ -40,6 +40,8 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Surface guard — no terminal UI in codex, no engine runtime in codex-workspace (ORD-196)
         run: bash tools/guard/surface.sh
+      - name: CLI verb seam guard — codex-cli links no heavy engine crate (ORD-200)
+        run: bash tools/guard/cli-deps.sh
       - name: Test
         run: cargo test --workspace --no-fail-fast
       - name: 9P v9fs mount (Linux kernel client, best-effort; ORD-194)

@@ -73,13 +73,12 @@ fn probe_host(driver: &str) -> bool {
             // mount: "MFMount() failed: macFUSE's file system extension needs to be enabled…"),
             // and the helper built.
             Path::new("/Library/Filesystems/macfuse.fs").exists()
-                && Path::new(&helper_binary("codex-mount-fuser")).exists()
+                && Path::new(&helper_binary("codexd")).exists()
                 && macfuse_fskit_enabled()
         }
         "fuser-nfs" => {
             // fuser's experimental-macos-nfs needs macOS 27 or later (2-R100 §14.3).
-            Path::new(&helper_binary("codex-mount-fuser-nfs")).exists()
-                && macos_major_version() >= 27
+            Path::new(&helper_binary("codexd")).exists() && macos_major_version() >= 27
         }
         "fuse-t-fskit" => probe_host("fuse-t") && Path::new("/Applications/fuse-t.app").exists(),
         "fuse-t" => {
@@ -298,15 +297,18 @@ pub(crate) fn plan_for(request: &MountRequest<'_>) -> MountPlan {
         server_args.push("--ro".to_string());
     }
     let mut argv = Vec::new();
+    let codexd = helper_binary("codexd");
     match driver {
         "fuse-t" | "fuse3" => {
-            argv.push("codex-mount-fuse".to_string());
+            argv.push(codexd);
+            argv.push("mount-fuse".to_string());
             argv.push("--driver".to_string());
             argv.push(driver.to_string());
             argv.extend(server_args.iter().cloned());
         }
         "fuse-t-fskit" => {
-            argv.push("codex-mount-fuse".to_string());
+            argv.push(codexd);
+            argv.push("mount-fuse".to_string());
             argv.push("--driver".to_string());
             argv.push(driver.to_string());
             argv.push("--backend".to_string());
@@ -314,19 +316,21 @@ pub(crate) fn plan_for(request: &MountRequest<'_>) -> MountPlan {
             argv.extend(server_args.iter().cloned());
         }
         "macfuse" => {
-            argv.push("codex-mount-fuser".to_string());
+            argv.push(codexd);
+            argv.push("mount-fuser".to_string());
             argv.push("--driver".to_string());
             argv.push(driver.to_string());
             argv.extend(server_args.iter().cloned());
         }
         "fuser-nfs" => {
-            argv.push("codex-mount-fuser-nfs".to_string());
+            argv.push(codexd);
+            argv.push("mount-fuser-nfs".to_string());
             argv.push("--driver".to_string());
             argv.push(driver.to_string());
             argv.extend(server_args.iter().cloned());
         }
         _ => {
-            argv.push(format!("codex-mount-{driver}"));
+            argv.push(helper_binary(&format!("codex-mount-{driver}")));
             argv.extend(server_args.iter().cloned());
         }
     }
@@ -412,8 +416,8 @@ fn split_target(target: &str) -> (String, String) {
     }
 }
 
-/// The helper binary: a sibling of this executable first (a cargo build puts `codex` and
-/// `codex-mount-fuse` in the same directory), else the name on PATH.
+/// The helper binary: a sibling of this executable first (a cargo build puts `codexd` and the
+/// other binaries in the same directory), else the name on PATH.
 pub(crate) fn helper_binary(name: &str) -> String {
     if let Ok(current) = std::env::current_exe()
         && let Some(dir) = current.parent()
@@ -1166,9 +1170,10 @@ mod tests {
             read_only: false,
             source: None,
         });
-        assert_eq!(fskit.argv[0], "codex-mount-fuse");
+        assert_eq!(fskit.argv[0], "codexd");
+        assert_eq!(fskit.argv[1], "mount-fuse");
         assert_eq!(
-            &fskit.argv[1..5],
+            &fskit.argv[2..6],
             ["--driver", "fuse-t-fskit", "--backend", "fskit"]
         );
         assert!(fskit.argv.contains(&"--prefix".to_string()));
@@ -1204,8 +1209,9 @@ mod tests {
             read_only: false,
             source: None,
         });
-        assert_eq!(fuset.argv[0], "codex-mount-fuse");
-        assert_eq!(&fuset.argv[1..3], ["--driver", "fuse-t"]);
+        assert_eq!(fuset.argv[0], "codexd");
+        assert_eq!(fuset.argv[1], "mount-fuse");
+        assert_eq!(&fuset.argv[2..4], ["--driver", "fuse-t"]);
         assert!(fuset.options.contains(&"subtype=codex-fuse-t".to_string()));
         assert!(fuset.options.contains(&"address=node.titan.*".to_string()));
 
@@ -1238,8 +1244,9 @@ mod tests {
             read_only: false,
             source: None,
         });
-        assert_eq!(fuse3.argv[0], "codex-mount-fuse");
-        assert_eq!(&fuse3.argv[1..3], ["--driver", "fuse3"]);
+        assert_eq!(fuse3.argv[0], "codexd");
+        assert_eq!(fuse3.argv[1], "mount-fuse");
+        assert_eq!(&fuse3.argv[2..4], ["--driver", "fuse3"]);
         assert!(fuse3.options.contains(&"subtype=codex-fuse3".to_string()));
     }
 

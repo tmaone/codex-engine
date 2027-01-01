@@ -19,6 +19,7 @@
 
 pub mod client;
 pub mod proto;
+pub mod run;
 pub mod server;
 
 pub use client::{P9Client, P9Volume};

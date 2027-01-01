@@ -12,9 +12,9 @@ keywords.workspace = true
 categories.workspace = true
 publish.workspace = true
 
-[[bin]]
-name = "codex-mount-fuse"
-path = "src/main.rs"
+[lib]
+name = "codex_mount_fuse"
+path = "src/lib.rs"
 
 [lints]
 # the workspace lints spelled out with one change: the FFI boundary of the adapter is the one place

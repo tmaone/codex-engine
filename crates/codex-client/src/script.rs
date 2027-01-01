@@ -31,11 +31,11 @@ use serde_json::Value as JsonValue;
 use codex_graph::{SwitchStore, SwitchValueType as GraphSwitchType};
 
 /// Stdout capture cap (bytes): 8 MiB → `E_TOO_LARGE` (T115 decision).
-pub(crate) const STDOUT_CAP: usize = 8 * 1024 * 1024;
+pub const STDOUT_CAP: usize = 8 * 1024 * 1024;
 /// Stderr cap (bytes): 8 MiB, keeping the tail for the non-zero-exit message.
-pub(crate) const STDERR_CAP: usize = 8 * 1024 * 1024;
+pub const STDERR_CAP: usize = 8 * 1024 * 1024;
 
-pub(crate) type Plans = Rc<RefCell<Vec<String>>>;
+pub type Plans = Rc<RefCell<Vec<String>>>;
 
 struct CliHost {
     dry_run: bool,
@@ -454,8 +454,8 @@ impl Host for CliHost {
             AssignOp::Append => Op::SetAppend,
             AssignOp::Remove => Op::SetRemove,
         };
-        match crate::write::set_cell(addr, wire_op, value.clone(), self.dry_run, false, false) {
-            Ok(crate::write::SetOutcome::DryRun { plan }) => {
+        match crate::cli_write::set_cell(addr, wire_op, value.clone(), self.dry_run, false, false) {
+            Ok(crate::cli_write::SetOutcome::DryRun { plan }) => {
                 let rendered = render_plan(&plan);
                 let mut plans = self.plans.borrow_mut();
                 for line in rendered.trim_end_matches('\n').lines() {
@@ -463,9 +463,9 @@ impl Host for CliHost {
                 }
                 Ok(WriteOutcome::DryRun)
             }
-            Ok(crate::write::SetOutcome::Committed { .. }) => Ok(WriteOutcome::Committed),
-            Ok(crate::write::SetOutcome::Unchanged { .. }) => Ok(WriteOutcome::Unchanged),
-            Ok(crate::write::SetOutcome::Adapter { plan, committed }) => {
+            Ok(crate::cli_write::SetOutcome::Committed { .. }) => Ok(WriteOutcome::Committed),
+            Ok(crate::cli_write::SetOutcome::Unchanged { .. }) => Ok(WriteOutcome::Unchanged),
+            Ok(crate::cli_write::SetOutcome::Adapter { plan, committed }) => {
                 if committed {
                     Ok(WriteOutcome::Committed)
                 } else {
@@ -496,7 +496,7 @@ impl Host for CliHost {
     /// T184: the graph-read builtin `get(cell)` — read one cell through the host's graph.
     /// An absent cell is `Ok(None)` (the typed absence); a decode failure is `E_VALIDATION`.
     fn read_cell(&mut self, path: &str) -> Result<Option<DataValue>, EvalError> {
-        let graph = crate::host_graph();
+        let graph = crate::host_graph::host_graph();
         match graph.resolve_str(path) {
             Ok(cell) => Ok(Some(cell.value.clone())),
             Err(error) => match error.to_payload().code {
@@ -519,7 +519,7 @@ impl Host for CliHost {
         let engine = codex_intent::Engine::from_env();
         let record = match call.verb.as_str() {
             "plan" => {
-                let graph = crate::host_graph();
+                let graph = crate::host_graph::host_graph();
                 let epoch = graph.epoch().get();
                 engine.plan(&call.arg, "lang", epoch)
             }
@@ -530,7 +530,7 @@ impl Host for CliHost {
                         "intent.run needs the write grant: this host is read-only",
                     ));
                 }
-                let graph = crate::host_graph();
+                let graph = crate::host_graph::host_graph();
                 // the host's grant is the write grant for on-demand runner steps (T184): with
                 // `--grant` the run passes it on, without it the engine refuses typed
                 let options = codex_intent::RunOptions {
@@ -667,7 +667,7 @@ fn read_script(path: &str) -> Result<String, CodexError> {
 }
 
 /// Run a script and return the stdout text (plans + final value in text or `--json` form).
-pub(crate) fn run_script(
+pub fn run_script(
     script: &str,
     args: &[String],
     json: bool,
@@ -677,7 +677,7 @@ pub(crate) fn run_script(
 }
 
 /// As [`run_script`], with the write grant (`--grant`).
-pub(crate) fn run_script_grant(
+pub fn run_script_grant(
     script: &str,
     args: &[String],
     json: bool,
@@ -690,13 +690,13 @@ pub(crate) fn run_script_grant(
 
 /// Run a verb-sequence job body (R23/T171): each verb is a codex-lang statement; the sequence is
 /// one program evaluated through the same resolver `codex run` uses, the last value the result.
-pub(crate) fn run_verbs(verbs: &[String], json: bool, dry_run: bool) -> Result<String, CodexError> {
+pub fn run_verbs(verbs: &[String], json: bool, dry_run: bool) -> Result<String, CodexError> {
     let source = strip_shebang(&verbs.join("\n"));
     evaluate_source(&source, &[], json, dry_run)
 }
 
 /// Evaluate one codex-lang source string and return the stdout text (plans + final value).
-pub(crate) fn evaluate_source(
+pub fn evaluate_source(
     source: &str,
     args: &[String],
     json: bool,
@@ -708,7 +708,7 @@ pub(crate) fn evaluate_source(
 /// Build the evaluator context the CLI host runs in: the host, the `env` bindings (`env.<NAME>`,
 /// the bare `ALL_CAPS` flat form, `PATH` as a list), and the script arguments — `args` and, as
 /// `codex.args`, the same list (T202: "args after `--` land in `codex.args`").
-pub(crate) fn session_ctx(
+pub fn session_ctx(
     args: &[String],
     dry_run: bool,
     grant: bool,
@@ -749,7 +749,7 @@ pub(crate) fn session_ctx(
 }
 
 /// Evaluate one source string in `ctx` and return its value (no output).
-pub(crate) fn eval_value_on(ctx: &mut Ctx, source: &str) -> Result<EvalValue, CodexError> {
+pub fn eval_value_on(ctx: &mut Ctx, source: &str) -> Result<EvalValue, CodexError> {
     ctx.set_source(source);
     let program = parse(source)?;
     let outcome = evaluate_program(&program, ctx);
@@ -764,7 +764,7 @@ pub(crate) fn eval_value_on(ctx: &mut Ctx, source: &str) -> Result<EvalValue, Co
 
 /// Evaluate one source string in `ctx` (a fresh or a long-lived REPL session context) and return
 /// the stdout text: plan lines, then the value in text or `--json` form.
-pub(crate) fn eval_on(
+pub fn eval_on(
     ctx: &mut Ctx,
     source: &str,
     json: bool,
@@ -786,7 +786,7 @@ pub(crate) fn eval_on(
 
 /// As [`evaluate_source`], with the write grant: `grant` lets `intent.run` execute through the
 /// gate (the eval `--grant` flag, T184); without it the host is read-only for intent runs.
-pub(crate) fn evaluate_source_grant(
+pub fn evaluate_source_grant(
     source: &str,
     args: &[String],
     json: bool,

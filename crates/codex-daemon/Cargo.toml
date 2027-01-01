@@ -24,14 +24,25 @@ path = "src/main.rs"
 workspace = true
 
 [dependencies]
+clap = { version = "4.6", features = ["derive"] }
 codex-client = { version = "0.1.0-rc.1", path = "../codex-client" }
 codex-cron = { version = "0.1.0-rc.1", path = "../codex-cron" }
+codex-graph = { version = "0.1.0-rc.1", path = "../codex-graph" }
+codex-index = { version = "0.1.0-rc.1", path = "../codex-index" }
 codex-intent = { version = "0.1.0-rc.1", path = "../codex-intent" }
 codex-jobs = { version = "0.1.0-rc.1", path = "../codex-jobs" }
+codex-lang = { version = "0.1.0-rc.1", path = "../codex-lang" }
 codex-mcp = { version = "0.1.0-rc.1", path = "../codex-mcp" }
+codex-models = { version = "0.1.0-rc.1", path = "../codex-models" }
+codex-mount-fuse = { version = "0.1.0-rc.1", path = "../codex-mount-fuse" }
+codex-mount-fuser = { version = "0.1.0-rc.1", path = "../codex-mount-fuser", features = ["nfs"] }
+codex-9p = { version = "0.1.0-rc.1", path = "../codex-9p" }
+codex-net = { version = "0.1.0-rc.1", path = "../codex-net" }
+codex-netnode = { version = "0.1.0-rc.1", path = "../codex-netnode" }
 codex-proto = { version = "0.1.0-rc.1", path = "../codex-proto" }
 codex-secrets = { version = "0.1.0-rc.1", path = "../codex-secrets" }
 codex-toolchain = { version = "0.1.0-rc.1", path = "../codex-toolchain" }
+codex-vfs = { version = "0.1.0-rc.1", path = "../codex-vfs" }
 codex-write = { version = "0.1.0-rc.1", path = "../codex-write" }
 serde_json = "1"
 signal-hook = "0.3"

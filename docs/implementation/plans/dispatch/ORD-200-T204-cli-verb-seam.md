@@ -65,4 +65,48 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+Executor: development session (sequential, `main`), 2027-01-01. Goal: the front `codex` becomes a
+thin client for real — the verbs that need the engine crates (`net`, `models`, `index`/`embed`/
+`recall`, `jobs`, `cron`, `mount`, `mcp`, `audit`/`agents`, the `home attach|status|detach` set)
+live in `codexd` and the front `exec`s `codexd <verb> <args…>` with inherited stdio; the mount
+adapters become `codexd` hidden subcommands; `tools/guard/cli-deps.sh` blocks any heavy crate in
+`codex-cli`'s normal tree and CI runs it. Out of scope: the REPL/eval/script surfaces, `config`,
+`help`, `home path|size|prune|migrate`, the local reads and `codex i` (kept), `codex-elevated`
+(unchanged), `data/`, secrets, the GPU job.
+
 ## RESULT
+
+Delivered; D0349; results `docs/implementation/plans/CLI-VERB-SEAM-RESULTS.md`; exit
+`tests/CLI-VERB-SEAM-EXIT.md`.
+
+1. **The seam** — `codex <verb>` → `exec codexd <verb> <args…>` (inherited stdio; `$CODEXD` /
+   sibling lookup; `E_DAEMON_DOWN` + `cargo build -p codex-daemon` hint when `codexd` is missing);
+   the front keeps the verb names in its help; `codexd <verb>` also runs one-shot with no daemon.
+2. **Moved** to `crates/codex-daemon/src/verbs/` (git-mv): net, models (+ `models_config.rs`),
+   index, embed, recall, job (+ seed), cron, mount/unmount, mcp, audit/agents, `home attach|status|
+   detach` (split out of `home_cmd.rs`), plus a hidden `get|tree` for the `node`/`jobs` roots. One
+   clap tree: `codex-client::cli` (was `codex-cli/src/cli.rs`); both binaries parse it.
+3. **Kept** in the front: REPL/eval/script/session, `config`, `help`, `version`, `home
+   path|size|prune|migrate`, `env`, `secret`, `contract`, `daemon`/`service` control, `set`/
+   `rollback`, local `get`/`tree`/`graph ls`, `codex i`. Shared glue: `codex-client::{script,
+   cli_write, host_graph, exit}`; `codex_proto::{addr, literal}` from `codex-vfs`.
+4. **Guard** — `tools/guard/cli-deps.sh`: `cli-deps guard: ok — codex-cli normal tree: 521 crates,
+   none of …`, exit 0; the 7 heavy deps moved to `codex-cli`'s `[dev-dependencies]` (integration
+   tests), the normal tree is clean; the CI `rust` job runs the guard after `surface.sh`.
+5. **Scope extension (recorded in D0349; no user available to confirm)** — the one forbidden edge
+   outside the enumerated paths was `codex-graph → codex-models → ort` (the `ModelsResolver`
+   reads `codex_models::domain`); the pure `domain` module was split into a new light crate
+   `crates/codex-model-domain` (`data/roster.json` with it), `codex-models` re-exports it as
+   `domain`, `codex-graph` depends on the light crate. Files outside the listed paths touched:
+   `crates/codex-graph/{Cargo.toml,src/models.rs}`, `crates/codex-models/{Cargo.toml,src/lib.rs}`,
+   `crates/codex-model-domain/**`, root `Cargo.toml`.
+6. **Mount adapters** — `codex-mount-fuse`, `codex-mount-fuser`, `codex-9p` lost their `[[bin]]`
+   targets (`pub fn run()`); `codexd mount-fuse|mount-fuser|mount-fuser-nfs|9p` hidden subcommands;
+   the mount plan spawns `codexd <adapter>`; the driver probes check the `codexd` sibling;
+   `codex-daemon/build.rs` adds the FUSE-T rpath. Carried: the `nfs` feature of codex-mount-fuser
+   is unified into the engine, so the macfuse (non-nfs) variant is not separately buildable.
+7. **Numbers** — `benches/RELEASE.md` § T204: `codex` 80,252,672 → 19,957,680 B, `codexd` 3,567,456 → 78,072,640 B, `codex get fs.cwd` p95 43.9 ms (median 41.8 ms), worst single-cell get median 41.2 ms (budget PASS).
+8. **Gates** — `cargo fmt --all -- --check` exit 0; `cargo clippy --workspace --all-targets -- -D
+   warnings` exit 0; `cargo test --workspace --no-fail-fast` green: 242 rows, 1445 passed / 0 failed / 3 ignored; docs built (`records
+   927`, `check.py` only the pre-existing `Q01`). Commit on `main` with explicit paths;
+   push per the sprint rule.

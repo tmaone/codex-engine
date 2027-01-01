@@ -64,7 +64,7 @@ pub(crate) fn run_slot(cmd: crate::cli::SlotCommand) -> Result<String, CodexErro
                     .collect::<Vec<_>>();
                 CandidateIndex::from_entries(entries)
             } else if let Some(dir) = &dir {
-                let graph = crate::host_graph();
+                let graph = codex_client::host_graph::host_graph();
                 CandidateIndex::from_graph_dir(&graph, dir)
             } else {
                 CandidateIndex::new()

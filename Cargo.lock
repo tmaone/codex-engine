@@ -1148,10 +1148,19 @@ dependencies = [
 name = "codex-client"
 version = "0.1.0-rc.1"
 dependencies = [
+ "clap",
+ "codex-dev",
+ "codex-formats",
  "codex-graph",
+ "codex-ground",
+ "codex-intent",
  "codex-journal",
+ "codex-lang",
+ "codex-net",
+ "codex-pkg",
  "codex-proto",
  "codex-redact",
+ "codex-toolchain",
  "codex-write",
  "serde_json",
  "tempfile",
@@ -1192,14 +1201,25 @@ dependencies = [
 name = "codex-daemon"
 version = "0.1.0-rc.1"
 dependencies = [
+ "clap",
+ "codex-9p",
  "codex-client",
  "codex-cron",
+ "codex-graph",
+ "codex-index",
  "codex-intent",
  "codex-jobs",
+ "codex-lang",
  "codex-mcp",
+ "codex-models",
+ "codex-mount-fuse",
+ "codex-mount-fuser",
+ "codex-net",
+ "codex-netnode",
  "codex-proto",
  "codex-secrets",
  "codex-toolchain",
+ "codex-vfs",
  "codex-write",
  "serde_json",
  "signal-hook",
@@ -1266,7 +1286,7 @@ dependencies = [
  "blake3",
  "codex-formats",
  "codex-journal",
- "codex-models",
+ "codex-model-domain",
  "codex-proto",
  "codex-write",
  "serde",
@@ -1373,10 +1393,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-model-domain"
+version = "0.1.0-rc.1"
+dependencies = [
+ "blake3",
+ "codex-proto",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
 name = "codex-models"
 version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
+ "codex-model-domain",
  "codex-proto",
  "ort",
  "serde",

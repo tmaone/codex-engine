@@ -5,3 +5,4 @@
 #![allow(clippy::module_name_repetitions)]
 
 pub mod engine;
+pub mod verbs;

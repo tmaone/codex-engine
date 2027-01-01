@@ -171,8 +171,8 @@ fn export_passphrase() -> Result<String, CodexError> {
 }
 
 /// Run `codex secret …`.
-pub(crate) fn run_secret(cmd: crate::cli::SecretCommand) -> Result<String, CodexError> {
-    use crate::cli::SecretCommand;
+pub(crate) fn run_secret(cmd: codex_client::cli::SecretCommand) -> Result<String, CodexError> {
+    use codex_client::cli::SecretCommand;
     match cmd {
         SecretCommand::Init { json } => {
             let path = vault_path()?;

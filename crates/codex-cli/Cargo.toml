@@ -27,19 +27,12 @@ codex-contract = { version = "0.1.0-rc.1", path = "../codex-contract" }
 codex-intent = { version = "0.1.0-rc.1", path = "../codex-intent" }
 codex-toolchain = { version = "0.1.0-rc.1", path = "../codex-toolchain" }
 codex-dev = { version = "0.1.0-rc.1", path = "../codex-dev" }
-codex-netnode = { version = "0.1.0-rc.1", path = "../codex-netnode" }
-codex-vfs = { version = "0.1.0-rc.1", path = "../codex-vfs" }
 codex-secrets = { version = "0.1.0-rc.1", path = "../codex-secrets" }
-codex-cron = { version = "0.1.0-rc.1", path = "../codex-cron" }
 codex-elevated = { version = "0.1.0-rc.1", path = "../codex-elevated" }
 codex-formats = { version = "0.1.0-rc.1", path = "../codex-formats" }
 codex-graph = { version = "0.1.0-rc.1", path = "../codex-graph" }
 codex-ground = { version = "0.1.0-rc.1", path = "../codex-ground" }
-codex-index = { version = "0.1.0-rc.1", path = "../codex-index" }
-codex-jobs = { version = "0.1.0-rc.1", path = "../codex-jobs" }
-codex-models = { version = "0.1.0-rc.1", path = "../codex-models" }
 codex-lang = { version = "0.1.0-rc.1", path = "../codex-lang" }
-codex-mcp = { version = "0.1.0-rc.1", path = "../codex-mcp" }
 codex-pkg = { version = "0.1.0-rc.1", path = "../codex-pkg" }
 codex-journal = { version = "0.1.0-rc.1", path = "../codex-journal" }
 codex-redact = { version = "0.1.0-rc.1", path = "../codex-redact" }
@@ -55,4 +48,13 @@ tokio = { version = "1", features = ["rt-multi-thread", "time", "process", "sign
 
 [dev-dependencies]
 codex-9p = { version = "0.1.0-rc.1", path = "../codex-9p" }
+# T204: the integration tests still drive the moved verbs' libraries directly (the guard is on
+# the normal tree: `cargo tree -p codex-cli -e normal`); the `codex` binary itself links none.
+codex-cron = { version = "0.1.0-rc.1", path = "../codex-cron" }
+codex-index = { version = "0.1.0-rc.1", path = "../codex-index" }
+codex-jobs = { version = "0.1.0-rc.1", path = "../codex-jobs" }
+codex-mcp = { version = "0.1.0-rc.1", path = "../codex-mcp" }
+codex-models = { version = "0.1.0-rc.1", path = "../codex-models" }
+codex-netnode = { version = "0.1.0-rc.1", path = "../codex-netnode" }
+codex-vfs = { version = "0.1.0-rc.1", path = "../codex-vfs" }
 tempfile = "3"

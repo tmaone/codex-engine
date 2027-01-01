@@ -70,6 +70,7 @@
 
 #![deny(missing_docs)]
 
+pub mod addr;
 pub mod cell;
 pub mod env;
 pub mod envelope;
@@ -77,6 +78,7 @@ pub mod epoch;
 pub mod error;
 pub mod facet;
 pub mod home;
+pub mod literal;
 pub mod motion;
 pub mod path;
 pub mod span;

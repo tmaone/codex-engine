@@ -27,6 +27,7 @@ members = [
     "crates/codex-toolchain",
     "crates/codex-dev",
     "crates/codex-netnode",
+    "crates/codex-model-domain",
     "crates/codex-models",
     "crates/codex-fuzz",
     "crates/codex-vfs",

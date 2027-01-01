@@ -3,7 +3,7 @@
 //! `models.coverage.<function>`, `models.tuning.<id>` and the class views. Data and logic live in
 //! `codex_models::domain`; this resolver only shapes cells.
 
-use codex_models::domain;
+use codex_model_domain::domain;
 use codex_proto::{Cell, CellKind, CellPath, CodexError, DataValue, Facet, FacetMap, SegmentKind};
 use serde_json::{Value as JsonValue, json};
 

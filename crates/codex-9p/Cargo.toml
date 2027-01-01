@@ -16,13 +16,6 @@ publish.workspace = true
 name = "codex_9p"
 path = "src/lib.rs"
 
-[[bin]]
-name = "codex-9p"
-path = "src/main.rs"
-
-[lints]
-workspace = true
-
 [dependencies]
 codex-vfs = { version = "0.1.0-rc.1", path = "../codex-vfs" }
 

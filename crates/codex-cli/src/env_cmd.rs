@@ -12,7 +12,7 @@ use codex_client::planes::{MASK, StagedPlaneEdit, is_secret_name, save_staged};
 use codex_graph::env_card::CardStore;
 use codex_graph::planes::PlaneSet;
 
-use crate::cli::{EnvArgs, EnvCommand};
+use codex_client::cli::{EnvArgs, EnvCommand};
 
 /// Load the plane set: a fixture JSON, or the process environment (system plane, program
 /// inherits).
@@ -442,19 +442,29 @@ fn run_unset(
     // an ENV surface is judged against the config home (like `graph set`), not the given root,
     // so `/etc/environment` and temp files need the explicit outside-roots consent
     let gate_root = if codex_formats::is_env_surface(file) {
-        crate::write::env_surface_root()
+        codex_client::cli_write::env_surface_root()
     } else {
         root.to_path_buf()
     };
-    let outcome =
-        match crate::write::unset_file_cell(file, &cell, &gate_root, !commit, allow_outside) {
-            Ok(outcome) => outcome,
-            Err(error) => {
-                eprintln!("codex env: refused: {error}");
-                return 1;
-            }
-        };
-    match crate::write::render_outcome(&display, codex_write::Op::SetRemove, &outcome, false) {
+    let outcome = match codex_client::cli_write::unset_file_cell(
+        file,
+        &cell,
+        &gate_root,
+        !commit,
+        allow_outside,
+    ) {
+        Ok(outcome) => outcome,
+        Err(error) => {
+            eprintln!("codex env: refused: {error}");
+            return 1;
+        }
+    };
+    match codex_client::cli_write::render_outcome(
+        &display,
+        codex_write::Op::SetRemove,
+        &outcome,
+        false,
+    ) {
         Ok(rendered) => print!("{rendered}"),
         Err(error) => {
             eprintln!("codex env: {error}");

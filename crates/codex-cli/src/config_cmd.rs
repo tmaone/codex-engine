@@ -378,24 +378,6 @@ fn config_root() -> Result<PathBuf, CodexError> {
     Ok(resolved.dir)
 }
 
-/// Write (or clear) `models.dir` in the config file through the same palette `codex config set`
-/// uses — `models relocate` and its `--fallback` call this instead of editing by hand (T206).
-/// Returns the config file written.
-pub(crate) fn set_models_dir(dir: Option<&str>) -> Result<PathBuf, CodexError> {
-    let root = config_root()?;
-    let path = root.join("config.toml");
-    match dir {
-        Some(dir) => {
-            let literal = toml_string(dir);
-            set_in_file(&path, Some("models"), "dir", &literal)?;
-        }
-        None => {
-            reset_in_file(&path, Some("models"), "dir")?;
-        }
-    }
-    Ok(path)
-}
-
 fn find_section(name: &str) -> Result<&'static SectionSpec, CodexError> {
     SECTIONS
         .iter()

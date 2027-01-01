@@ -1,6 +1,6 @@
 //! `codex-9p` — the 9P2000.L export of a codex-mountd volume (ORD-194 / T198).
 //!
-//! ```
+//! ```text
 //! codex-9p --socket <codex-mountd volume endpoint> --listen <unix socket path> [--tcp 127.0.0.1:564]
 //! ```
 //!
@@ -12,7 +12,7 @@ use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use codex_9p::{Server, ServerOptions};
+use crate::{Server, ServerOptions};
 use codex_vfs::RemoteVolume;
 
 fn usage() -> ! {
@@ -22,8 +22,12 @@ fn usage() -> ! {
     std::process::exit(2);
 }
 
-fn main() {
-    let argv: Vec<String> = std::env::args().skip(1).collect();
+/// The adapter entry (`codexd 9p …`, ORD-200 / T204): serve the volume over 9P2000.L.
+pub fn run() {
+    let mut argv: Vec<String> = std::env::args().skip(1).collect();
+    if argv.first().is_some_and(|arg| arg == "9p") {
+        argv.remove(0);
+    }
     let mut socket: Option<PathBuf> = None;
     let mut listen: Option<PathBuf> = None;
     let mut tcp: Option<String> = None;

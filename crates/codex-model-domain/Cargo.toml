@@ -1,0 +1,26 @@
+[package]
+name = "codex-model-domain"
+description = "The models root domain's data and logic (§30.13–§30.16): the adopted roster, enlistment, the binding cells, coverage, host facts and the derived tuning profile — pure tables, no model runtime and no ORT (T204: split out of codex-models so codex-graph and the thin front do not link the embedder)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+blake3 = "1"
+codex-proto = { version = "0.1.0-rc.1", path = "../codex-proto" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
