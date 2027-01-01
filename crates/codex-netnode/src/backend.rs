@@ -54,6 +54,21 @@ impl RemoteBackend {
             .map_err(|error| coded(ErrorCode::Unavailable, error.to_string()))
     }
 
+    /// The mounted peer aliases (T209: placement consults the roster's peers).
+    pub fn peer_aliases(&self) -> Vec<String> {
+        self.mounted_aliases()
+            .map(|aliases| aliases.into_iter().map(|alias| alias.alias).collect())
+            .unwrap_or_default()
+    }
+
+    /// A client for a mounted peer alias, or `None` when the alias is not mounted or the peer
+    /// cannot be dialled (T209).
+    pub fn peer_client(&self, alias_name: &str) -> Option<NodeClient> {
+        let aliases = self.mounted_aliases().ok()?;
+        let alias = aliases.iter().find(|entry| entry.alias == alias_name)?;
+        self.connect(alias).ok()
+    }
+
     /// Dial the alias's remote node.
     fn connect(&self, alias: &Alias) -> Result<NodeClient, CodexError> {
         let key = state::load_key(&self.state_dir, true)

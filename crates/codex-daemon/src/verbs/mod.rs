@@ -14,6 +14,7 @@ pub mod engine_read;
 pub(crate) mod home;
 pub(crate) mod index;
 pub(crate) mod job;
+pub(crate) mod jobs;
 pub(crate) mod mcp;
 pub(crate) mod models;
 mod models_config;
@@ -29,9 +30,9 @@ use codex_client::cli::{AgentsCommand, Cli, Command, HomeCommand, IndexCommand, 
 use codex_client::exit::finish;
 
 /// The top-level verbs the engine owns (the front hands these off).
-pub const VERBS: [&str; 17] = [
-    "net", "models", "index", "switches", "embed", "recall", "job", "seed", "cron", "mount",
-    "unmount", "dispatch", "mcp", "audit", "agents", "home", "srv",
+pub const VERBS: [&str; 18] = [
+    "net", "models", "index", "switches", "embed", "recall", "job", "jobs", "seed", "cron",
+    "mount", "unmount", "dispatch", "mcp", "audit", "agents", "home", "srv",
 ];
 
 /// Whether `verb` is an engine verb (`codexd <verb>`).
@@ -100,6 +101,7 @@ pub fn dispatch(args: &[String]) -> ExitCode {
         }),
         Command::Embed { texts, json, tiny } => finish(embed::run(&texts, json, tiny)),
         Command::Srv { command } => finish(srv::run(command)),
+        Command::Jobs { command } => finish(jobs::run(command)),
         Command::Recall {
             query,
             json,

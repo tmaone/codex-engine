@@ -16,6 +16,7 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+blake3 = "1.8"
 codex-graph = { version = "0.1.0-rc.1", path = "../codex-graph" }
 codex-proto = { version = "0.1.0-rc.1", path = "../codex-proto" }
 serde = { version = "1", features = ["derive"] }

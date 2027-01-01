@@ -18,6 +18,8 @@ use serde_json::Value;
 use thiserror::Error;
 use tokio::process::Command as TokioCommand;
 
+pub mod action;
+
 /// Job schedule type.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "lowercase")]
@@ -643,12 +645,71 @@ pub fn parse_interval_next(interval: &str, from: DateTime<Utc>) -> Option<DateTi
 #[derive(Debug)]
 pub struct JobResolver {
     store: JobStore,
+    /// The action root (`<state>/jobs`): the T209 ledger of submitted jobs (`jobs.<id>`).
+    actions: Option<PathBuf>,
 }
 
 impl JobResolver {
     /// Create a new job resolver over a job store.
     pub fn new(store: JobStore) -> Self {
-        Self { store }
+        Self {
+            store,
+            actions: None,
+        }
+    }
+
+    /// A resolver over a store and an action root: the job definitions (`jobs.<name>`) and the
+    /// submitted action jobs of the ledger (`jobs.<id>`, T209).
+    pub fn with_actions(store: JobStore, actions: PathBuf) -> Self {
+        Self {
+            store,
+            actions: Some(actions),
+        }
+    }
+
+    /// One ledger record, when an action root is set and the record exists.
+    fn record(&self, id: &str) -> Option<action::JobRecord> {
+        let root = self.actions.as_ref()?;
+        action::Ledger::new(root).get(id).ok().flatten()
+    }
+
+    /// Resolve `jobs.<id>[.<field>]` for a ledger record (T209).
+    fn resolve_record(
+        &self,
+        path: &CellPath,
+        record: &action::JobRecord,
+        rest: &[String],
+    ) -> Result<Cell, CodexError> {
+        match rest {
+            [] => cell_from_json(
+                path,
+                CellKind::Configuration,
+                record.to_json(),
+                format!(
+                    "action job {} ({}, {})",
+                    record.id, record.digest, record.state
+                ),
+            ),
+            [field] => match record.field(field) {
+                Some(value) => cell_from_json(
+                    path,
+                    CellKind::Configuration,
+                    value,
+                    format!("job.{}.{field}", record.id),
+                ),
+                None => Err(CodexError::NotFound {
+                    path: path.to_string(),
+                    candidates: action::RECORD_FIELDS
+                        .iter()
+                        .map(|f| (*f).to_string())
+                        .collect(),
+                }),
+            },
+            _ => Err(CodexError::NotFound {
+                path: path.to_string(),
+                candidates: Vec::new(),
+            }),
+        }
     }
 
     /// Resolve `job.<name>` and its sub-fields, plus the job facets `@last_run` / `@next_run`.
@@ -660,6 +721,10 @@ impl JobResolver {
         let name = &keys[0];
         let job = self.store.get_job(name).map_err(jobs_err)?;
         let Some(job) = job else {
+            // T209: a submitted action job (`jobs.<id>`), when the ledger has the record
+            if let Some(record) = self.record(name) {
+                return self.resolve_record(path, &record, &keys[1..]);
+            }
             return Err(CodexError::NotFound {
                 path: path.to_string(),
                 candidates: self.job_candidates(),
@@ -706,10 +771,19 @@ impl JobResolver {
     }
 
     fn job_candidates(&self) -> Vec<String> {
-        self.store
+        let mut names: Vec<String> = self
+            .store
             .load_jobs()
             .map(|jobs| jobs.keys().cloned().collect())
-            .unwrap_or_default()
+            .unwrap_or_default();
+        if let Some(root) = &self.actions
+            && let Ok(records) = action::Ledger::new(root).load()
+        {
+            names.extend(records.keys().cloned());
+        }
+        names.sort();
+        names.dedup();
+        names
     }
 
     /// Attach `@last_run`, `@next_run`, `@status`, `@last_result`, `@schedule` facets.
@@ -861,8 +935,16 @@ impl Resolver for JobResolver {
         let keys = key_segments(path)?;
         if keys.is_empty() {
             let jobs = self.store.load_jobs().map_err(jobs_err)?;
+            let mut names: Vec<String> = jobs.keys().cloned().collect();
+            if let Some(root) = &self.actions
+                && let Ok(records) = action::Ledger::new(root).load()
+            {
+                names.extend(records.keys().cloned());
+            }
+            names.sort();
+            names.dedup();
             let mut cells = Vec::new();
-            for name in jobs.keys() {
+            for name in &names {
                 let mut segments = path.segments.clone();
                 segments.push(codex_proto::Segment {
                     kind: codex_proto::SegmentKind::Key(name.clone()),
@@ -879,7 +961,13 @@ impl Resolver for JobResolver {
             return Ok(cells);
         }
         if keys.len() == 1 {
-            let names = job_field_names();
+            let names: Vec<String> = match self.record(&keys[0]) {
+                Some(_) => action::RECORD_FIELDS
+                    .iter()
+                    .map(|f| (*f).to_string())
+                    .collect(),
+                None => job_field_names(),
+            };
             let mut cells = Vec::new();
             for field in names {
                 let mut segments = path.segments.clone();
@@ -918,6 +1006,20 @@ pub fn config_home() -> PathBuf {
     codex_proto::home::config_root(&codex_proto::home::env_lookup)
         .map(|resolved| resolved.dir)
         .unwrap_or_else(|| PathBuf::from(".").join(".codex"))
+}
+
+/// The state root (`$CODEX_STATE_DIR`, else the home's `state` dir; T203) — where the action
+/// ledger and the action cache live (T209).
+pub fn state_root() -> PathBuf {
+    codex_proto::home::state_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir)
+        .unwrap_or_else(|| config_home().join("state"))
+}
+
+/// The action root: `<state>/jobs` — the ledger (`ledger.json`) and the action cache
+/// (`action-cache.json`) of T209.
+pub fn action_root() -> PathBuf {
+    state_root().join("jobs")
 }
 
 /// Load jobs from the default config location.

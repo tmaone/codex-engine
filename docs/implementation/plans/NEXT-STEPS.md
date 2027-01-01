@@ -935,3 +935,22 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - **Carried**: `srv/cpu` placeholder until ORD-207; one capability (`srv.read`) for the
   registry; remote `srv` resolves the entry record, not the entry's methods.
 - Docs: `SRV-REGISTRY-RESULTS.md`, `tests/SRV-REGISTRY-EXIT.md`, D0353.
+
+## T209 U3 — job digest, action cache, placement (2027-01-01, ORD-205)
+
+- **Digest** (`crates/codex-jobs/src/action.rs`): `D = "d1:" + BLAKE3(canonical work)` over
+  `{args, bundle, deterministic, inputs, toolchain}` (sorted, no node identity, no capability);
+  `bundle = b1:<16 hex>`; job id `j-<12 hex>` of `D`.
+- **Surface**: `codex jobs submit|status|result|cancel|cache list|clear` (engine verb,
+  `codex-daemon/src/verbs/jobs.rs`); the work runs on the local node (script host, JSON result).
+- **Action cache**: `<state>/jobs/action-cache.json`, key `(D, capability_class)` →
+  `{needs, result, provenance {node, capability, toolchain, time}}`; reuse `exact|class|any`
+  (default `class`); only deterministic results cached.
+- **Placement**: needs `model:<id>|cap:<x>|arch:<x>` (arch canonicalised arm64→aarch64); the
+  local node first, then the mounted peers (`CAPS`/`MODEL_CAPS`); GPU needs refused
+  `E_PLACEMENT` (recorded, not scheduled); mismatch `E_PLACEMENT` with the candidates.
+- **Result as a cell**: ledger `<state>/jobs/ledger.json` served by the `jobs` domain
+  (`JobResolver::with_actions`): `jobs.<id>.result`, `.state`, `.digest`, `.provenance`, ….
+- **Carried**: remote dispatch (`JOB_START` on the placed peer); a peer's `arch`; cancel on a
+  synchronous run; `srv/jobs` not listing the verbs yet.
+- Docs: `JOB-DIGEST-RESULTS.md`, `tests/JOB-DIGEST-EXIT.md`, D0354.

@@ -218,6 +218,12 @@ pub enum Command {
         #[command(subcommand)]
         command: SrvCommand,
     },
+    /// The job digest, the action cache and placement (T209; 2-R102 §3.4): submit work, read a
+    /// result, cancel a job, inspect the cache
+    Jobs {
+        #[command(subcommand)]
+        command: JobsCommand,
+    },
     /// Change the session location (`ctx.loc`; fs paths also set `ctx.cwd`)
     Cd {
         /// Location: an fs path (`/…`, `~…`, `.`, `..`, an existing dir) or a graph cell path
@@ -1995,6 +2001,86 @@ pub enum SrvCommand {
         /// The entry name (`cpu`, `models`, `jobs`, `graph`, `recall`, `audit`, `shares`)
         name: String,
         /// Print the entry record (name, endpoint, idl, grants, status) as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+/// `codex jobs …` — the job digest, the action cache and placement (T209 / ORD-205).
+#[derive(Debug, Subcommand)]
+pub enum JobsCommand {
+    /// Submit work: digest it, reuse a cached result, or place and run it
+    Submit {
+        /// The code bundle: a script file (its text is the bundle)
+        script: String,
+        /// An argument for the work (repeatable)
+        #[arg(long = "arg")]
+        args: Vec<String>,
+        /// An input blob id, content-addressed (repeatable)
+        #[arg(long = "input")]
+        inputs: Vec<String>,
+        /// A toolchain pin, key=value (repeatable)
+        #[arg(long = "toolchain")]
+        toolchain: Vec<String>,
+        /// A placement need: model:<id> | cap:<x> | arch:<x> (repeatable)
+        #[arg(long = "need")]
+        needs: Vec<String>,
+        /// The work is deterministic (only a deterministic result is cached)
+        #[arg(long)]
+        deterministic: bool,
+        /// The cache reuse policy: exact | class | any (default class)
+        #[arg(long, default_value = "class")]
+        reuse: String,
+        /// Do not read the action cache: always place and run
+        #[arg(long)]
+        no_cache: bool,
+        /// Print the job record as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Show a submitted job: state, digest, needs and provenance
+    Status {
+        /// The job id (`j-<12 hex>`) or the digest
+        id: String,
+        /// Print the record as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Print the result of a submitted job
+    Result {
+        /// The job id (`j-<12 hex>`) or the digest
+        id: String,
+        /// Print `{id, result}` as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Cancel a submitted job (a done job stays done)
+    Cancel {
+        /// The job id (`j-<12 hex>`) or the digest
+        id: String,
+        /// Print the record as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// The action cache: list | clear
+    Cache {
+        #[command(subcommand)]
+        command: JobsCacheCommand,
+    },
+}
+
+/// Subcommands of `codex jobs cache`.
+#[derive(Debug, Subcommand)]
+pub enum JobsCacheCommand {
+    /// List the cached results: digest, capability class, node, time
+    List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Drop every cached result
+    Clear {
+        /// Print as JSON
         #[arg(long)]
         json: bool,
     },

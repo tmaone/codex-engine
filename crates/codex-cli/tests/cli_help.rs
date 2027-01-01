@@ -63,6 +63,8 @@ DOMAINS                                 what the system knows and does
              the model domain: roster, enlistment, bindings, tuner, serving, the models root
   srv        list describe
              the node capability context: one srv entry per service, with its IDL
+  jobs       submit status result cancel cache
+             the job digest, the action cache and placement
 
 CONFIGURATION                           set here, or in the config / the environment
   CODEX_PATH        <dirs>              the script search path (`:`-separated)

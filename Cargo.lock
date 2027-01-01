@@ -1340,6 +1340,7 @@ dependencies = [
 name = "codex-jobs"
 version = "0.1.0-rc.1"
 dependencies = [
+ "blake3",
  "chrono",
  "codex-graph",
  "codex-proto",

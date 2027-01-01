@@ -18,8 +18,9 @@ pub fn engine_rooted(cell: &str) -> bool {
 
 fn engine_graph() -> codex_graph::Graph {
     let mut graph = codex_client::host_graph::host_graph();
-    graph.mount(Box::new(codex_jobs::JobResolver::new(
+    graph.mount(Box::new(codex_jobs::JobResolver::with_actions(
         codex_jobs::JobStore::new(codex_jobs::config_home()),
+        codex_jobs::action_root(),
     )));
     graph.mount(Box::new(codex_graph::NodeResolver::new(Box::new(
         codex_netnode::RemoteBackend::from_env(),
