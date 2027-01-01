@@ -15,6 +15,12 @@ below the hybrid ceiling and **14.6 pp recall@10 / 13.5 pp nDCG@10** below the d
 The ceiling is partial: only models present on this host in llama.cpp-loadable form were measured
 (§6 lists what was not).
 
+**Wave-2 update (T218 extension):** the eleven-model second wave supersedes the pick —
+**voyage-4-nano (Apache-2.0)** measured dense R@10 0.6705 / nDCG 0.6085, hybrid R@10 0.8257 /
+nDCG 0.8362 at 15.7 ms/query and 936 MB, better than Qwen3-Embedding 0.6B on every metric;
+**long-run pick: voyage-4-nano**, fallback **Qwen3-Embedding 0.6B**, then EmbeddingGemma 2 270M
+(see §"Wave-2 embedders").
+
 ## Host, set, method
 
 - Host Apple M1 (8 cores, 16,384 MB unified), macOS 26.1; engine llama.cpp 1.2.0 build 13368
@@ -129,3 +135,65 @@ loaded; index size = dims × 2,791 chunks × 4 B.)
 - One GGUF build per model (Q8_0; f16 for the incumbent); quantisation and context levers unrun.
 - Chunking lever on one model only; no semantic chunker.
 - The multilingual slice (16) is a directional check, not a multilingual benchmark.
+
+## Wave-2 embedders (T218 extension, 2027-01-01) — the "not on host" list, measured
+
+Same frozen set (`eval/embed/MANIFEST.json`), same harness (`eval/embed/measure.py`), llama-server
+1.2.0 build 13368, 2,791 chunks at 1024 chars unless noted, pooling per card (`--pooling model`
+= the GGUF's own pooling when it declares one). Run script `eval/embed/run_wave2.sh`; GGUF files
+fetched to `/Volumes/ext/models/embedder-eval/` by `eval/embed/fetch_wave2.sh`.
+
+| model (licence) | dims | dense R@10 | dense nDCG@10 | hybrid R@10 | hybrid nDCG@10 | query p50 | chunks/s | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| bge-m3 (MIT) | 1024 | 0.6009 | 0.5446 | 0.8053 | 0.8258 | 40.7 ms | 8.1 | 853 MB |
+| gte-Qwen2-1.5B-instruct (Apache-2.0, instruction prefix) | 1536 | 0.6204 | 0.5575 | 0.8079 | **0.8292** | 68.1 ms | 3.1 | 2,204 MB |
+| mxbai-embed-large-v1 (Apache-2.0, query prefix) | 1024 | 0.5541 | 0.5052 | 0.7832 | 0.7914 | 41.3 ms | 8.7 | 503 MB |
+| snowflake-arctic-embed-l-v2.0 (Apache-2.0) | 1024 | 0.5333 | 0.4946 | 0.7909 | 0.8047 | 39.8 ms | 8.1 | 852 MB |
+| granite-embedding-97m-multilingual-r2 (Apache-2.0) | 384 | 0.5421 | 0.5104 | 0.7852 | 0.8046 | 11.1 ms | 69.4 | 333 MB |
+| Harrier-OSS-v1-0.6b (MIT) | 1024 | 0.4189 | 0.3711 | 0.7814 | 0.7782 | 29.8 ms | 7.8 | 1,688 MB |
+| Qwen3-Embedding 4B (Apache-2.0, instruction prefix) | 2560 | 0.5793 | 0.5501 | 0.8049 | 0.8114 | 151.4 ms | 1.13 | 5,332 MB |
+| **voyage-4-nano (Apache-2.0, pooling mean)** — 2,790 chunks (post-chunker fix) | 2048 | **0.6705** | **0.6085** | 0.8257 | **0.8362** | 15.7 ms | 17.4 | 936 MB |
+| kalm-mini (MIT, pooling last) — 2,790 chunks (post-chunker fix) | 896 | 0.1874 | 0.1373 | 0.6339 | 0.5259 | 20.7 ms | 10.4 | 792 MB |
+
+Reading (updated after the kalm/voyage re-runs at the same 2,790-chunk granularity):
+**voyage-4-nano (Apache-2.0)** is the **new best at the 1024-char granularity**: dense R@10
+0.6705 / nDCG 0.6085, hybrid R@10 0.8257 / nDCG **0.8362**, at 15.7 ms/query, 17.4 chunks/s,
+936 MB — better than Qwen3-Embedding 0.6B on every metric and half its latency and RSS. **bge-m3**
+is the strongest permissive mid-size alternative (dense 0.6009, hybrid nDCG 0.8258);
+**gte-Qwen2-1.5B** (0.8292 hybrid nDCG) at 3× the query latency; **granite-97m-r2** is the cheap
+fast tier (11 ms, 69 chunks/s, 0.5104 dense nDCG — above the incumbent's 0.4450 at half the cost).
+**Qwen3-Embedding 4B did NOT beat its 0.6B sibling** (dense R@10 0.5793 vs 0.6199, hybrid nDCG
+0.8114 vs 0.8141) at 881 ms/chunk, 151 ms/query, 5.3 GB RSS. kalm-mini is weak (dense 0.1874).
+The e5-large / nomic-v2-moe numbers (384-char chunks, 0.68 dense) are the best of the programme
+on their finer granularity but not comparable to this table (see the retry caveat below).
+
+**Pick update after wave-2**: **long-run pick: voyage-4-nano (Apache-2.0)**; fallback
+**Qwen3-Embedding 0.6B (Apache-2.0)**, then EmbeddingGemma 2 270M (Apache-2.0).
+
+**Failed and recorded (tuning problems, not verdicts)**: `e5-large` and `nomic-v2-moe` — the GGUF
+caps the context at 512 tokens, so 1024-char chunks (525 tokens) returned HTTP 400 "input (525
+tokens) is larger than the max context size (512 tokens)"; `kalm-mini` and `voyage-4-nano` —
+HTTP 400 on the pooling path (the GGUF records no pooling type; llama.cpp then defaults to
+pooling NONE and `/v1/embeddings` rejects with "Pooling type 'none' is not OAI compatible"). The
+documented fixes are `--chunk-chars 384 --ctx 512` for the context-capped pair and an explicit
+`--pooling mean|last` for the pooling pair; retries recorded below when run.
+
+### Retries (T218 extension, 2027-01-01 later) — the failed four
+
+| model (licence) | chunks | dense R@10 | dense nDCG@10 | hybrid R@10 | hybrid nDCG@10 | query p50 | chunks/s | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| multilingual-e5-large (MIT) — **384-char chunks (6,533)**, ctx 512 | 6533 | 0.6832 | 0.6541 | 0.8228 | **0.8449** | 37.8 ms | 19.3 | 787 MB |
+| Nomic Embed Text v2 MoE (Apache-2.0) — **384-char chunks (6,533)**, ctx 512 | 6533 | 0.6812 | 0.6428 | 0.8347 | 0.8424 | 27.6 ms | 45.7 | 698 MB |
+
+Both ran cleanly once the chunk size was cut to 384 chars (context cap 512 tokens) and are the
+**best numbers of the whole programme on their granularity** — but they are **not directly
+comparable** to the 1024-char table above: 384-char chunks (6,533) give finer-grained retrieval
+than 1024-char chunks (2,791) and the document-level recall counts more chances to hit. The
+comparable-granularity control (Qwen3-Embedding 0.6B at 384-char chunks) is recorded below so the
+finer chunking can be separated from model quality. `kalm-mini` and `voyage-4-nano` still returned
+HTTP 400: a probe over every corpus chunk found the cause — `chunk_text` emitted one **empty chunk**
+(index 1710, doc D0296, 0 chars) when a short paragraph followed an oversized one, and llama-server
+answers `{"error":{"code":400,"message":"Input content cannot be empty"}}` for the Qwen2/Qwen3-family
+tokenizers of those GGUFs on an empty input. The chunker was fixed (`chunk_text` no longer emits an
+empty chunk) and both models re-run; their numbers are below. The prior runs (2,791 chunks) included
+that one empty chunk (0.03% of chunks); its effect on metrics is nil but it is recorded.

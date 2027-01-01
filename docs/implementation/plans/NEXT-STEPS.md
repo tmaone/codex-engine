@@ -1054,3 +1054,61 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   = 404 on HF). Carried: ceiling of 5 models only; deterministic queries flatter hybrid; no
   quantisation/context levers; ONNX-only locals unrunnable here.
 - Docs: `EMBEDDERS-RESULTS.md`, `tests/EMBEDDERS-EXIT.md`, D0361, `benches/M3.5.md` §5.
+
+## T218 rerankers + the two-stage stack (2027-01-01, ORD-214) — and the same-sitting extensions
+
+- **Harness** `eval/rerank/` (`rerank_eval.py`, README, `LICENCES.md`, `results/`): top-50 stage-1
+  lists from the frozen set (Qwen3-Embedding 0.6B dense; incumbent bge-small dense; hybrid
+  BM25+RRF60), best chunk ≤512 chars, `POST /v1/rerank` 50 docs/request, 4 concurrent,
+  llama-server 1.2.0 b13368 `--reranking`.
+- **Qwen3-Reranker 0.6B (Apache-2.0) measured**: on the Qwen3-Embedding 0.6B list nDCG@10
+  .5801 → **.6235** (+4.3 pp), MRR .6883 → **.7767** (+8.8 pp), R@10 .6199 → .6312; on the
+  incumbent list nDCG .4451 → .5697 (+12.5 pp). Latency p50 25.5–26.9 s/query for 50 docs at 4
+  concurrent (~1.8 docs/s) — a quality tier, not interactive.
+- **Negative result**: ms-marco-MiniLM-L6-v2 through llama.cpp rank pooling degraded every list
+  (hybrid nDCG .8148 → .2858, 1.34 s/query) — BERT classifier heads need another serving path.
+- **Pick**: Qwen3-Reranker 0.6B (Apache-2.0); **fallback gte-reranker-modernbert-base**
+  (Apache-2.0, 150 MB) to measure next. Measure-only: Jina Reranker v3 (CC-BY-NC-4.0, not run).
+- **Wave-2 embedders (ORD-212 follow-up, same sitting)**: bge-m3 .6009/.5446 dense, .8053/.8258
+  hybrid; gte-Qwen2-1.5B .6204/.5575, .8079/.8292; mxbai-large-v1 .5541/.5052, .7832/.7914;
+  arctic-l-v2.0 .5333/.4946, .7909/.8047; granite-97m-r2 .5421/.5104, .7852/.8046; harrier-0.6b
+  .4189/.3711, .7814/.7782; Qwen3-Embedding 4B (results file). Failures recorded with causes:
+  e5-large & nomic-v2-moe 512-token GGUF max at 1024-char chunks; kalm-mini & voyage-4-nano
+  400 on the pooling path.
+- **Qwen4-35B-A3B (T215 follow-up)**: unblocked — the `-00002-of-00002` file is the shared
+  n-gram table (ISTA card); llama.cpp v1.3.0 full build in `~/.hermes/tools/llama.cpp-v1.3.0/build-full`;
+  tuner 52.2 tok/s @4096 / 51.7 @8192; coding gate FAIL **0.65** (16 tasks, 84 findings);
+  bench refused (candidate gates pending). Keep candidate.
+- **Deep research sweep** `EVAL-LANDSCAPE-2027.md`: 2–4B & 35B-MoE field (gemma-4-E2B/E4B
+  apache-2.0; Qwen3.5-9B; Qwen3.6-35B-A3B; Qwen4-35B-A3B 1M ctx), 2027 embedder/reranker
+  entrants (pplx-embed-v2-late-9b MIT; gte-reranker-modernbert-base; Nemotron-3.5-Rerank; zerank-2),
+  and the enlistment ledger §5.
+- **Next**: rerun e5/nomic at --chunk-chars 384 --ctx 512; probe kalm/voyage pooling; Qwen3-Reranker
+  4B/8B and gte-reranker-modernbert-base fetches; roster enlistment order for the watchlist;
+  hybrid-list rerank.
+- Docs: `RERANKERS-RESULTS.md`, `tests/RERANKERS-EXIT.md`, D0363, `benches/M3.5.md`.
+
+## T221 embedder deep-dive (2027-01-01, ORD-217, owner order) + Inkling-2-Mini (owner request)
+
+- **Owner order OD-216**: top embedder class through the MTEB-inspired board on the frozen set —
+  harness `eval/embed/deep/` (`deep_eval.py`, `robust_queries.py`, `slice_eval.py`,
+  `queries-multilingual.jsonl`, `MANIFEST.json`), results in `EMBEDDER-DEEPDIVE-RESULTS.md`,
+  record D0368.
+- **Headline**: voyage-4-nano best balanced permissive embedder (extended retrieval R@10 .6705,
+  nDCG@10 .6085, nDCG@100 .6760, MAP@100 .4741; STS AUC .871; Cohen's d 1.63); e5-large/Nomic
+  v2 MoE highest raw at 384-char chunks; embeddings are **not interoperable** across models
+  (cross R@10 .03–.11 except bge-m3→e5 .549); best-chunk retrieval beats doc pooling; code/table
+  docs easiest, long docs hardest; MRL truncation cheap.
+- **Inkling-2-Mini (owner request)**: Thinking Machines, Apache-2.0, 26.4B/3.4B active looped MoE,
+  1M ctx; ISTA GSQ-RCO single-file GGUFs (IQ3_S 11.43 GB; recommended 99.2% of base). Measured:
+  tuner 11.2 tok/s @4K / 10.5 @8K; coding gate **FAIL 0.55** (16 tasks, 94 findings); keep
+  candidate; not on par with Qwen4-35B-A3B measured (0.65). Full record in `EVAL-LANDSCAPE-2027.md` §7,
+  `benches/M3.5.md` §9.
+- **Owner follow-ups queued**:
+  1. Inkling variants from other labs (smaller/faster: unsloth UD-IQ1_S 7.76 GB, ISTA IQ2_S 8.98 GB,
+     Q2_K_XL 9.79 GB, Xylolabs IQ2_XXS; lmstudio MLX 4/6/8-bit; thinkingmachines Inkling-2-Small
+     594B/17B active — not runnable here) — test speed/quality of a smaller variant.
+  2. Engine comparison on Qwen4-35B-A3B and Inkling-2-Mini with **Strata LLM** (stratallm.org, Zig
+     engine, Metal/CUDA, MoE experts streamed from RAM) and **Splash** (incoai/splash, Apple
+     Silicon, MoE experts streamed from SSD/RAM, `brew install incoai/tap/splash`), with
+     performance-knob tuning and thinking modes — after the embedder deep dive.

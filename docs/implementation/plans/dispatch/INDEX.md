@@ -357,3 +357,4 @@ gated on the extraction and is dispatched when it completes.
 exit); then M3.5 (the model domain, `M3.5-DoR.md` A–H — GPU-free). Extraction at 2026-12-31:
 `cards-full` 3,042 / 3,539, 497 left, ETA ~17 h.
 
+| 44 | [ORD-217](ORD-217-T221-embedder-deep-dive.md) | T221 — embedder deep-dive (owner order): the top class on the MTEB-inspired board, semantic interoperability tests | eval | **done** (delivered in the T218 continuation tree) |

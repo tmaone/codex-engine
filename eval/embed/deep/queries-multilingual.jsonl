@@ -1,0 +1,32 @@
+{"id":"ML001","src":"T001","lang":"fr","query":"Que consigne le document M0 cold-start bench ?","grades":{"benches/M0.md":2}}
+{"id":"ML002","src":"T001","lang":"de","query":"Was hält das Dokument M0 cold-start bench fest?","grades":{"benches/M0.md":2}}
+{"id":"ML003","src":"T001","lang":"es","query":"¿Qué registra el documento M0 cold-start bench?","grades":{"benches/M0.md":2}}
+{"id":"ML004","src":"T001","lang":"it","query":"Cosa registra il documento M0 cold-start bench?","grades":{"benches/M0.md":2}}
+{"id":"ML005","src":"T001","lang":"pt","query":"O que regista o documento M0 cold-start bench?","grades":{"benches/M0.md":2}}
+{"id":"ML006","src":"T001","lang":"nl","query":"Wat legt het document M0 cold-start bench vast?","grades":{"benches/M0.md":2}}
+{"id":"ML007","src":"T001","lang":"ru","query":"Что фиксирует документ M0 cold-start bench?","grades":{"benches/M0.md":2}}
+{"id":"ML008","src":"T001","lang":"zh","query":"文档 M0 cold-start bench 记录了什么？","grades":{"benches/M0.md":2}}
+{"id":"ML009","src":"T004","lang":"fr","query":"Quels chiffres T174 a-t-il mesurés ?","grades":{"docs/implementation/plans/CLI-SURFACES-RESULTS.md":2}}
+{"id":"ML010","src":"T004","lang":"de","query":"Welche Zahlen hat T174 gemessen?","grades":{"docs/implementation/plans/CLI-SURFACES-RESULTS.md":2}}
+{"id":"ML011","src":"T004","lang":"es","query":"¿Qué números midió T174?","grades":{"docs/implementation/plans/CLI-SURFACES-RESULTS.md":2}}
+{"id":"ML012","src":"T004","lang":"it","query":"Quali numeri ha misurato T174?","grades":{"docs/implementation/plans/CLI-SURFACES-RESULTS.md":2}}
+{"id":"ML013","src":"T004","lang":"pt","query":"Que números mediu o T174?","grades":{"docs/implementation/plans/CLI-SURFACES-RESULTS.md":2}}
+{"id":"ML014","src":"T004","lang":"nl","query":"Welke cijfers heeft T174 gemeten?","grades":{"docs/implementation/plans/CLI-SURFACES-RESULTS.md":2}}
+{"id":"ML015","src":"T004","lang":"ru","query":"Какие числа измерил T174?","grades":{"docs/implementation/plans/CLI-SURFACES-RESULTS.md":2}}
+{"id":"ML016","src":"T004","lang":"zh","query":"T174 测量了哪些数字？","grades":{"docs/implementation/plans/CLI-SURFACES-RESULTS.md":2}}
+{"id":"ML017","src":"T007","lang":"fr","query":"Résumé de DEV-SPRINT","grades":{"docs/implementation/plans/DEV-SPRINT.md":2}}
+{"id":"ML018","src":"T007","lang":"de","query":"Zusammenfassung von DEV-SPRINT","grades":{"docs/implementation/plans/DEV-SPRINT.md":2}}
+{"id":"ML019","src":"T007","lang":"es","query":"Resumen de DEV-SPRINT","grades":{"docs/implementation/plans/DEV-SPRINT.md":2}}
+{"id":"ML020","src":"T007","lang":"it","query":"Riassunto di DEV-SPRINT","grades":{"docs/implementation/plans/DEV-SPRINT.md":2}}
+{"id":"ML021","src":"T007","lang":"pt","query":"Resumo do DEV-SPRINT","grades":{"docs/implementation/plans/DEV-SPRINT.md":2}}
+{"id":"ML022","src":"T007","lang":"nl","query":"Samenvatting van DEV-SPRINT","grades":{"docs/implementation/plans/DEV-SPRINT.md":2}}
+{"id":"ML023","src":"T007","lang":"ru","query":"Сводка DEV-SPRINT","grades":{"docs/implementation/plans/DEV-SPRINT.md":2}}
+{"id":"ML024","src":"T007","lang":"zh","query":"DEV-SPRINT 的摘要","grades":{"docs/implementation/plans/DEV-SPRINT.md":2}}
+{"id":"ML025","src":"T012","lang":"fr","query":"Quels chiffres M3.5-PART2-RESULTS mesure-t-il ?","grades":{"docs/implementation/plans/M3.5-PART2-RESULTS.md":2}}
+{"id":"ML026","src":"T012","lang":"de","query":"Welche Zahlen misst M3.5-PART2-RESULTS?","grades":{"docs/implementation/plans/M3.5-PART2-RESULTS.md":2}}
+{"id":"ML027","src":"T012","lang":"es","query":"¿Qué números mide M3.5-PART2-RESULTS?","grades":{"docs/implementation/plans/M3.5-PART2-RESULTS.md":2}}
+{"id":"ML028","src":"T012","lang":"it","query":"Quali numeri misura M3.5-PART2-RESULTS?","grades":{"docs/implementation/plans/M3.5-PART2-RESULTS.md":2}}
+{"id":"ML029","src":"T012","lang":"pt","query":"Que números mede M3.5-PART2-RESULTS?","grades":{"docs/implementation/plans/M3.5-PART2-RESULTS.md":2}}
+{"id":"ML030","src":"T012","lang":"nl","query":"Welke cijfers meet M3.5-PART2-RESULTS?","grades":{"docs/implementation/plans/M3.5-PART2-RESULTS.md":2}}
+{"id":"ML031","src":"T012","lang":"ru","query":"Какие числа измеряет M3.5-PART2-RESULTS?","grades":{"docs/implementation/plans/M3.5-PART2-RESULTS.md":2}}
+{"id":"ML032","src":"T012","lang":"zh","query":"M3.5-PART2-RESULTS 测量了哪些数字？","grades":{"docs/implementation/plans/M3.5-PART2-RESULTS.md":2}}

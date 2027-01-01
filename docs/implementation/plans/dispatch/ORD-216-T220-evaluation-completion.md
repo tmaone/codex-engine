@@ -42,9 +42,27 @@ is never skipped.
 6. **The enlistment roster** — a code change entering the enlistment ledger (§5) in the model
    roster with status `enlisted` (provenance: card, no measured number; never adopted on an
    unmeasured number); `codex models` lists them accordingly.
-7. **Docs**: `docs/implementation/plans/EVAL-COMPLETION-RESULTS.md` (or per-section updates of the
+7. **Docs** (plus the engine + variant results in `EVAL-ENGINES-RESULTS.md`): `docs/implementation/plans/EVAL-COMPLETION-RESULTS.md` (or per-section updates of the
    four results docs), record `D0367`, `tests/EVAL-COMPLETION-EXIT.md`, NEXT-STEPS; the research
    thread updated (2-R103/EVAL-LANDSCAPE-2027 with every number and fix).
+
+8. **Engine evaluation (owner request 2027-01-01/02): the model is evaluated together with its
+   engine.** On **Qwen4-35B-A3B** and **Inkling-2-Mini**, compare **llama.cpp v1.3.0 full build**
+   against **Strata LLM** (`github.com/Niko1221/Strata`, `stratallm.org`, MIT, per-model packs,
+   Metal/CUDA, MoE experts streamed from RAM, MTP/DFlash-2 drafter, optional Loop adapter) and
+   **Splash** (`github.com/incoai/splash`, Apple-silicon-first, Homebrew CLI, per-model, thinking
+   budgets / `reasoning_effort`, DFlash2 draft, 4-bit KV). For each: headless CLI/server usability
+   (an engine that only works from a Desktop app cannot enter the engine slot — record it),
+   performance-knob tuning (threads, ctx, KV quant, expert offload, drafter, batch), **thinking
+   on/off and thinking budgets**, speed at 4K/8K, memory (RSS, wired), the coding-gate subset,
+   licence. Adopt by measured Pareto profile, not by vendor claim. Results:
+   `docs/implementation/plans/EVAL-ENGINES-RESULTS.md`, `EVAL-LANDSCAPE-2027.md` §8;
+   the web facts already gathered are in 2-R103 §10 (consult the web again before running).
+9. **Inkling variants from other labs** (owner request): the smaller/faster quantisations —
+   ISTA IQ2_S (8.98 GB), Q2_K_XL (9.79 GB), unsloth UD-IQ1_S (7.76 GB), Xylolabs IQ2_XXS,
+   lmstudio MLX 4/6/8-bit — measured the same way: speed at 4K/8K, memory, the coding-gate
+   subset; adopt the best quality/speed variant or record why not. (Inkling-2-Small 594B/17B
+   active is not runnable on 16 GB — enlist-only with the reason.)
 
 ## Scope
 

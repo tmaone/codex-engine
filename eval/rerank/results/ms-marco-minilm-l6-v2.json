@@ -1,0 +1,87 @@
+{
+  "reranker": "ms-marco-minilm-l6-v2",
+  "gguf": "/Volumes/ext/models/reranker-eval/ms-marco-minilm-l6-v2-q8_0.gguf",
+  "top": 50,
+  "doc_chars": 512,
+  "workers": 4,
+  "sources": {
+    "qwen3": {
+      "stage1": {
+        "recall@1": 0.1995,
+        "recall@5": 0.4758,
+        "recall@10": 0.6199,
+        "mrr": 0.6883,
+        "ndcg@10": 0.5801
+      },
+      "reranked": {
+        "recall@1": 0.064,
+        "recall@5": 0.1786,
+        "recall@10": 0.3071,
+        "mrr": 0.3433,
+        "ndcg@10": 0.2511
+      },
+      "latency": {
+        "rerank_ms_p50": 1241.6,
+        "rerank_ms_p95": 1908.9,
+        "docs": 10600,
+        "ms_per_query_50docs": 1351.7,
+        "docs_per_sec": 37.0
+      }
+    },
+    "bge": {
+      "stage1": {
+        "recall@1": 0.1586,
+        "recall@5": 0.3465,
+        "recall@10": 0.4739,
+        "mrr": 0.5566,
+        "ndcg@10": 0.4451
+      },
+      "reranked": {
+        "recall@1": 0.052,
+        "recall@5": 0.1691,
+        "recall@10": 0.2742,
+        "mrr": 0.3063,
+        "ndcg@10": 0.2277
+      },
+      "latency": {
+        "rerank_ms_p50": 1301.3,
+        "rerank_ms_p95": 2465.6,
+        "docs": 10600,
+        "ms_per_query_50docs": 1485.4,
+        "docs_per_sec": 33.7
+      }
+    },
+    "hybrid": {
+      "stage1": {
+        "recall@1": 0.3108,
+        "recall@5": 0.6846,
+        "recall@10": 0.8023,
+        "mrr": 0.8875,
+        "ndcg@10": 0.8148
+      },
+      "reranked": {
+        "recall@1": 0.0739,
+        "recall@5": 0.2206,
+        "recall@10": 0.3571,
+        "mrr": 0.3748,
+        "ndcg@10": 0.2858
+      },
+      "latency": {
+        "rerank_ms_p50": 1202.8,
+        "rerank_ms_p95": 2263.5,
+        "docs": 10600,
+        "ms_per_query_50docs": 1344.5,
+        "docs_per_sec": 37.2
+      }
+    }
+  },
+  "server_rss_mb_peak": 146.1,
+  "engine": "llama-server /opt/homebrew/bin/llama-server --reranking -c 32768 -ngl 99 -np 4",
+  "set": "eval/embed/MANIFEST.json (531 docs, 212 queries)",
+  "host": {
+    "cpu": "Apple M1",
+    "cores": 8,
+    "ram_mb": 16384,
+    "os": "macOS 26.1 aarch64"
+  }
+}

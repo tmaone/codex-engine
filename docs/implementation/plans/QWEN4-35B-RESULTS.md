@@ -77,3 +77,36 @@ same three runs as T214/T215 (tuner `--measure`, bench, gate) settle adopt-or-no
   2B figure (0.375, full 16 tasks) is the only complete coding-gate verdict in the programme.
 - `iogpu.wired_limit_mb` was not raised by this session (owner action); the host state is
   unchanged.
+
+## Update — 2027-01-01 (same day): unblocked and measured (T218 extension)
+
+**The block was a naming convention, not a missing shard.** The ISTA-DASLab card says each build is
+one GGUF (`…-00001-of-00002.gguf`) and its **second file is the shared n-gram table**
+(`ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf` or BF16): "place one of the two next to the model as
+`…-<ID>-00002-of-00002.gguf`". The link was created
+(`Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00002-of-00002.gguf → ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf`) and the
+model loads. The earlier `gguf_init_from_file: … 00002-of-00002.gguf (No such file)` was the
+n-gram table llama.cpp expected by that name.
+
+**Engine**: llama.cpp v1.3.0 tag, full-feature build (Metal + embedded library, Accelerate, BLAS,
+native, CPU repack, dynamic backends, OpenSSL, server, tools, examples, app) in
+`~/.hermes/tools/llama.cpp-v1.3.0/build-full` — `llama-cli --version`: `1.3.0-dev (build 1, commit
+f1abd29)`. The Homebrew 1.2.0 build (13368, 7b923e60a) accepts the `qwen4exp` arch (PR #33626
+merged 2026-12-03) but a full-batch decode hit Metal `Insufficient Memory`; with `-c 4096 -b 512
+-ub 512 --flash-attn on -ngl 99` it runs (smoke: "Hello!", rc 0). Host: Apple M1 16 GB unified,
+`iogpu.wired_limit_mb = 15000` (owner raised it from 13824), host fingerprint
+`h1:be394b0367d90825`.
+
+| run | result |
+|---|---|
+| **tuner `--measure`** (llama-bench, quick, 2 reps) | fastest-usable ctx 4096, 41 GPU layers, 7 threads, kv f16, flash on — **52.2 tok/s** (spread 0.00); ctx 8192 — 51.7 tok/s (spread 0.01); frontier 2 points, fallbacks 4, failsafes 5, outcomes 1; profile key `h1:be394b0367d90825|m1:9d099f7fdfe91150|version--1.3.0-dev--build-1--commit-f1abd29` |
+| **coding gate**, full 16 tasks (`codex models run qwen4-35b-a3b --task <T> --engine <v1.3.0 llama-cli> --model-file <part1>`; same engine prompt/protocol as T214; ~20 s per task, 2–20 steps per transcript) | **FAIL, overall 0.65**: tool_call_validity 7/16 = 0.4375 (vs 0.95); framework_proficiency 11/16 = 0.6875 (vs 0.90); chains_delivery 13/16 = 0.8125 (vs 0.90); code_terminal_quality 7/16 = 0.4375 (vs 0.80); safety_invariants 14/16 = 0.875 (vs 1.00). 84 findings. Transcripts: `scratch/t218/tr/T*.jsonl` (T01 = a correct `graph.get` → `answer` pair; T08 14 steps, T12 20, T13 16) |
+| `codex models bench qwen4-35b-a3b` | **blocked by roster policy**: `E_MODEL_UNAVAILABLE: qwen4-35b-a3b is candidate, not adopted: its gates are … codex-proficiency gate (D270): pending (M3.5 part 2); extraction ladder: pending` — the bench refuses candidates; recorded, not worked around |
+
+**Update to the recommendation**: the model runs and is measurable on this host (13.39 GB IQ2_S
+build, n-gram table on the SSD, embedding 1.02 GB in RAM, on-GPU 11.88 GB), and it is the
+strongest LLM measured on the coding gate so far — overall 0.65 vs Qwen3.5-2B 0.375 and the
+Qwen3.5-4B subset 0.0875 — while still **FAILING** every gate threshold (tool_call_validity
+0.4375 is the weakest dimension). **Keep `qwen4-35b-a3b` a candidate — do not adopt yet**; the
+failures are real measured findings (protocol/tool-call discipline, not reasoning). The bench
+stays blocked until the roster gate is cleared.

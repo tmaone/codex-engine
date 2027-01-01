@@ -40,6 +40,12 @@ follows (T217, T219, T220):
    Qwen4 "missing shard" which was an n-gram table by naming convention); the rule is: retry,
    tune, measure, record.
 8. **Owner-requested candidates are recorded as such** — e.g. Inkling-2-Mini (T220).
+9. **The engine is part of the evaluation.** A model is measured with its engine (llama.cpp full
+   build, Strata LLM, Splash) and its **thinking mode** (on/off, budgets); engine alternatives
+   named by the owner are tried when the model is runnable and the engine offers a headless CLI or
+   server, and adopted on measured profiles (owner request 2027-01-01, T220).
+10. **Variants count as candidates.** A smaller/faster quantisation or lab variant of a candidate
+   model is measured when it could change the adopt verdict (owner request: Inkling variants).
 
 ## What the protocol already recovered (evidence)
 

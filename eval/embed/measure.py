@@ -30,7 +30,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-LLAMA_SERVER = "/opt/homebrew/bin/llama-server"
+LLAMA_SERVER = os.environ.get("LLAMA_SERVER", "/opt/homebrew/bin/llama-server")
 
 STOP = set(
     """a an and are as at be by for from has have in into is it its of on or that the their this to
@@ -60,7 +60,8 @@ def chunk_text(text: str, chars: int) -> list[str]:
         if len(cur) + len(p) + 2 <= chars:
             cur = (cur + "\n\n" + p) if cur else p
         else:
-            chunks.append(cur)
+            if cur:
+                chunks.append(cur)
             cur = p
     if cur:
         chunks.append(cur)
@@ -222,8 +223,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True, help="label, e.g. qwen3-emb-06b")
     ap.add_argument("--gguf", required=True)
-    ap.add_argument("--pooling", default="last", choices=["last", "mean", "cls", "none"])
+    ap.add_argument("--pooling", default="last", choices=["last", "mean", "cls", "none", "rank", "model"])
     ap.add_argument("--query-prefix", default="")
+    ap.add_argument("--passage-prefix", default="")
     ap.add_argument("--chunk-chars", type=int, default=1024)
     ap.add_argument("--ngl", type=int, default=99)
     ap.add_argument("--ctx", type=int, default=8192)
@@ -245,14 +247,14 @@ def main() -> int:
 
     port = free_port()
     log = open(f"/tmp/embed-{args.model}-server.log", "w")
-    proc = subprocess.Popen(
-        [
-            LLAMA_SERVER, "-m", args.gguf, "--embeddings", "--pooling", args.pooling,
-            "-c", str(args.ctx), "-ngl", str(args.ngl), "--port", str(port),
-            "--host", "127.0.0.1", "-b", "2048", "-ub", "2048", "--no-warmup",
-        ],
-        stdout=log, stderr=log,
-    )
+    srv_cmd = [
+        LLAMA_SERVER, "-m", args.gguf, "--embeddings",
+        "-c", str(args.ctx), "-ngl", str(args.ngl), "--port", str(port),
+        "--host", "127.0.0.1", "-b", "2048", "-ub", "2048", "--no-warmup",
+    ]
+    if args.pooling != "model":
+        srv_cmd[3:3] = ["--pooling", args.pooling]
+    proc = subprocess.Popen(srv_cmd, stdout=log, stderr=log)
     try:
         wait_health(port, proc)
         url = f"http://127.0.0.1:{port}"
@@ -260,7 +262,10 @@ def main() -> int:
         t0 = time.time()
         vectors: list[list[float]] = []
         for i in range(0, len(chunks), args.batch):
-            vectors.extend(embed_batch(url, chunks[i : i + args.batch]))
+            batch = chunks[i : i + args.batch]
+            if args.passage_prefix:
+                batch = [args.passage_prefix + text for text in batch]
+            vectors.extend(embed_batch(url, batch))
         embed_secs = time.time() - t0
         if args.mrl:
             vectors = [normalise(v[: args.mrl]) for v in vectors]

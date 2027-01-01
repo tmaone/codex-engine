@@ -1,0 +1,25 @@
+{
+  "created": "2027-01-01",
+  "order": "ORD-217 (T221) — embedder deep dive (owner order 2027-01-01)",
+  "frozen_set": {
+    "corpus": "eval/embed/corpus.jsonl",
+    "corpus_sha256": "da247478ca6eed94fe67e2b700b63acd7d2f3975bbd9c4be8b6f1bf23dac14eb",
+    "queries": "eval/embed/queries.jsonl",
+    "queries_sha256": "64751d6df2f276ffcd17d947a4449ec11fdd740c5b4f28b588af5e0f2e68f2da",
+    "n_docs": 531,
+    "n_queries": 212
+  },
+  "deep_set": {
+    "queries_multilingual": "eval/embed/deep/queries-multilingual.jsonl",
+    "queries_multilingual_sha256": "b41805c26aad8c9c2249d8dc32fefde1a87d07479d7da9465fa6017e2304bf9d",
+    "n_queries": 32,
+    "languages": ["fr", "de", "es", "it", "pt", "nl", "ru", "zh"],
+    "source_queries": ["T001", "T004", "T007", "T012"],
+    "grades": "copied from the source English query (same information need)"
+  },
+  "models": ["voyage-4-nano", "qwen3-emb-06b", "bge-m3", "gte-Qwen2-1.5B", "embeddinggemma-2", "e5-large", "nomic-v2-moe"],
+  "scripts": {
+    "deep_eval.py": "937dee355462b5dda48678958fdcb47d17ccba9edc2aa5eb8fac235843c92967",
+    "robust_queries.py": "eb0a629a97b99c13bdddc27b0a127dc90eae2d4487ad36e5e4c2979d0c4e41fd"
+  }
+}
