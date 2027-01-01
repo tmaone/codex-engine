@@ -653,3 +653,51 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   fold at the next spec rebuild; `Tlock`/`Tgetlock` (capability: locks false); installer ships
   `codex-mount-fuser-nfs`; `macfuse` live leg; bake-off repeat; key-scoped blob ids (T195);
   FSKit module (parked); ORD-195+.
+
+## T199 the engine split, first cut — `codexd`, `codex-daemon`, `codex-client`, the handshake (2027-01-01)
+
+- **Delivered (ORD-195, first cut)**: `crates/codex-daemon` (bin `codexd`) — the engine runtime
+  moved out of `codex-cli/src/daemon_cmd.rs`: `engine::run_daemon`, the control socket server
+  (`respond`: ping, status, hello, lease.*, vault.*, work*, job_output, drain, handoff_exit,
+  session.*), the lease arbiter, the work/journal seam, the session journal stream, the vault
+  slot, the cron thread, the single-instance lock, `spawn_detached`. `codexd run [--socket]
+  [--state-dir] [--adopt] [--detach]`, `codexd status [--json]`, `codexd --version`.
+  `crates/codex-client`: `protocol` (PROTOCOL_VERSION/MIN/MAX = 1, `hello_request`, `Hello`),
+  `Client` (handshake in `connect`, `call`, `call_line`, `ping`; reconnect+re-handshake once),
+  `ClientError` (`Down` → `E_DAEMON_DOWN` + `codex daemon run` hint, `Protocol` →
+  `E_PROTOCOL_MISMATCH` naming both versions + `codex daemon upgrade` hint), `state` (the shared
+  state-file contract: `DaemonState`, job/handoff types, session readers, daemon log, state root
+  and socket rules, time helpers — 640 lines, one copy).
+- **CLI**: `codex daemon run` execs `codexd run` (same args; `$CODEXD` or `codexd` beside `codex`;
+  missing → `E_DAEMON_DOWN` + hint); `codex daemon lease` / `vault.get` go through
+  `codex_client::Client`; `render_cli_error` passes `E_DAEMON_DOWN`/`E_PROTOCOL_MISMATCH`/
+  `E_DAEMON_IO` through with the hint. `service_cmd::spawn_upgrade_daemon` spawns
+  `codexd run --adopt` when the recorded binary is the engine (else `daemon run --adopt`); the
+  daemon's recorded `binary` and the upgrade's `prev_binary` are the `codexd` path.
+- **Engine fix found by the handshake**: `handle_client` read with a timeout on a connection
+  accepted from a nonblocking listener (Rust's `accept` copies O_NONBLOCK) → the second read
+  returned `WouldBlock` at once, one request per connection. Now `set_nonblocking(false)` before
+  the timeout; a connection serves requests until idle for `CLIENT_TIMEOUT`.
+- **Numbers** (release, M1, 2027-01-01; before = e640e2c built from f44481f, docs-only diff):
+  `codex` 81,604,224 → 81,324,192 B; `codexd` 3,567,440 B; `codex get` worst single-cell median
+  61.5 → 61.6 ms (p95 ≤ 72.3 ms; PASS ≤ 80 ms). Flat by construction: the dep tree is unchanged.
+- **Tests**: +12 (codex-client 7 handshake + 2 state unit; codex-daemon 2 engine_handshake;
+  codex-cli 3 engine_split); `upgrade_cli` `prev_binary` and the rollback restart now expect the
+  engine binary. Suite 1363 passed, 0 failed, 3 ignored; clippy clean; fmt clean.
+- **Carried — the rest of ORD-195 (next order, T199-B / ORD-196)**:
+  1. the 18 daemon-verb modules (≈13.4k lines: net, models, mount, home, jobs, cron, index,
+     recall, embed, tui, theme, fonts, session, contract, secret, service, env-tui) move to
+     `codex-daemon`; CLI verbs forward over `codex-client`, typed `E_DAEMON_DOWN` with no engine;
+  2. the CI dependency guard (`cargo tree -p codex-cli --edges normal` free of iroh, libp2p, ort,
+     tantivy, ratatui, codex-netnode, codex-models, codex-index, codex-jobs, codex-cron,
+     codex-tui) — today the tree still has iroh ×9, libp2p ×56, ort ×1, ratatui ×8 + the six
+     crates; switch the guard on with item 1;
+  3. the 53 daemon-verb CLI test fixtures (of 64) start an engine (or forward to a test engine);
+  4. mount adapters as `codexd` hidden subcommands; `codex-mount-fuse` no longer installed;
+     `codex-elevated` stays a separate binary (no setuid engine/front);
+  5. the engine hosts netnode serve, models serve, the mount daemon, the index, the audit;
+  6. the unit command: unchanged (`<bin> daemon run`, now execs `codexd run`); ORD-197 switches
+     the unit to the libexec `codexd` path;
+  7. the size/cold-start movement (records).
+- Records: D342; exit `tests/ENGINE-SPLIT-EXIT.md`; results `ENGINE-SPLIT-RESULTS.md`; 2-R101 §5
+  ORD-195 row updated (partly done + carried). Commit on `main`, not pushed.

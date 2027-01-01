@@ -6,6 +6,8 @@ members = [
     "crates/codex-proto",
     "crates/codex-graph",
     "crates/codex-cli",
+    "crates/codex-client",
+    "crates/codex-daemon",
     "crates/codex-formats",
     "crates/codex-write",
     "crates/codex-lang",

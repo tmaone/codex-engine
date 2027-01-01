@@ -1112,6 +1112,7 @@ dependencies = [
  "blake3",
  "clap",
  "codex-9p",
+ "codex-client",
  "codex-contract",
  "codex-cron",
  "codex-dev",
@@ -1146,6 +1147,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-client"
+version = "0.1.0-rc.1"
+dependencies = [
+ "codex-proto",
+ "codex-write",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
 name = "codex-contract"
 version = "0.1.0-rc.1"
 dependencies = [
@@ -1174,6 +1185,25 @@ dependencies = [
  "tempfile",
  "tokio",
  "toml 0.8.23",
+]
+
+[[package]]
+name = "codex-daemon"
+version = "0.1.0-rc.1"
+dependencies = [
+ "codex-client",
+ "codex-cron",
+ "codex-intent",
+ "codex-jobs",
+ "codex-mcp",
+ "codex-proto",
+ "codex-secrets",
+ "codex-toolchain",
+ "codex-write",
+ "serde_json",
+ "signal-hook",
+ "tempfile",
+ "tokio",
 ]
 
 [[package]]

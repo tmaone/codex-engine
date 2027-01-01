@@ -51,3 +51,25 @@ No Linux VM is reachable from the development host at this time (the VMs are sto
 side-sprint note), so the CI runner is the Linux measurement path; the job's output is the
 record. The same lazy-`NetResolver` change is in the Linux build, where the eager `netstat`/`ip`
 spawns cost the same class of time.
+
+## T199 (ORD-195, first cut) — the engine split: `codex` vs `codexd`, cold start unchanged (2027-01-01)
+
+Host: Apple M1 (arm64, macOS 27.3.1), rustc 1.101.0. `cargo build --release --offline`; bench
+`python3 benches/startup_bench.py --bin target/release/codex --runs 20` (one fresh process per run,
+2 warm-up runs). Before = commit e640e2c built from f44481f (docs-only difference) in a detached
+worktree sharing the target dir; after = the T199 tree.
+
+| measure | before | after |
+|---|---:|---:|
+| `target/release/codex` | 81,604,224 B | 81,324,192 B |
+| `target/release/codexd` | — | 3,567,440 B |
+| `codex get fs.cwd` median / p95 | 58.7 ms / 62.5 ms | 61.6 ms / 77.2 ms |
+| `codex get fs` median / p95 | 60.9 ms / 63.5 ms | 60.3 ms / 62.7 ms |
+| `codex get env.PATH` median / p95 | 61.5 ms / 67.8 ms | 61.6 ms / 68.5 ms |
+| `codex get env.PATH --json` median / p95 | 60.6 ms / 64.9 ms | 61.9 ms / 72.3 ms |
+| `codex --version` / `--help` median | 16.2 ms / 16.0 ms | 16.3 ms / 15.9 ms |
+| budget worst single-cell `codex get` median | 61.5 ms | 61.6 ms (PASS ≤ 80 ms) |
+
+Flat by construction: this cut moved the daemon runtime into `codexd` but left the domain verbs in
+`codex-cli`, so its dependency tree is unchanged. The `codex` size drop and the cold-start
+difference arrive with the verb move (T199-B); the new unit-run binary is `codexd`, 3.57 MB.

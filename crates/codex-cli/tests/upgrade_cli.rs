@@ -18,6 +18,15 @@ fn bin() -> &'static str {
     env!("CARGO_BIN_EXE_codex")
 }
 
+/// The engine binary beside `codex` (`codexd`): after ORD-195 the daemon's recorded binary is the
+/// engine, not the `codex` front (`codex daemon run` execs it).
+fn engine_bin() -> String {
+    PathBuf::from(bin())
+        .with_file_name("codexd")
+        .display()
+        .to_string()
+}
+
 struct Fixture {
     _dir: TempDir,
     home: PathBuf,
@@ -562,7 +571,7 @@ fn two_successive_upgrades_bump_generation_twice() {
             .len(),
         2
     );
-    assert_eq!(upgrade["prev_binary"], bin());
+    assert_eq!(upgrade["prev_binary"], engine_bin());
     assert!(!fixture.state.join("handoff.json").exists());
     cleanup_pid(second_pid);
 }

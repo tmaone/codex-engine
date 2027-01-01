@@ -75,4 +75,58 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+T199 (ORD-195) acknowledged and delivered as a **first cut** — scope split at the start, the
+remainder carried (below). Measured before starting: `codex-cli` is 27,096 lines / 43 modules;
+`cargo tree -p codex-cli --edges normal` is 1,831 lines and contains iroh ×9, libp2p ×56, ort ×1,
+ratatui ×8, codex-cron ×1, codex-index ×2, codex-jobs ×3, codex-models ×4, codex-netnode ×2,
+codex-tui ×1; the daemon-verb modules are ≈13,400 lines; 63 of 64 CLI test files run the `codex`
+binary and 53 of them exercise a daemon-backed verb (no engine). The guard (acceptance 2) cannot go
+green before those verbs move, and the fixture migration is ORD-196's subject ("the surfaces on
+`codex-client`"), so this run delivered the engine and the client contract and carried the verb
+move, the guard and the mount adapters to T199-B. Mode: Principal Rust Architect.
+
 ## RESULT
+
+Delivered (see `docs/implementation/plans/ENGINE-SPLIT-RESULTS.md`, D342,
+`tests/ENGINE-SPLIT-EXIT.md`):
+
+1. `crates/codex-daemon` (bin `codexd`) — the engine runtime moved out of `codex-cli`:
+   `engine::run_daemon`, the control socket server (the existing ops + `hello`), the lease
+   arbiter, the work/journal seam, the session journal stream, the vault slot, the cron thread,
+   the single-instance lock, `spawn_detached`; `codexd run [--socket] [--state-dir] [--adopt]
+   [--detach]`, `codexd status [--json]`, `codexd --version`. **PASS** — `codex daemon status
+   --json` talks to `codexd run`, its pid is the engine's; `codex daemon run` execs `codexd run`
+   with the same args (`crates/codex-cli/tests/engine_split.rs::daemon_run_execs_the_engine_and_the_socket_answers`,
+   `crates/codex-daemon/tests/engine_handshake.rs::the_engine_answers_the_handshake_and_the_control_ops`).
+2. `crates/codex-client` — the protocol handshake (`PROTOCOL_VERSION/MIN/MAX = 1`, `hello`), the
+   RPC client (`Client`, handshake in `connect`, reconnect once), the typed errors (`Down` →
+   `E_DAEMON_DOWN` + `codex daemon run` hint, `Protocol` → `E_PROTOCOL_MISMATCH` naming both
+   versions + `codex daemon upgrade` hint), the shared state-file contract (`state`).
+   **PASS** — `crates/codex-client/tests/handshake.rs` (7): matching, out-of-range engine, engine
+   older than protocol 1 (`E_NOT_FOUND` → "engine protocol unknown"), refused handshake, missing
+   socket; `crates/codex-cli/tests/engine_split.rs::a_mismatched_engine_is_a_typed_protocol_error_naming_both_versions`
+   (through `codex daemon lease`).
+3. The CLI speaks the handshake on its socket calls (`daemon lease`, `vault.get`); `codex daemon
+   run` without the engine binary is the typed `E_DAEMON_DOWN` with the hint.
+   **PASS** — `engine_split.rs::daemon_run_without_the_engine_binary_is_daemon_down_with_the_hint`.
+4. The dependency guard (acceptance 2) is **NOT met in this cut**: the verbs still live in
+   `codex-cli`, so its tree still contains the daemon-only crates (iroh, libp2p, ort, ratatui,
+   codex-netnode/models/index/jobs/cron/tui); the guard is carried with the verb move. `codex
+   get`/`codex tree`/local graph reads still work with no engine (suite green).
+5. Numbers (release, M1, 2027-01-01; before = e640e2c built from f44481f): `codex` 81,604,224 →
+   81,324,192 B; `codexd` 3,567,440 B; `codex get` worst single-cell median 61.5 → 61.6 ms, p95
+   `env.PATH --json` 64.9 → 72.3 ms (all PASS ≤ 80 ms). Flat — the dep tree is unchanged.
+   **PASS (recorded)**.
+6. Gates: `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets --offline
+   -- -D warnings` exit 0; `cargo test --workspace --no-fail-fast --offline` **1363 passed, 0
+   failed, 3 ignored** (exit 0, `t199-suite3.log`); `python3 tools/docs/build.py` see the exit doc.
+   Commit on `main` (not pushed — the researcher pushes).
+7. Also fixed while there: `handle_client` now clears the nonblocking flag copied by `accept`
+   (the read timeout is what bounds an idle connection — a connection previously served a single
+   request); `service_cmd::spawn_upgrade_daemon` spawns `codexd run --adopt` when the recorded
+   binary is the engine; `upgrade_cli` expects the engine binary as `prev_binary`.
+8. Carried (T199-B / ORD-196): the 18 daemon-verb modules → `codex-daemon` + CLI forwards with
+   typed `E_DAEMON_DOWN`; the CI dependency guard; the 53 daemon-verb CLI test fixtures get an
+   engine; the mount adapters as `codexd` hidden subcommands (`codex-elevated` stays separate);
+   the engine hosts netnode serve, models serve, mountd, index, audit; ORD-197 switches the unit
+   to the libexec `codexd` path (today's unit command `daemon run` is unchanged and works).

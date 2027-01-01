@@ -566,9 +566,19 @@ fn finish(result: Result<String, codex_proto::CodexError>) -> ExitCode {
 fn render_cli_error(error: &codex_proto::CodexError) -> String {
     let rendered = render::render_error(error);
     let payload = error.to_payload();
-    for custom in ["E_UPGRADE_CHECK", "E_UPGRADE_ROLLED_BACK"] {
+    for custom in [
+        "E_UPGRADE_CHECK",
+        "E_UPGRADE_ROLLED_BACK",
+        "E_DAEMON_DOWN",
+        "E_PROTOCOL_MISMATCH",
+        "E_DAEMON_IO",
+    ] {
         if let Some(rest) = payload.message.strip_prefix(&format!("{custom}: ")) {
-            return format!("{custom}: {rest}");
+            let mut out = format!("{custom}: {rest}\n");
+            if let Some(hint) = &payload.hint {
+                out.push_str(&format!("  hint: {hint}\n"));
+            }
+            return out;
         }
     }
     let unbound_name = payload

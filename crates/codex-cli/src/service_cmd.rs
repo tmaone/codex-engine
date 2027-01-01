@@ -1835,8 +1835,17 @@ fn upgrade_print(
 }
 
 fn spawn_upgrade_daemon(binary: &Path, ctx: &ServiceContext) -> Result<Child, CodexError> {
-    Command::new(binary)
-        .arg("daemon")
+    // After ORD-195 the running engine's recorded binary is `codexd`, whose verb is `run`; the
+    // `codex` front keeps `daemon run` (compat — it execs `codexd run` with the same arguments).
+    let engine_named = binary
+        .file_name()
+        .and_then(|name| name.to_str())
+        .is_some_and(|name| name.starts_with("codexd"));
+    let mut command = Command::new(binary);
+    if !engine_named {
+        command.arg("daemon");
+    }
+    command
         .arg("run")
         .arg("--adopt")
         .env("CODEX_STATE_DIR", &ctx.state_dir)

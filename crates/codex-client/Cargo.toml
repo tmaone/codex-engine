@@ -1,0 +1,28 @@
+[package]
+name = "codex-client"
+description = "codex-client — the engine RPC client, the protocol handshake and the shared state-file contract between codexd and its fronts (ORD-195 T199; 2-R101 §3)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[lib]
+name = "codex_client"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-proto = { version = "0.1.0-rc.1", path = "../codex-proto" }
+codex-write = { version = "0.1.0-rc.1", path = "../codex-write" }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
