@@ -306,7 +306,7 @@ aliases and must not appear in new text. Every order below carries the note.
 
 | seq | order | task | milestone | status |
 |---|---|---|---|---|
-| 6 | [ORD-179](ORD-179-T183-m3-t145-semantic-eval.md) | T183 — M3 T145: evaluation and the gates (`eval/semantic/` + GATE.md, BM25 vs hybrid, p50 warm, idle RSS, `benches/M3.md`) | M3 | **queued — gate open (extraction complete 3,539/3,539)** |
+| 6 | [ORD-179](ORD-179-T183-m3-t145-semantic-eval.md) | T183 — M3 T145: evaluation and the gates (`eval/semantic/` + GATE.md, BM25 vs hybrid, p50 warm, idle RSS, `benches/M3.md`) | M3 | **done** `7bcf7d7`+`641d088` — G1 PASS (+21.66 pp), G2 PASS (20.9 ms), **G3 FAIL** (223.8 MB vs ≤60 MB) → gate fails as pre-stated; 1425 tests; D0326 |
 
 **Post-172 CPU block (2026-12-31).** CPU-only orders while `cards-full` finishes: convergence D/E,
 M3.5 part 1 (the CPU half), the M9.1 network remainder, release packaging. ORD-179 (T145) stays
