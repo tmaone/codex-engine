@@ -1112,3 +1112,7 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
      engine, Metal/CUDA, MoE experts streamed from RAM) and **Splash** (incoai/splash, Apple
      Silicon, MoE experts streamed from SSD/RAM, `brew install incoai/tap/splash`), with
      performance-knob tuning and thinking modes — after the embedder deep dive.
+- **Inkling smaller variant measured**: unsloth UD-IQ1_S (7.76 GB, file_type 24): tuner 15.4 tok/s
+  (gpu_layers 0, all-CPU fastest point; -ngl 99 smoke rc 0) vs IQ3_S 11.2 → +37% faster; same-5-task
+  gate subset 0.1625 vs IQ3_S 0.2000 (loses quality). Keep IQ3_S as operating point; UD-IQ1_S as the
+  speed option. Inkling-2-Small = 594B/17B active (~594 GB) → not runnable on this host.

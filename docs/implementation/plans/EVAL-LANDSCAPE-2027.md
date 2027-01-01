@@ -223,3 +223,34 @@ the engine slot), knob tuning (threads, ctx, KV quant, expert offload, drafter, 
 on/off and budgets, speed at 4K/8K, memory, the coding-gate subset, licence. Results go to
 `EVAL-ENGINES-RESULTS.md`.
 
+
+### Inkling variants from other labs (owner follow-up, 2027-01-01) — smaller / faster check
+
+The family (HF API 2027-01-01): `thinkingmachines/Inkling-2-Mini` (26.4B/3.4B-3.5B active,
+Apache-2.0) and the much larger `thinkingmachines/Inkling-2-Small` (**594B total, 17B active**, 48
+layers, 384 experts, Apache-2.0 — ~594 GB of tensors, **not runnable on a 16 GB host**; bartowski
+ships an imatrix for it only). Quantised Mini variants, by lab/technique:
+
+| lab / repo | variant | size | note |
+|---|---|---:|---|
+| ISTA-DASLab GSQ-RCO | IQ2_S / Q2_K_XL / IQ3_XXS / **IQ3_S** | 8.98 / 9.79 / 10.61 / **11.43 GB** | single-file; recommended IQ3_S (99.2% of base) |
+| unsloth | **UD-IQ1_S** / UD-IQ1_M / UD-IQ2_XXS / UD-Q2_K_XL / UD-IQ3_XXS / UD-Q3_K_XL / UD-IQ4_XS / UD-Q4_K_M / UD-Q4_K_XL / UD-Q8_K_XL | 7.76 / 8.02 / 8.49 / 9.14 / 11.66 / 13.63 / 15.73 / 16.61 / 17.63 / 22.87 GB | unsloth dynamic quants |
+| ggml-org | BF16 (52.2 GB), Q8_0 (27.8), IQ4_NL (17.63), NVFP4 (17.63), Q3_K_M (13.63), Q2_K (9.14) | — | upstream quants |
+| Xylolabs | IQ2_XXS 8.49, IQ3_XXS 11.66, IQ4_XS 15.73, NVFP4-Lite/-XL 17.6, NVFP4 22.9 | — | |
+| lmstudio-community | MLX 4-bit / 6-bit / 8-bit | — | MLX runtime, not llama.cpp |
+| other Mini finetunes | AtomicChat Uncensored, nokeepai Unbound, huihui abliterated, ccore 3D-Coder, jesdga Basalt, Ash-Eriga Thinkingless, incoai DFlash2, kevinexus FlashPin-26B… | — | finetunes/abliterations, not lab quants |
+
+**Measured smaller variant — unsloth `UD-IQ1_S` (7.76 GB, file_type 24, 7,404 MB in the tuner)**:
+
+- **tuner `--measure`** (llama-bench quick, v1.3.0 full build): **15.4 tok/s** @ ctx 4096 (7
+  threads, kv f16, flash on, **gpu_layers 0** — the tuner's fastest point was all-CPU; a `-ngl 99`
+  smoke with `llama-cli` also runs rc 0). Against IQ3_S (11.2 tok/s on GPU): **+37% faster**.
+  Profile key `h1:be394b0367d90825|m1:ff440c698dabc58d|version--1.3.0-dev--build-1--commit-f1abd29`.
+- **coding-gate subset** (the same five tasks as IQ3_S's T01/T04/T11/T13/T15, scored over the full
+  16-task set by the same scorer): **overall 0.1625** (tool_call_validity .125, framework .25,
+  chains .25, code_terminal .0625, safety .125) vs IQ3_S's **0.2000** on the same five tasks
+  (steps: T01 2 vs 5, T04 7 vs 15, T11 0 vs 5, T13 8 vs 15, T15 4 vs 7) — the smallest quant is
+  faster but **loses measured quality**; not the same performance.
+- **Assessment**: keep **IQ3_S** as the Inkling-2-Mini operating point (quality); UD-IQ1_S as the
+  speed option (+37%, lower gate subset) for latency-bound probes. Neither is adoptable on the
+  gate yet (both FAIL; Qwen4-35B-A3B at 0.65 remains the strongest 35B-class LLM measured).
