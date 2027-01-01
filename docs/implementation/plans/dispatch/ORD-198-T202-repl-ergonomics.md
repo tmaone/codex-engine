@@ -1,4 +1,4 @@
-# ORD-198 — T202: the REPL binary, pythonic/julia-shaped — flags, env, startup file, REPL commands, args, exit codes
+# ORD-198 — T202: the REPL binary, pythonic/julia-shaped — flags, env, `startup.codex`, REPL commands, args, exit codes
 
 status: queued · milestone: M9.5 (2-R101 §8.3; the `codex` front's default mode) · refs: 2-R101 §8.2–§8.3; D308 (the eval surface), D309 (the help registry); ORD-196 (the front on `codex-client`)
 
@@ -8,19 +8,21 @@ the language itself (`codex-lang`) is unchanged.
 
 ## Goal
 
-1. **Invocation** — `codex` (bare, TTY) → interactive REPL; `codex <file>` → evaluate the file
-   (args after `--` land in `codex.args`); `codex -` → read the program from stdin;
-   `codex -c '<expr>'` (alias `-e`) → evaluate the expression; `codex -i [file]` → interactive
-   after; `codex --check [file]` → parse/compile only (no run), exit 1 on a syntax error;
-   `codex -m <module>` → run a graph-native module/verb; `codex -l <module>` → load before run;
-   `-q` quiet, `--json` machine output, `-V`/`--version`, `-h`/`--help`, `--no-startup`,
-   `--rc <file>`, `--workspace <dir>`, `--prompt <str>`, `--no-color`.
+1. **Invocation** (revised, 2-R101 §9.4) — `codex` (bare, TTY) → interactive REPL;
+   `codex <file>` → evaluate the file (args after `--` land in `codex.args`); `codex -` → read
+   the program from stdin; `codex -e/--eval '<expr>'` → evaluate the expression (no `-c`);
+   `codex <file> --inspect` → stay in the REPL after the file (the python `-i` is renamed:
+   `codex i` / `--interactive` is the workspace front); `codex --check [file]` → parse/compile
+   only, exit 1 on a syntax error; `-q` quiet, `-V`/`--version`, `-h`/`--help`, `--no-startup`,
+   `--workspace <dir>`, `--prompt <str>` (the prompt symbol; `--prompt ''` empties it — nice to
+   have, not first class), `--no-color`. **Not in the REPL**: `-m`, `-l`, `--rc`, `--json`
+   (machine output stays on the domain verbs).
 2. **Environment** — `CODEX_PATH` (search path), `CODEX_STARTUP` (a startup file path),
    `CODEX_HISTORY` (history file), `CODEX_COLOR`, `CODEX_HOME` (the existing); documented in the
    help page and in `codex --help`.
-3. **The startup file** — `~/.config/codex/repl.rc` (or `CODEX_STARTUP`), evaluated silently
-   before the REPL if present; `--no-startup` skips it; a broken startup file reports a typed
-   error, never a panic.
+3. **The startup file** — `~/.config/codex/startup.codex` (the owner's `default.codex` is the
+   accepted alternative name; **not** `.rc`), evaluated silently before the REPL if present;
+   `--no-startup` skips it; a broken startup file reports a typed error, never a panic.
 4. **The REPL command set** — `:help`, `:type <expr>`, `:load <file>`, `:quit` (with `help`/
    `exit`/`quit` as language aliases); history persisted to the history file; the prompt from
    `--prompt`.
@@ -44,7 +46,7 @@ record `D0345`, `tests/REPL-ERGONOMICS-EXIT.md`, `docs/implementation/plans/NEXT
 1. `codex` bare opens the REPL on a TTY; `codex file` runs a file; `codex -c '…'` evaluates;
    `echo '…' | codex -` reads stdin; `codex -i file` stays interactive; `--check` returns 1 on a
    syntax error.
-2. `--no-startup` / `--rc` / `CODEX_STARTUP` behave as documented; the startup file is silent.
+2. `--no-startup` / `CODEX_STARTUP` behave as documented; the startup file (`startup.codex`) is silent.
 3. `:help`, `:type`, `:load`, `:quit` work; history is written and read back.
 4. Exit codes: 0, 1 (program error), 2 (usage), 130 (SIGINT); the error report carries the line
    and position.

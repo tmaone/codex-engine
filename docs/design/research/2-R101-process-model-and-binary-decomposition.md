@@ -195,3 +195,79 @@ own `help`/`exit` as aliases; the startup file `~/.config/codex/repl.rc` is opti
 - **ORD-198** (new, T202): the REPL ergonomics of §8.3 (flags, env, startup file, REPL commands,
   exit codes, args) — the python/julia-shaped front.
 
+---
+
+## 9. Addendum (owner direction, 2026-12-31, second pass) — placement, the workspace front, the REPL surface revised
+
+### 9.1 The daemon's substance and its scope
+
+Agreed: the LaunchDaemon scenario is valid for a headless Mac that just sits there serving —
+and for a desktop it is the same thing running silently. What makes it a daemon is **the
+filesystem work, the background jobs and routines, the graph operations it performs on the
+system's graphs, and the automations it carries (auto-update, etc.)**; the login keychain caveat
+stands (the daemon unlocks lazily after the first login; the LaunchAgent fallback is identical in
+effect for a desktop user).
+
+### 9.2 Where the files live: PATH is the front, libexec is the rest
+
+- **On PATH** (`bin/`): `codex` (the REPL + the domain verbs) and **`codex-workspace`** (the
+  workspace front) — the two names a user types.
+- **In `libexec/codex/`** (not on PATH, not meant to be found): `codexd` (the engine the unit
+  runs), the mount/9p adapters (hidden `codexd` subcommands, so no extra files), and the
+  setuid `codex-elevated`. The `bin` entries may be symlinks into `libexec` (the Homebrew
+  Cellar pattern); the unit's command path is the libexec one.
+
+### 9.3 The workspace front is its own binary: `codex-workspace`
+
+The owner asks whether the workspace UI should be a proper front surface, separate from the
+`codex` REPL binary. **Yes** — with the same boundary rule as the rest of 2-R101:
+
+- **What it is**: `crates/codex-workspace` (bin `codex-workspace`) — the terminal workspace:
+  panes, the graph views, status bars, widgets, themes, keymaps, the prompt; a **client** of
+  `codex-client` (the local graph + the engine RPC), never of the engine crates.
+- **Why separate** (the same reasons as 2-R101 §1–§3, now for the UI): the UI's dependencies
+  (`ratatui`, terminal crates) and its release cadence are its own; a long-lived session with
+  panes and subscriptions has a different memory/CPU profile than a one-shot REPL; a UI crash
+  (terminal state) must not take the REPL with it; the workspace is the *primary* surface and
+  deserves its own help, views, theme assets and NFR bench (`benches/TUI-NFR.md`); the REPL
+  binary stays a language tool.
+- **Invocation**: `codex-workspace` (PATH), and `codex i` / `codex --interactive` from the REPL
+  binary (execs the sibling `codex-workspace`). `codex tui` stays a hidden alias for a while.
+- **What it must not become**: a place where semantics grow. Views are read models over the
+  graph; every mutation is the client → engine → gate path.
+- **Complement**: a shared `codex-views`/view-model layer in `codex-client` (cell → display
+  value, labels, glyph selection from the theme tokens) so the workspace and any future surface
+  render the same data the same way; subscriptions over the engine RPC (`watch`) are the
+  live-update channel.
+
+### 9.4 The REPL surface, revised
+
+**Kept**: bare `codex` (REPL), `codex <file>`, `codex -` (stdin), `-e`/`--eval '<expr>'` (the
+`-c` spelling dropped), `--check`, `-q`, `-V`/`--version`, `-h`/`--help`, `--no-startup`,
+`--workspace <dir>`, `--prompt <str>` (the prompt symbol; `--prompt ''` empties it — a
+nice-to-have, not first class), the env `CODEX_PATH`, `CODEX_STARTUP`, `CODEX_HISTORY`,
+`CODEX_COLOR`, `CODEX_HOME`; the small REPL command set (`:help`, `:type`, `:load`, `:quit`);
+`codex.args` after `--`; exit codes 0/1/2/130.
+
+**Dropped**: `-m` (module run), `-l` (preload), `--rc <file>`, `--json` (the REPL's output is
+the session; machine output stays on the domain verbs).
+
+**The `-i` clash, resolved**: the owner names the workspace front `i` / `--interactive`
+(`codex i`, `codex --interactive`, `codex-workspace`). Python's `-i` (stay interactive after a
+script) is therefore renamed **`--inspect`** (`codex <file> --inspect`); the plain `-i` is not
+a REPL flag.
+
+**The startup file is not `.rc`.** Names by category:
+
+| category | candidates | reading |
+|---|---|---|
+| language startup | `startup.codex`, `init.codex`, `prelude.codex` | julia `startup.jl`, python `PYTHONSTARTUP`, ghci `~/.ghci` — a program run before the REPL |
+| default program | `default.codex` (owner's suggestion) | "the default program": clear, but reads like a config file |
+| session/boot | `boot.codex`, `session.codex`, `welcome.codex` | emphasises the session start |
+| book flavour | `opening.codex`, `preface.codex`, `frontmatter.codex` | codex = a book; the opening pages |
+| config-tree | `~/.config/codex/startup/…`, `repl.toml` | a settings file, not a program |
+
+**Recommendation**: `~/.config/codex/startup.codex` (alias `init.codex` accepted); the env
+`CODEX_STARTUP` points elsewhere; `--no-startup` skips it. (`default.codex` is fine if the owner
+prefers it — the file is a program, and `startup.codex` says that more plainly.)
+

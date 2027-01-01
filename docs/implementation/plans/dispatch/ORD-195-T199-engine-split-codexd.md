@@ -2,6 +2,10 @@
 
 status: queued · milestone: M9.5 (process model, 2-R101) · refs: 2-R101 §2–§5; spec §6.2 (per-user daemon, round-14), §18.2 (the unit), §18.5 (the upgrade handoff); D21 (amended), D308, D309
 
+**Placement (2-R101 §9.2):** `bin/codex` (the REPL + domains) and `bin/codex-workspace` are the
+PATH names; `libexec/codex/` holds `codexd`, the adapters and `codex-elevated` (not on PATH; the
+unit's command path is the libexec one).
+
 **Scope note:** this order splits the binary and the dependency graph, not the semantics. The
 code that runs the roles (the socket control RPC, the netnode serve, the model service, the mount
 daemon, the scheduler, the arbiter) moves into `crates/codex-daemon` and the `codexd` binary;
