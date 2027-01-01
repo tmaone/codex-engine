@@ -15,20 +15,31 @@
 
 #![allow(clippy::module_name_repetitions)]
 
+pub mod addr;
 pub mod caps;
+pub mod claims;
 pub mod conformance;
 pub mod control;
+pub mod gate;
+pub mod graph;
 pub mod home;
+pub mod literal;
 pub mod mem;
+pub mod models;
 pub mod remote;
+pub mod ro;
 pub mod rpc;
+pub mod seed;
+pub mod sessions;
 pub mod share;
+pub mod spec;
 
 use std::fmt;
 
 pub use caps::Capabilities;
 pub use mem::MemVolume;
 pub use remote::{RemoteVolume, VolumeInfo};
+pub use spec::MountSpec;
 
 /// A directory's mode bits (`S_IFDIR | 0755`).
 pub const MODE_DIR: u32 = 0o040_755;

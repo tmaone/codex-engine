@@ -55,6 +55,13 @@ impl Capabilities {
         }
     }
 
+    /// A read-only source (`graph`, `sessions`, `seed`, `models`, `claims` — ORD-192): files and
+    /// directories only, no xattr, no symlinks, no locks, no notifications, case-sensitive names,
+    /// no directory renames; every mutation is `EROFS` (`VfsError::ReadOnly`).
+    pub const fn source() -> Self {
+        Self::share()
+    }
+
     /// The in-memory transport (`MemVolume`): everything except xattr, symlinks, locks and
     /// notifications; a directory rename is carried.
     pub const fn memory() -> Self {

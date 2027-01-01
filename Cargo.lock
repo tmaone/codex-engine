@@ -1498,7 +1498,12 @@ dependencies = [
 name = "codex-vfs"
 version = "0.1.0-rc.1"
 dependencies = [
+ "codex-graph",
+ "codex-ground",
+ "codex-journal",
  "codex-netnode",
+ "codex-proto",
+ "codex-write",
  "serde",
  "serde_json",
  "tempfile",

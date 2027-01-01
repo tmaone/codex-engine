@@ -20,12 +20,17 @@ use std::thread;
 
 use codex_vfs::Volume;
 use codex_vfs::caps::Capabilities;
+use codex_vfs::claims::ClaimsSource;
 use codex_vfs::control::{
     CONTROL_VERSION, ControlRequest, ControlResponse, Source, control_socket, exchange,
     runtime_dir, state_file, volume_socket,
 };
+use codex_vfs::graph::{GraphOptions, GraphSource};
 use codex_vfs::home::HomeSource;
+use codex_vfs::models::ModelsSource;
 use codex_vfs::rpc::{self, info_json};
+use codex_vfs::seed::SeedSource;
+use codex_vfs::sessions::SessionsSource;
 use codex_vfs::share::{ShareOptions, ShareSource};
 use serde_json::{Value, json};
 
@@ -58,7 +63,9 @@ impl std::fmt::Debug for Opened {
     }
 }
 
-/// The production opener: `share` → [`ShareSource`], `home` → [`HomeSource`].
+/// The production opener: `share` → [`ShareSource`], `home` → [`HomeSource`], and the ORD-192
+/// sources — `graph` → [`GraphSource`] (the control filesystem), `sessions` → [`SessionsSource`],
+/// `seed` → [`SeedSource`], `models` → [`ModelsSource`], `claims` → [`ClaimsSource`].
 pub fn open_source_default(source: &Source, state_dir: &Path) -> Result<Opened, String> {
     match source {
         Source::Share {
@@ -104,7 +111,91 @@ pub fn open_source_default(source: &Source, state_dir: &Path) -> Result<Opened, 
                 capabilities: Capabilities::share(),
             })
         }
+        Source::Graph {
+            domain,
+            read_only,
+            audit_tag,
+        } => {
+            let volume = GraphSource::open(GraphOptions {
+                domain: domain.clone(),
+                read_only: *read_only,
+                state_dir: state_dir.to_path_buf(),
+                audit_tag: audit_tag.clone(),
+            })?;
+            let name = volume.name();
+            let read_only = volume.read_only();
+            Ok(Opened {
+                volume: Arc::new(volume),
+                name,
+                kind: "graph".to_string(),
+                read_only,
+                capabilities: Capabilities::source(),
+            })
+        }
+        Source::Sessions { root } => {
+            let root = root_or_env(root, "CODEX_SESSION_DIR")
+                .unwrap_or_else(|| state_dir.join("sessions"));
+            let volume = SessionsSource::open(&root)?;
+            Ok(Opened {
+                volume: Arc::new(volume),
+                name: "sessions".to_string(),
+                kind: "sessions".to_string(),
+                read_only: true,
+                capabilities: Capabilities::source(),
+            })
+        }
+        Source::Seed => {
+            let volume = SeedSource::open();
+            Ok(Opened {
+                volume: Arc::new(volume),
+                name: "seed".to_string(),
+                kind: "seed".to_string(),
+                read_only: true,
+                capabilities: Capabilities::source(),
+            })
+        }
+        Source::Models { root } => {
+            let root = root_or_env(root, "CODEX_MODEL_DIR").ok_or_else(|| {
+                "the models source needs `--root <dir>` or CODEX_MODEL_DIR (the model store)"
+                    .to_string()
+            })?;
+            let volume = ModelsSource::open(&root)?;
+            Ok(Opened {
+                volume: Arc::new(volume),
+                name: "models".to_string(),
+                kind: "models".to_string(),
+                read_only: true,
+                capabilities: Capabilities::source(),
+            })
+        }
+        Source::Claims { root } => {
+            let root = root_or_env(root, "CODEX_CLAIMS_DIR").ok_or_else(|| {
+                "the claims source needs `--root <dir>` or CODEX_CLAIMS_DIR (the claim ledger)"
+                    .to_string()
+            })?;
+            let volume = ClaimsSource::open(&root)?;
+            Ok(Opened {
+                volume: Arc::new(volume),
+                name: "claims".to_string(),
+                kind: "claims".to_string(),
+                read_only: true,
+                capabilities: Capabilities::source(),
+            })
+        }
     }
+}
+
+/// An explicit root, else the environment variable (when set and non-empty).
+fn root_or_env(root: &Option<String>, variable: &str) -> Option<PathBuf> {
+    root.as_ref()
+        .filter(|root| !root.is_empty())
+        .map(PathBuf::from)
+        .or_else(|| {
+            std::env::var(variable)
+                .ok()
+                .filter(|value| !value.is_empty())
+                .map(PathBuf::from)
+        })
 }
 
 struct Entry {

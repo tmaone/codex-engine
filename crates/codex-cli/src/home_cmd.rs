@@ -84,6 +84,7 @@ fn mount_view(set: &str, peer: &str, peer_node: &str, peer_addr: &str) -> JsonVa
                 mountpoint: &mountpoint,
                 socket: &socket,
                 read_only: false,
+                source: None,
             });
             let mut record = plan.to_json();
             match mount_cmd::mount_via_plan(&plan, &state_dir, set, &mountpoint, &volume) {

@@ -434,6 +434,174 @@ pub fn run_with_style(
     })
 }
 
+/// The read-only sources' leg (ORD-192 / T196): the same six invariants for a volume that
+/// cannot be written — the root is a directory, a named file reads back its bytes (offset, EOF,
+/// lookup, size), its directory lists it, the error taxonomy holds (missing, not-a-directory,
+/// read-a-directory, path escape), every mutation is `EROFS`, and a capability declared absent
+/// is `E_UNSUPPORTED`. `sample` is a file every run can read (`/version`, `/PATH@value`, …).
+pub fn run_read_only(
+    target: &str,
+    volume: &dyn Volume,
+    caps: &Capabilities,
+    sample: &str,
+    expected: &[u8],
+) -> Result<Report, String> {
+    let mut checks: Vec<String> = Vec::new();
+    match volume.getattr("/") {
+        Ok(attr) if attr.kind == Kind::Dir => {}
+        other => return Err(fail(target, "root_is_a_dir", format!("{other:?}"))),
+    }
+    checks.push("root_is_a_dir".to_string());
+
+    let trimmed = sample.trim_matches('/');
+    let (parent, name) = match trimmed.rsplit_once('/') {
+        Some((parent, name)) => (format!("/{parent}"), name.to_string()),
+        None => ("/".to_string(), trimmed.to_string()),
+    };
+    let path = format!("/{trimmed}");
+    let attr = volume
+        .getattr(&path)
+        .map_err(|error| fail(target, "sample_getattr", error))?;
+    if attr.kind != Kind::File || attr.size != expected.len() as u64 {
+        return Err(fail(target, "sample_getattr", format!("{attr:?}")));
+    }
+    let bytes = volume
+        .read(&path, 0, expected.len().saturating_add(16) as u32)
+        .map_err(|error| fail(target, "sample_read", error))?;
+    if bytes != expected {
+        return Err(fail(
+            target,
+            "sample_read",
+            format!("{:?}", String::from_utf8_lossy(&bytes)),
+        ));
+    }
+    if expected.len() > 4 {
+        let slice = volume
+            .read(&path, 1, 3)
+            .map_err(|error| fail(target, "sample_slice", error))?;
+        if slice != expected[1..4] {
+            return Err(fail(target, "sample_slice", format!("{slice:?}")));
+        }
+    }
+    let past = volume
+        .read(&path, expected.len() as u64 + 100, 8)
+        .map_err(|error| fail(target, "sample_eof", error))?;
+    if !past.is_empty() {
+        return Err(fail(target, "sample_eof", format!("{past:?}")));
+    }
+    let listed = volume
+        .readdir(&parent)
+        .map_err(|error| fail(target, "sample_listed", error))?;
+    if !listed
+        .iter()
+        .any(|entry| entry.name == name && entry.kind == Kind::File)
+    {
+        return Err(fail(target, "sample_listed", format!("{listed:?}")));
+    }
+    let looked_up = volume
+        .lookup(&parent, &name)
+        .map_err(|error| fail(target, "sample_lookup", error))?;
+    if looked_up.size != expected.len() as u64 {
+        return Err(fail(target, "sample_lookup", format!("{looked_up:?}")));
+    }
+    checks.push("sample_reads_back".to_string());
+
+    expect_not_found(
+        target,
+        "missing_path",
+        volume.getattr("/codex-no-such-path"),
+    )?;
+    match volume.readdir(&path) {
+        Err(VfsError::NotDir) => {}
+        other => return Err(fail(target, "readdir_of_a_file", format!("{other:?}"))),
+    }
+    match volume.read(&parent, 0, 8) {
+        Err(VfsError::IsDir) => {}
+        other => return Err(fail(target, "read_a_directory", format!("{other:?}"))),
+    }
+    match volume.getattr("/a/../escape") {
+        Err(VfsError::Invalid(_)) => {}
+        other => return Err(fail(target, "path_escape", format!("{other:?}"))),
+    }
+    checks.push("error_taxonomy".to_string());
+
+    // every mutation is EROFS
+    let fresh = format!("/{parent}/codex-ro-{}.txt", fixture_root());
+    let mutations: Vec<(&str, Result<(), VfsError>)> = vec![
+        ("create", volume.create(&fresh, 0o644)),
+        (
+            "mkdir",
+            volume.mkdir(&format!("/{parent}/codex-ro-dir"), 0o755),
+        ),
+        ("rmdir", volume.rmdir(&format!("/{parent}"))),
+        ("unlink", volume.unlink(&path)),
+        ("truncate", volume.truncate(&path, 0)),
+        ("rename", volume.rename(&path, &fresh)),
+    ];
+    for (label, outcome) in mutations {
+        match outcome {
+            Err(VfsError::ReadOnly) => {}
+            other => {
+                return Err(fail(
+                    target,
+                    "mutation_read_only",
+                    format!("{label}: {other:?}"),
+                ));
+            }
+        }
+    }
+    match volume.write(&path, 0, b"x") {
+        Err(VfsError::ReadOnly) => {}
+        other => return Err(fail(target, "write_read_only", format!("{other:?}"))),
+    }
+    match volume.flush(&path) {
+        Err(VfsError::ReadOnly) => {}
+        other => return Err(fail(target, "flush_read_only", format!("{other:?}"))),
+    }
+    checks.push("mutations_are_erofs".to_string());
+
+    if caps.xattr {
+        return Err(fail(
+            target,
+            "xattr_declared",
+            "a read-only source declares no xattr",
+        ));
+    }
+    expect_unsupported(
+        target,
+        "getxattr_unsupported",
+        volume.getxattr(&path, "user.codex"),
+        UnsupportedStyle::Typed,
+    )?;
+    expect_unsupported(
+        target,
+        "setxattr_unsupported",
+        volume.setxattr(&path, "user.codex", b"v"),
+        UnsupportedStyle::Typed,
+    )?;
+    expect_unsupported(
+        target,
+        "listxattr_unsupported",
+        volume.listxattr(&path),
+        UnsupportedStyle::Typed,
+    )?;
+    checks.push("xattr_unsupported".to_string());
+
+    let stats = volume
+        .statfs()
+        .map_err(|error| fail(target, "statfs", error))?;
+    if stats.files == 0 || stats.block_size == 0 {
+        return Err(fail(target, "statfs", format!("{stats:?}")));
+    }
+    checks.push("statfs".to_string());
+
+    Ok(Report {
+        target: target.to_string(),
+        caps: *caps,
+        checks,
+    })
+}
+
 /// The gate refusal leg: with the write grant gone, `create` and `write` answer `E_GRANT_DENIED`
 /// and a read still works.
 pub fn expect_refusals(target: &str, volume: &dyn Volume, existing: &str) -> Result<(), String> {

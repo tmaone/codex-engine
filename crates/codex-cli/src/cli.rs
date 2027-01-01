@@ -117,11 +117,12 @@ pub(crate) enum Command {
         #[command(subcommand)]
         command: NetCommand,
     },
-    /// Mount a remote node's share as a filesystem (macOS FSKit / FUSE-T; Linux fuse3)
+    /// Mount a remote node's share, or a local source (graph, sessions, seed, models, claims),
+    /// as a filesystem (macOS FSKit / FUSE-T; Linux fuse3)
     Mount {
-        /// <alias>[:<prefix>] (omit with --list; `status` reports the driver and the mounts)
+        /// <alias>[:<prefix>] (omit with --list, --source or `status`)
         target: Option<String>,
-        /// The mountpoint (default ~/codex-mounts/<alias>)
+        /// The mountpoint (default ~/codex-mounts/<name>)
         mountpoint: Option<String>,
         /// The mountpoint (the flag spelling: `codex mount <alias> --mountpoint <dir>`)
         #[arg(long = "mountpoint")]
@@ -129,6 +130,18 @@ pub(crate) enum Command {
         /// The peer's share name (default: the alias)
         #[arg(long)]
         share: Option<String>,
+        /// A local source: `graph` | `sessions` | `seed` | `models` | `claims`
+        #[arg(long)]
+        source: Option<String>,
+        /// The graph domain (`--source graph --domain env`; omit for the whole graph)
+        #[arg(long)]
+        domain: Option<String>,
+        /// A source root: the model store or the claim ledger directory
+        #[arg(long)]
+        root: Option<String>,
+        /// Open the graph source writable (writes go through the `codex set` gate; default --ro)
+        #[arg(long)]
+        rw: bool,
         /// Mount read-only
         #[arg(long)]
         ro: bool,

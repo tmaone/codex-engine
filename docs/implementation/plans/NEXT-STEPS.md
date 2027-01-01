@@ -556,3 +556,34 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   `main`, not pushed.
 - Closed T194's carry: ORD-191 done; carried: key-scoped blob ids (above), FSKit (ORD-193), 9p
   (ORD-194), ORD-192 sources.
+
+## T196 mountable sources — `graph`, `sessions`, `seed`, `models`, `claims`, `MountSpec` (2027-01-01)
+
+- **Sources in `codex-vfs`**: `graph` (the control filesystem: `<name>@value|@type|@kind|@desc`
+  files, percent-encoded segments), `sessions`, `seed`, `models`, `claims` (a `RoTree` snapshot
+  each: bytes or a backing file read on demand; every mutation `EROFS`); `Capabilities::source()`
+  (= `share()`: no xattr/symlinks/locks/notifications, case-sensitive, no dir renames).
+- **The write path is the gate**: a `--rw` write to a `@value` file is `codex set <cell> =
+  <value>` through `plan_write` + `commit_plan` (history agent `codex-mountd[<audit_tag>]`); the
+  writable view is the `config` domain (`config."<file>".<path>` *is* the set address); `EINVAL`
+  on a bad literal, `EACCES` on a gate refusal, `EROFS` on a facet / a non-set cell / a read-only
+  volume, the gate's `E_NOT_FOUND` for a new fish key.
+- **`MountSpec`** `{source, alias, prefix, read_only, grant, mountpoint?, audit_tag}` in
+  `<state>/mountd/specs.json`; `codex mount --source <name> [--domain <d>] [--root <dir>]
+  [--rw]`; `fsname`/`volname` carry the source (`codex:graph`); `mount status --json` lists
+  `source`, `prefix`, `read_only`, `capabilities` per volume and per mount.
+- **`addr.rs` + `literal.rs` moved from `codex-cli` to `codex-vfs`** (CLI shims re-export): one
+  address resolver, one literal parser for `codex set` and the mount write path.
+- **Conformance**: `conformance::run_read_only` (read-only leg) green over all four read-only
+  sources and the graph view; the live tests `mount_sources.rs` (2) skip without FUSE-T.
+- **Carried**: the `mounts.<alias>` graph domain needs `codex-graph` (outside the order's paths);
+  the runtime dir is still `/tmp/codex-mountd-<hash>` (the spec's canonical runtime dir, commit
+  6883986, is a later order); the FUSE-T NFS front-end pads reads to the cached size after a
+  shorter write; fish key creation stays the gate's `E_NOT_FOUND` (M1); in a parallel
+  `cargo test --workspace` the T195 mount tests (`mount_live`, `mount_conformance`) can leave a
+  `codex-mountd` daemon behind (two seen after the suite, none from standalone runs — a cleanup
+  race in their `stop_mountd`, pre-dating T196).
+- Records: D339; exit `tests/MOUNT-SOURCES-EXIT.md`; results `MOUNT-SOURCES-RESULTS.md`. Commit
+  on `main`, not pushed.
+- Closed T195's carry: ORD-192 done; carried: above, key-scoped blob ids (T195), FSKit (ORD-193),
+  9p (ORD-194), the adapter bake-off, ORD-195+.

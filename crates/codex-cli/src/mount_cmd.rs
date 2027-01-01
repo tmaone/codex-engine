@@ -12,6 +12,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use codex_netnode::state::{default_state_dir, load_aliases};
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
+use codex_vfs::MountSpec;
 use codex_vfs::caps::Capabilities;
 use codex_vfs::control::{CONTROL_VERSION, ControlRequest, Source, control_call, daemon_running};
 use serde_json::{Value as JsonValue, json};
@@ -105,13 +106,22 @@ pub(crate) struct MountPlan {
     pub driver: String,
     /// The volume endpoint of `codex-mountd` the adapter connects to (`<runtime>/<volume>.sock`).
     pub socket: String,
+    /// The local source the mount serves (`graph`, `sessions`, `seed`, `models`, `claims`), when
+    /// it is not a remote share (`ORD-192`: the `fsname` carries the source, `codex:graph`).
+    pub source: Option<String>,
+    /// `fsname` of the mount (`codex:<source>` for a local source, `codex:<alias>` for a share).
+    pub fsname: String,
+    /// `volname` of the mount.
+    pub volname: String,
+    /// Whether the mount is read-only (`--ro`, a read-only source).
+    pub read_only: bool,
     pub argv: Vec<String>,
     pub options: Vec<String>,
 }
 
 impl MountPlan {
     pub(crate) fn to_json(&self) -> JsonValue {
-        json!({
+        let mut value = json!({
             "alias": self.alias,
             "node": self.node,
             "addr": self.addr,
@@ -120,12 +130,44 @@ impl MountPlan {
             "platform": self.platform,
             "driver": self.driver,
             "socket": self.socket,
+            "fsname": self.fsname,
+            "volname": self.volname,
+            "read_only": self.read_only,
             "candidates": candidates(&self.platform),
             "argv": self.argv,
             "options": self.options,
-            "address_layer": format!("node.{}.{}", self.alias, if self.prefix.is_empty() { "*" } else { &self.prefix }),
             "write": "grant-gated (writes obey the remote gate and audit)",
-        })
+        });
+        value["source"] = match &self.source {
+            Some(source) => json!(source),
+            None => JsonValue::Null,
+        };
+        if let Some(source) = &self.source {
+            value["address_layer"] = json!(format!(
+                "{source}.{}",
+                if self.prefix.is_empty() {
+                    "*"
+                } else {
+                    &self.prefix
+                }
+            ));
+            value["write"] = json!(if self.options.iter().any(|option| option == "ro") {
+                "read-only (the source is read-only)"
+            } else {
+                "gate-gated (a write is a `codex set` through the write gate and audit)"
+            });
+        } else {
+            value["address_layer"] = json!(format!(
+                "node.{}.{}",
+                self.alias,
+                if self.prefix.is_empty() {
+                    "*"
+                } else {
+                    &self.prefix
+                }
+            ));
+        }
+        value
     }
 }
 
@@ -143,6 +185,9 @@ pub(crate) struct MountRequest<'a> {
     /// The volume endpoint of `codex-mountd` (the adapter's `--socket`).
     pub(crate) socket: &'a str,
     pub(crate) read_only: bool,
+    /// The local source (`graph`, `sessions`, `seed`, `models`, `claims`): the plan carries no
+    /// `--node`/`--addr` and its `fsname` is `codex:<source>`.
+    pub(crate) source: Option<&'a str>,
 }
 
 /// The pure mount plan (argv + options) for a platform and driver.
@@ -158,23 +203,35 @@ pub(crate) fn plan_for(request: &MountRequest<'_>) -> MountPlan {
         mountpoint,
         socket,
         read_only,
+        source,
     } = *request;
-    let mut server_args: Vec<String> = vec![
-        "--alias".to_string(),
-        alias.to_string(),
-        "--node".to_string(),
-        node.to_string(),
-        "--addr".to_string(),
-        addr.to_string(),
-        "--share".to_string(),
-        share.to_string(),
-        "--prefix".to_string(),
-        prefix.to_string(),
+    let mut server_args: Vec<String> = vec!["--alias".to_string(), alias.to_string()];
+    match source {
+        Some(name) => {
+            server_args.extend([
+                "--share".to_string(),
+                name.to_string(),
+                "--prefix".to_string(),
+                prefix.to_string(),
+            ]);
+        }
+        None => server_args.extend([
+            "--node".to_string(),
+            node.to_string(),
+            "--addr".to_string(),
+            addr.to_string(),
+            "--share".to_string(),
+            share.to_string(),
+            "--prefix".to_string(),
+            prefix.to_string(),
+        ]),
+    }
+    server_args.extend([
         "--socket".to_string(),
         socket.to_string(),
         "--mountpoint".to_string(),
         mountpoint.to_string(),
-    ];
+    ]);
     if read_only {
         server_args.push("--ro".to_string());
     }
@@ -195,17 +252,33 @@ pub(crate) fn plan_for(request: &MountRequest<'_>) -> MountPlan {
             argv.extend(server_args.iter().cloned());
         }
     }
-    let options = vec![
-        format!("fsname=codex:{alias}"),
-        format!("volname=codex {alias}"),
+    let (fsname, volname) = match source {
+        Some(name) => (format!("codex:{name}"), format!("codex {name}")),
+        None => (format!("codex:{alias}"), format!("codex {alias}")),
+    };
+    let mut options = vec![
+        format!("fsname={fsname}"),
+        format!("volname={volname}"),
         format!("subtype=codex-{driver}"),
         "default_permissions".to_string(),
-        "rw=grant-gated".to_string(),
-        format!(
-            "address=node.{alias}.{}",
-            if prefix.is_empty() { "*" } else { prefix }
-        ),
     ];
+    match source {
+        Some(name) => {
+            options.push(format!("source={name}"));
+            if read_only {
+                options.push("ro".to_string());
+            } else {
+                options.push("rw=codex-set".to_string());
+            }
+        }
+        None => {
+            options.push("rw=grant-gated".to_string());
+            options.push(format!(
+                "address=node.{alias}.{}",
+                if prefix.is_empty() { "*" } else { prefix }
+            ));
+        }
+    }
     MountPlan {
         alias: alias.to_string(),
         node: node.to_string(),
@@ -215,6 +288,10 @@ pub(crate) fn plan_for(request: &MountRequest<'_>) -> MountPlan {
         platform: platform.to_string(),
         driver: driver.to_string(),
         socket: socket.to_string(),
+        source: source.map(str::to_string),
+        fsname,
+        volname,
+        read_only,
         argv,
         options,
     }
@@ -550,6 +627,9 @@ fn status_json(state_dir: &Path) -> JsonValue {
                 "mountpoint": mountpoint,
                 "driver": mount["driver"],
                 "share": mount["share"],
+                "source": mount["source"],
+                "prefix": mount["prefix"],
+                "read_only": mount["read_only"],
                 "pid": mount["pid"],
                 "volume": mount["volume"],
                 "capabilities": mount["capabilities"],
@@ -583,7 +663,8 @@ fn status_json(state_dir: &Path) -> JsonValue {
 }
 
 /// `codex mount <alias>[:<prefix>] [--mountpoint <dir>] [--share <name>] [--ro]` / `--list` /
-/// `--plan` / `status`.
+/// `--plan` / `status`; and `codex mount --source <graph|sessions|seed|models|claims>` (ORD-192).
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn run_mount(
     target: Option<String>,
     mountpoint: Option<String>,
@@ -592,8 +673,25 @@ pub(crate) fn run_mount(
     list: bool,
     plan_only: bool,
     json_output: bool,
+    source: Option<String>,
+    domain: Option<String>,
+    root: Option<String>,
+    rw: bool,
 ) -> Result<String, CodexError> {
     let state_dir = default_state_dir();
+    if let Some(name) = source {
+        return run_mount_source(
+            &state_dir,
+            &name,
+            domain,
+            root,
+            rw,
+            read_only,
+            mountpoint,
+            plan_only,
+            json_output,
+        );
+    }
     if list {
         let mounts = load_registry(&state_dir);
         if json_output {
@@ -744,6 +842,7 @@ pub(crate) fn run_mount(
             mountpoint: &mountpoint,
             socket: "<codex-mountd volume socket>",
             read_only,
+            source: None,
         });
         return Ok(format!(
             "{}\n",
@@ -775,6 +874,7 @@ pub(crate) fn run_mount(
         mountpoint: &mountpoint,
         socket: &socket,
         read_only,
+        source: None,
     });
     let (record, pid) = mount_via_plan(&mounted_plan, &state_dir, &share, &mountpoint, &volume)
         .map_err(|message| {
@@ -791,6 +891,142 @@ pub(crate) fn run_mount(
         Ok(format!(
             "mounted {} at {mountpoint} ({driver}, share {share}, pid {pid})\n",
             entry.alias
+        ))
+    }
+}
+
+/// `codex mount --source <graph|sessions|seed|models|claims> [--domain <d>] [--root <dir>]
+/// [--rw] [--mountpoint <dir>] [--plan] [--json]` — a local source mounted through
+/// `codex-mountd` (ORD-192 / T196). The volume name and the `fsname` carry the source
+/// (`codex:graph`, `codex:sessions`, …); the spec is recorded in `<state>/mountd/specs.json`.
+#[allow(clippy::too_many_arguments)]
+fn run_mount_source(
+    state_dir: &Path,
+    name: &str,
+    domain: Option<String>,
+    root: Option<String>,
+    rw: bool,
+    ro_flag: bool,
+    mountpoint: Option<String>,
+    plan_only: bool,
+    json_output: bool,
+) -> Result<String, CodexError> {
+    if rw && ro_flag {
+        return Err(validation(
+            "`--rw` and `--ro` are exclusive: the graph source is read-only unless `--rw`",
+        ));
+    }
+    let source = match name {
+        "graph" => Source::Graph {
+            domain: domain.clone(),
+            read_only: !rw,
+            audit_tag: "mount:graph".to_string(),
+        },
+        "sessions" => Source::Sessions { root: root.clone() },
+        "seed" => Source::Seed,
+        "models" => Source::Models { root: root.clone() },
+        "claims" => Source::Claims { root: root.clone() },
+        other => {
+            return Err(validation(format!(
+                "`{other}` is not a local source (sources: graph, sessions, seed, models, claims; a share mounts with `codex mount <alias>`)"
+            )));
+        }
+    };
+    let read_only = match &source {
+        Source::Graph { read_only, .. } => *read_only,
+        _ => true,
+    };
+    let mut spec = MountSpec::new(name, name);
+    if !read_only {
+        spec = spec.writable();
+    }
+    if ro_flag {
+        spec.read_only = true;
+        spec.grant = "read".to_string();
+    }
+    spec.prefix = domain.clone().unwrap_or_default();
+    let mountpoint = mountpoint.unwrap_or_else(|| default_mountpoint(name));
+    spec.mountpoint = Some(mountpoint.clone());
+    spec.validate().map_err(validation)?;
+    let platform = platform();
+    let driver = driver_for(platform, &probe_host);
+    if plan_only && driver.is_none() {
+        let value = json!({
+            "source": name,
+            "alias": name,
+            "prefix": spec.prefix,
+            "read_only": spec.read_only,
+            "mountpoint": mountpoint,
+            "platform": platform,
+            "driver": JsonValue::Null,
+            "available": false,
+            "candidates": candidates(platform),
+            "fsname": spec.fsname(),
+            "spec": spec.to_json(),
+        });
+        return Ok(format!(
+            "{}\n",
+            serde_json::to_string_pretty(&value).unwrap_or_default()
+        ));
+    }
+    let Some(driver) = driver else {
+        return Err(validation(format!(
+            "E_MOUNT_NO_DRIVER: no mount driver is installed on this host ({platform}: candidates {} are absent): the address layer still works (`codex get <source>.<path>`); install FUSE-T or the FSKit helper to mount",
+            candidates(platform).join(", ")
+        )));
+    };
+    if plan_only {
+        let plan = plan_for(&MountRequest {
+            platform,
+            driver,
+            alias: name,
+            node: "",
+            addr: "",
+            share: name,
+            prefix: &spec.prefix,
+            mountpoint: &mountpoint,
+            socket: "<codex-mountd volume socket>",
+            read_only: spec.read_only,
+            source: Some(name),
+        });
+        let mut value = plan.to_json();
+        value["spec"] = spec.to_json();
+        return Ok(format!(
+            "{}\n",
+            serde_json::to_string_pretty(&value).unwrap_or_default()
+        ));
+    }
+    let volume = open_volume(state_dir, &source).map_err(|message| {
+        validation(format!(
+            "E_MOUNT_SOURCE: {message}: the {name} source could not be opened"
+        ))
+    })?;
+    let _ = codex_vfs::spec::save_spec(state_dir, &spec);
+    let socket = volume["socket"].as_str().unwrap_or("").to_string();
+    let mounted_plan = plan_for(&MountRequest {
+        platform,
+        driver,
+        alias: name,
+        node: "",
+        addr: "",
+        share: name,
+        prefix: &spec.prefix,
+        mountpoint: &mountpoint,
+        socket: &socket,
+        read_only: spec.read_only,
+        source: Some(name),
+    });
+    let (mut record, pid) = mount_via_plan(&mounted_plan, state_dir, name, &mountpoint, &volume)
+        .map_err(|message| validation(format!("E_MOUNT_HELPER: {message}")))?;
+    record["spec"] = spec.to_json();
+    if json_output {
+        Ok(format!(
+            "{}\n",
+            serde_json::to_string_pretty(&record).unwrap_or_default()
+        ))
+    } else {
+        Ok(format!(
+            "mounted {name} at {mountpoint} ({driver}, source {name}, pid {pid})\n"
         ))
     }
 }
@@ -847,6 +1083,7 @@ mod tests {
             mountpoint: "/Users/x/codex-mounts/titan",
             socket: "/tmp/codex-mountd-x/v1.sock",
             read_only: false,
+            source: None,
         });
         assert_eq!(fskit.argv[0], "codex-mount-fskit");
         assert!(fskit.argv.contains(&"--prefix".to_string()));
@@ -880,6 +1117,7 @@ mod tests {
             mountpoint: "/mnt",
             socket: "/tmp/codex-mountd-x/v1.sock",
             read_only: false,
+            source: None,
         });
         assert_eq!(fuset.argv[0], "codex-mount-fuse");
         assert_eq!(&fuset.argv[1..3], ["--driver", "fuse-t"]);
@@ -897,6 +1135,7 @@ mod tests {
             mountpoint: "/mnt",
             socket: "/tmp/codex-mountd-x/v1.sock",
             read_only: true,
+            source: None,
         });
         assert!(read_only.argv.contains(&"--ro".to_string()));
         assert!(read_only.argv.contains(&"proj".to_string()));
@@ -912,6 +1151,7 @@ mod tests {
             mountpoint: "/mnt",
             socket: "/tmp/codex-mountd-x/v1.sock",
             read_only: false,
+            source: None,
         });
         assert_eq!(fuse3.argv[0], "codex-mount-fuse");
         assert_eq!(&fuse3.argv[1..3], ["--driver", "fuse3"]);

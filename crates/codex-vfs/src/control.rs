@@ -72,9 +72,61 @@ pub enum Source {
         /// The workspace set's name.
         set: String,
     },
+    /// The control filesystem — the machine graph as a tree (ORD-192).
+    Graph {
+        /// The domain the volume is rooted at (`None` = the whole graph).
+        #[serde(default)]
+        domain: Option<String>,
+        /// Read-only (the default: `--rw` opens the gate-written path).
+        #[serde(default = "default_true")]
+        read_only: bool,
+        /// The audit tag recorded on every write the mount performs.
+        #[serde(default = "default_audit_tag")]
+        audit_tag: String,
+    },
+    /// The session journals, one file per session (ORD-192; read-only).
+    Sessions {
+        /// The session root (`$CODEX_SESSION_DIR` or `<state>/sessions` when absent).
+        #[serde(default)]
+        root: Option<String>,
+    },
+    /// The seed pack: types, rules, version (ORD-192; read-only).
+    Seed,
+    /// The model store with a provenance JSON beside each weight (ORD-192; read-only).
+    Models {
+        /// The store directory (`$CODEX_MODEL_DIR` when absent).
+        #[serde(default)]
+        root: Option<String>,
+    },
+    /// The claim ledger: the JSONL shards (ORD-192; read-only).
+    Claims {
+        /// The ledger directory (`$CODEX_CLAIMS_DIR` when absent).
+        #[serde(default)]
+        root: Option<String>,
+    },
+}
+
+fn default_true() -> bool {
+    true
+}
+
+fn default_audit_tag() -> String {
+    "mount:graph".to_string()
 }
 
 impl Source {
+    /// The source's own name (`share`, `home`, `graph`, `sessions`, `seed`, `models`, `claims`).
+    pub fn source_name(&self) -> &'static str {
+        match self {
+            Source::Share { .. } => "share",
+            Source::Home { .. } => "home",
+            Source::Graph { .. } => "graph",
+            Source::Sessions { .. } => "sessions",
+            Source::Seed => "seed",
+            Source::Models { .. } => "models",
+            Source::Claims { .. } => "claims",
+        }
+    }
     /// A short human label.
     pub fn label(&self) -> String {
         match self {
@@ -91,6 +143,27 @@ impl Source {
                 }
             }
             Source::Home { alias, set } => format!("{alias}:home/{set}"),
+            Source::Graph {
+                domain, read_only, ..
+            } => match (domain, read_only) {
+                (Some(domain), true) => format!("graph:{domain} (ro)"),
+                (Some(domain), false) => format!("graph:{domain}"),
+                (None, true) => "graph (ro)".to_string(),
+                (None, false) => "graph".to_string(),
+            },
+            Source::Sessions { root } => match root {
+                Some(root) => format!("sessions:{}", root.trim_end_matches('/')),
+                None => "sessions".to_string(),
+            },
+            Source::Seed => "seed".to_string(),
+            Source::Models { root } => match root {
+                Some(root) => format!("models:{}", root.trim_end_matches('/')),
+                None => "models".to_string(),
+            },
+            Source::Claims { root } => match root {
+                Some(root) => format!("claims:{}", root.trim_end_matches('/')),
+                None => "claims".to_string(),
+            },
         }
     }
 }

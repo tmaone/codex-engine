@@ -465,7 +465,7 @@ mounts a remote share.
 |---|---|---|---|
 | ORD-190 | T194 | `codex-vfs` (Volume trait + share source) + the thin `codex-mount-fuse` adapter on FUSE-T; the live mount test on this host | FUSE-T installed (yes) |
 | ORD-191 | T195 | `codex-mountd` + local RPC (the daemon owns the volume set), the capability model + the conformance suite, `home` and `share` sources; the FUSE helper becomes a thin RPC client | — |
-| ORD-192 | T196 | the read-only sources (`graph`, `sessions`, `seed`, `models`, `claims`) + `MountSpec` in config/graph + the control-FS write path (`graph` volume, writes → `codex set`) | — |
+| ORD-192 | T196 | the read-only sources (`graph`, `sessions`, `seed`, `models`, `claims`) + `MountSpec` in config/graph + the control-FS write path (`graph` volume, writes → `codex set`) | — **built 2027-01-01**: sources in `codex-vfs`, opened by `codex-mountd`, `codex mount --source <name>`; `MountSpec` in `<state>/mountd/specs.json`; a `graph --rw` value write is `codex set` through `codex_write`'s gate + audit; the conformance suite grew the read-only leg (D0339) |
 | ORD-193 | T197 | the **FSKit module** (`codex-mount-fskit`): Swift appex + RPC to the daemon, `FSShortName codex`, `FSGenericURLResource` scheme `codex`; signing + notarization in the release workflow | paid Apple Developer Program account |
 
 ---
