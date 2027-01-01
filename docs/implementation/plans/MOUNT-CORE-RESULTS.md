@@ -163,3 +163,12 @@ Host: macOS 27.3.1 arm64 (Apple M1), rustc 1.101.0; FUSE-T 1.2.9 installed
 - FSKit (ORD-193), the 9p adapter (ORD-194), the engine split (ORD-195), the graph/control-fs
   sources (ORD-192), `xattr`/symlinks/locks/notifications (declared absent by every transport
   here), the key-scoped blob ids for confidential shares (recorded above), `data/`.
+
+**Sign-off (2026-12-31).** Verified by the researcher after the continuation: fmt clean, clippy
+`-D warnings` clean, `cargo test --workspace --no-fail-fast` **1322 passed / 0 failed** (1302 +
+20 net), no mount left behind, `tests/MOUNT-CORE-EXIT.md` rows 1–5 PASS. Accepted: the root-cause
+fix in `crates/codex-netnode/src/server.rs` (pending-assembly, outside the order's paths), and
+the carried defect recorded in D0338 — cross-share blob collision for confidential shares (the
+blob store is keyed by the plaintext block id while each share encrypts with its own key →
+key-scoped blob ids in `codex-netnode`). Commit `6f191dc`. Closed; next is ORD-192 (the mountable
+sources — the graph control filesystem and the read-only sources).
