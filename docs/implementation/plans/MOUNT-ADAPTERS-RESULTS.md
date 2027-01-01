@@ -105,3 +105,45 @@ Extensions — carried pending the owner flipping it). Verdict kept as recorded:
 fastest on nine of ten rows, `fuse-t` stays the default until the installer ships
 `codex-mount-fuser-nfs`. Commit `759e60a`. The leftover `codex-mountd` test process is the same
 nit carried from T196 (pid 48540 killed by the researcher). Closed; next ORD-194 (9P2000.L).
+
+## T205 re-measure — the `macfuse` row, the extension enabled (2027-01-01 · ORD-201)
+
+**Host state.** macFUSE 5.5.0's FSKit file-system extension is enabled: the user's
+`~/Library/Group Containers/group.com.apple.fskit.settings/enabledModules.plist` (mtime 08:42)
+lists `io.macfuse.app.fsmodule.macfuse` and `io.macfuse.app.fsmodule.macfuse-local`; driving
+`MFMount()` launches `io.macfuse.app.fsmodule.macfuse-local` (system log 13:45:59: "Extension
+`io.macfuse.app.fsmodule.macfuse-local` of type: `service` launched", `-[FSModuleExtension
+didFinishLaunching]: Created FSMachPort`), no longer the T197 result 3/4
+("MFMount() failed: macFUSE's file system extension could not be found"). On macOS 27.3.1
+`systemextensionsctl list` prints only the network extensions (1 extension) and never FSKit
+modules — the T197 probe (`verbs/mount.rs::macfuse_fskit_enabled()`,
+`tests/mount_conformance.rs::adapter_present("macfuse")`) returns false regardless.
+
+**The T204 seam blocks the row.** `crates/codex-daemon/Cargo.toml` depends on `codex-mount-fuser`
+with `features = ["nfs"]`: `codexd mount-fuser --capabilities --json` →
+`{"…","statfs":false}` = `Capabilities::fuser_nfs()`, the NFS transport. `verbs/mount.rs` spawns
+`codexd mount-fuser --driver macfuse` for driver `macfuse` — the same binary run as `fuser-nfs`.
+The macfuse transport (fuser without the nfs feature) is built nowhere, and one workspace build
+cannot hold both (Cargo unifies features per package; `fuser`'s `build.rs` picks the transport).
+
+**Measurement scaffold (uncommitted, reverted).** (1) `codex-daemon/Cargo.toml`: the
+`codex-mount-fuser` dependency without `features = ["nfs"]`; (2) `mount_conformance.rs`:
+`adapter_present("macfuse")` reads `enabledModules.plist` (`plutil -convert xml1 -o -`),
+`ADAPTERS` = `["macfuse"]`; (3) `codex-vfs/src/caps.rs`: `Capabilities::fuser().statfs = false`
+(the measured value). `cargo build --release -p codex-daemon -p codex-cli`, then the harness.
+
+**Measured.** Bake-off row (log `ord201-bakeoff.log`): `ADAPTER macfuse: mount 1116 ms |
+traverse 200 922 ms | small 200×4K 772 ms (1.06 MB/s) | big 32M 1547 ms (21.7 MB/s) | create
+50×4K 6541 ms | append 50×4K 5987 ms | stat 200 107 ms | rename 25 3030 ms | unlink 25 1651 ms |
+unmount 195 ms`; `find` cold 143 / warm 135 ms (227 files). Mount:
+`macfuse://<uuid> … (macfuse, nodev, nosuid, noowners, noatime, fskit)`. Conformance: passes with
+`statfs` declared synthesized (`ord201-conformance3.log`, 1 passed); fails with the declared
+`statfs: true` at the statfs check (`{files 2, used 0, 1024 B, 64 GiB}`, `ord201-conformance2.log`).
+Capability matrix `macfuse` column measured: xattr no, symlinks no, locks no, notifications no,
+case-sensitive yes, directory rename no, statfs synthesized. Verdict: order unchanged — no D0350.
+
+**Carried.** (a) decide the `macfuse` transport in the seam (separate `codex-mount-fuser` binary
+built without `nfs`, spawned for driver `macfuse`, or retire the row); (b) `Capabilities::fuser()`
+statfs → false (or `fuser_macfuse()`), `codex-vfs/src/caps.rs` outside this order; (c) the probe
+reads `enabledModules.plist` instead of `systemextensionsctl list`; (d) the scaffold is not
+committed — the numbers above are reproducible only by re-applying it.

@@ -66,3 +66,12 @@ $ codex-mount-fuse --backend fskit --capabilities --json
 - One transport per build of `codex-mount-fuser` (`fuser`'s `build.rs` picks macFUSE FSKit or the
   NFS server at compile time).
 - The bake-off ran once per adapter on an idle host (caveat in `benches/M9.md`).
+
+## T205 update — row 1 re-checked with the extension enabled (2027-01-01 · ORD-201)
+
+| # | Criterion | Verdict | Evidence |
+|---|---|---|---|
+| 1 (update) | the `macfuse` row measured through the mounted filesystem | **PASS (measured via scaffold) — but unreachable from the shipped `codexd`** | Extension enabled: `enabledModules.plist` lists `io.macfuse.app.fsmodule.macfuse`/`-local`; `MFMount()` launches `io.macfuse.app.fsmodule.macfuse-local` (log 13:45:59). Measured with an uncommitted scaffold (daemon's `codex-mount-fuser` dep without `nfs`; test probe reads the plist; `ADAPTERS` = `[macfuse]`; `Capabilities::fuser().statfs = false`): bake-off row `mount 1116 ms, traverse 922 ms, small 772 ms, big 1547 ms (21.7 MB/s), create 6541 ms, append 5987 ms, stat 107 ms, rename 3030 ms, unlink 1651 ms, unmount 195 ms`, `find` 143/135 ms; mount `macfuse://… (macfuse, …, fskit)`; conformance passes with statfs declared synthesized; fails at statfs with the declared `fuser()` (`{files 2, used 0, 1024 B, 64 GiB}`). The shipped `codexd` builds `codex-mount-fuser` with `features=["nfs"]` → `mount-fuser --capabilities` = `fuser_nfs` (statfs false), so `--driver macfuse` would run the NFS transport under that name; the macfuse transport is built nowhere (one workspace build cannot hold both fuser transports). Verdict: order unchanged (`fuser-nfs` first on the rows; `macfuse` wins large read and unmount), default `fuse-t`; no D0350. Carried: seam decision (separate binary or retire the row), `Capabilities::fuser()` statfs, probe fix (`enabledModules.plist`). |
+
+Full record: `docs/implementation/plans/MOUNT-ADAPTERS-RESULTS.md` § T205; numbers `benches/M9.md`
+§ T197 (+ T205 note).

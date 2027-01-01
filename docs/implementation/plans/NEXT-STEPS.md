@@ -873,3 +873,27 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   variant not separately buildable — a runtime backend switch or a second crate); `cargo test -p
   codex-cli` alone needs `cargo build -p codex-daemon` first (the workspace run builds both);
   `codex-graph::layers` and the mountd/vfs volume runtime dir unchanged.
+
+## T205 the `macfuse` row re-measured — extension enabled (2027-01-01, ORD-201)
+
+- **Host state verified**: macFUSE 5.5's FSKit extension is enabled — `~/Library/Group
+  Containers/group.com.apple.fskit.settings/enabledModules.plist` lists
+  `io.macfuse.app.fsmodule.macfuse{,-local}`; `MFMount()` launches the `…-local` module; the mount
+  appears as `macfuse://<uuid> … (macfuse, …, fskit)`. `systemextensionsctl list` on macOS 27
+  lists FSKit modules never (only network extensions) — the T197 probe is obsolete.
+- **Row measured** (uncommitted scaffold: `codex-mount-fuser` without `nfs` in codex-daemon; test
+  probe reads the plist; `ADAPTERS=[macfuse]`; `Capabilities::fuser().statfs=false`): mount
+  1116 ms, traverse 922 ms, small 772 ms (1.06 MB/s), big 1547 ms (21.7 MB/s), create 6541 ms,
+  append 5987 ms, stat 107 ms, rename 3030 ms, unlink 1651 ms, unmount 195 ms, find 143/135 ms.
+- **Capability**: macfuse statfs is synthesized `{files 2, used 0, 1024 B, 64 GiB}` — the declared
+  `Capabilities::fuser()` (`statfs: true`) is wrong; conformance passes when it is false, fails
+  at the statfs check when true. Matrix filled; verdict: order unchanged, no D0350, `fuse-t`
+  default.
+- **Carried (decision needed)**: after T204 the `macfuse` transport is built nowhere —
+  `codex-daemon` depends on `codex-mount-fuser` with `features=["nfs"]` and one workspace build
+  cannot carry both fuser transports. Choose: bring back a separate `codex-mount-fuser` binary
+  (built without `nfs`, spawned by the daemon for driver `macfuse`) or retire the row from
+  `candidates("macos")`. Also: `Capabilities::fuser()` statfs → false (or `fuser_macfuse()`),
+  and the probe → `enabledModules.plist`.
+- Docs: `MOUNT-ADAPTERS-RESULTS.md` § T205, `tests/MOUNT-ADAPTERS-EXIT.md` row 1 update,
+  `benches/M9.md` § T197 (+ T205 note + matrix).
