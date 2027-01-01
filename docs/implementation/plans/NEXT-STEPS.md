@@ -1023,3 +1023,18 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - Numbers: `benches/M3.5.md` + `M3.5-*.json`; docs `M3.5-PART2-RESULTS.md`,
   `tests/M35-PART2-EXIT.md`, D0359. Carried: bench inference probes, vacuous zero-step passes,
   the 4B model unmeasured.
+
+## T215 Qwen4-35B-A3B assessment (2027-01-01, ORD-211) — BLOCKED
+
+- **Blocked at load**: `/Volumes/ext/models/qwen4-35b/Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf`
+  is split 1 of 2; the `00002` shard is absent (nothing under `/Volumes/ext`, nothing in the HF
+  cache); the ngram companion is itself split index 1. llama.cpp 1.2.0 b13368 fails at
+  `gguf_init_from_file`; `--n-cpu-moe`/CPU-only fails identically. No number measured.
+- **Licence**: Apache-2.0 (GGUF `general.license`; roster). Header: qwen4exp, 41 blocks, 4/2
+  heads, embd 2048, IQ2_S (`file_type_28`), part-1 hash `m1:9d099f7fdfe91150`.
+- **Recommendation**: keep `qwen4-35b-a3b` as `candidate`; do not adopt. Owner asks: bring
+  `…-00002-of-00002.gguf`; raise `iogpu.wired_limit_mb` (13824) for a full-GPU run.
+- **Comparison measured**: Qwen3.5-4B — 87.3 tok/s ctx 4096 flash off (spread 0.00), 85.9 ctx
+  8192 (0.01); gate subset T01/T08/T12 zero-step → 0.0875 over 16. Qwen3.5-2B — 180.5/179.2
+  tok/s, gate 0.375 FAIL.
+- Docs: `QWEN4-35B-RESULTS.md`, `models/qwen4-35b/NOTES.md`, `tests/QWEN4-35B-EXIT.md`, D0360.
