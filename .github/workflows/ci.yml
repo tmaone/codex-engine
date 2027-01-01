@@ -39,17 +39,7 @@ jobs:
       - name: Clippy (warnings denied)
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Surface guard — no terminal UI in codex, no engine runtime in codex-workspace (ORD-196)
-        run: |
-          if cargo tree -p codex-cli -e normal --prefix none | grep -qE '^(ratatui|crossterm|codex-tui|codex-workspace) '; then
-            echo "::error::codex-cli links the terminal UI or the workspace front (2-R101 9.3)"
-            cargo tree -p codex-cli -e normal | grep -E '^(ratatui|crossterm|codex-tui|codex-workspace) ' || true
-            exit 1
-          fi
-          if cargo tree -p codex-workspace -e normal --prefix none | grep -qE '^(codex-daemon|codex-netnode|codex-index|codex-cron|codex-vfs|codex-mcp|codex-jobs|iroh|libp2p|tantivy) '; then
-            echo "::error::codex-workspace links an engine runtime crate (ORD-196 guard)"
-            cargo tree -p codex-workspace -e normal | grep -E '^(codex-daemon|codex-netnode|codex-index|codex-cron|codex-vfs|codex-mcp|codex-jobs|iroh|libp2p|tantivy) ' || true
-            exit 1
-          fi
+        run: bash tools/guard/surface.sh
       - name: Test
         run: cargo test --workspace --no-fail-fast
       - name: 9P v9fs mount (Linux kernel client, best-effort; ORD-194)

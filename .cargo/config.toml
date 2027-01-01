@@ -1,0 +1,8 @@
+# cargo aliases — the same gates as `make`, for muscle memory. `make help` is the full list.
+[alias]
+b = "build --workspace"
+t = "test --workspace --no-fail-fast"
+l = "clippy --workspace --all-targets -- -D warnings"
+fc = "fmt --all -- --check"
+f = "fmt --all"
+chk = "check --workspace --all-targets"

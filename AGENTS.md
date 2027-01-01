@@ -31,3 +31,5 @@ mode(s) you are operating in (one line), then work with the standards of each he
   `docs/design/`; after doc edits run `python3 tools/docs/build.py` and `check.py`.
 - Never touch `data/`, `~/.hermes/cache/*`, the running GPU job, colima/dockhand, or secrets.
 - Reusable scripts and artifacts live in repo-root folders (`crates/`, `harvest/`, `eval/`, `tools/`).
+- Build pipeline: `make help` lists the targets (`BUILDING.md`); `make check` is the pre-commit gate
+  (fmt + clippy + tests); `make clean` between orders (target gc + stale, full clean above 40 GiB).
