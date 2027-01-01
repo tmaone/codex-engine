@@ -349,6 +349,7 @@ gated on the extraction and is dispatched when it completes.
 | 39 | [ORD-212](ORD-212-T216-embedders-rerankers.md) | T216 — E3a embedders, thorough: candidate matrix + licence ledger, frozen own query set, recall/MRR/nDCG, levers (chunking, MRL, quant, hybrid), the ceiling and the long-run pick | eval | **queued** |
 | 40 | [ORD-213](ORD-213-T217-model-caps-probes.md) | T217 — E4 MODEL_CAPS probes (tools, grammar, context, throughput) with provenance | eval | **queued** |
 | 41 | [ORD-214](ORD-214-T218-rerankers-stack.md) | T218 — E3b rerankers + the two-stage stack: licence ledger, rerank top-50 of best embedder and of the incumbent, lift, ceiling, long-run pick | eval | **queued** |
+| 42 | [ORD-215](ORD-215-T219-engine-floors-g3-rebaseline.md) | T219 — engine floors + the G3 re-baseline measurement: ORT arena-off / 1-thread / sidecar-idle floors, G3a (floor + 64 MiB) and G3b (unload releases ≥ 60 % of warm) | M3 | **queued** (after the current queue) |
 
 **Block closed (2026-12-31).** ORD-173…ORD-178 all verified. **After this block** (gated): M3 T145
 (evaluation + gates — needs the finished card descriptions and a GPU-free host) and T146 (M3
