@@ -231,15 +231,11 @@ impl Default for DaemonSettings {
     }
 }
 
-/// The config root: `CODEX_CONFIG_HOME` → `XDG_CONFIG_HOME/codex` → `~/.config/codex`.
+/// The config root: the codex home root (`~/.codex`, or `$CODEX_HOME`; §6.3, T203).
 fn config_root() -> PathBuf {
-    if let Some(root) = env_nonempty("CODEX_CONFIG_HOME") {
-        PathBuf::from(root)
-    } else if let Some(xdg) = env_nonempty("XDG_CONFIG_HOME") {
-        PathBuf::from(xdg).join("codex")
-    } else {
-        home_dir().join(".config/codex")
-    }
+    codex_proto::home::config_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir)
+        .unwrap_or_else(|| home_dir().join(".codex"))
 }
 
 impl DaemonSettings {
@@ -2207,18 +2203,12 @@ fn prompt_password(prompt: &str) -> Option<String> {
     Some(line.trim_end_matches(['\n', '\r']).to_string())
 }
 
-/// The state root (what `codex-cli`'s `audit_cmd::state_root` resolves).
+/// The state root (what `codex-cli`'s `audit_cmd::state_root` resolves): the codex home's
+/// `state/` subtree (§6.3, T203).
 fn audit_state_root() -> Result<PathBuf, CodexError> {
-    StateDir::resolve(
-        std::env::var_os("CODEX_STATE_DIR")
-            .as_deref()
-            .and_then(|value| value.to_str()),
-        std::env::var_os("XDG_STATE_HOME")
-            .as_deref()
-            .and_then(|value| value.to_str()),
-        Some(&codex_client::state::home_dir()),
-    )
-    .ok_or_else(|| validation("cannot locate the codex state directory"))
+    codex_proto::home::state_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir)
+        .ok_or_else(|| validation("cannot locate the codex state directory"))
 }
 
 /// Record a scheduler-driven job run in the audit log.

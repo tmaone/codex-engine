@@ -405,15 +405,16 @@ pub fn user_recipe_dir(host: &Host) -> PathBuf {
 }
 
 fn codex_config_home(host: &Host) -> PathBuf {
-    if let Some(value) = host.var("CODEX_CONFIG_HOME")
-        && !value.is_empty()
-    {
-        return PathBuf::from(value);
-    }
-    if let Some(xdg) = absolute_var(host, "XDG_CONFIG_HOME") {
-        return xdg.join("codex");
-    }
-    host.home.join(".config").join("codex")
+    let lookup = |name: &str| match name {
+        "HOME" if !host.home.as_os_str().is_empty() => Some(host.home.display().to_string()),
+        other => host
+            .var(other)
+            .filter(|value| !value.is_empty())
+            .map(str::to_string),
+    };
+    codex_proto::home::config_root(&lookup)
+        .map(|resolved| resolved.dir)
+        .unwrap_or_else(|| host.home.join(".codex"))
 }
 
 fn user_recipe_dirs(host: &Host) -> Vec<PathBuf> {

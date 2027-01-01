@@ -52,8 +52,8 @@ DOMAINS                                 what the system knows and does
   net        init invite join serve alias peer remotes caps grant audit config set get remove
              reauth leave sync status dispatch model mirror share bundle job mount unmount
              the network: nodes, peering, grants, shares, mounts
-  home       attach status detach
-             the network-resident home: workspace sets, the mount view, replicas
+  home       path size prune migrate attach status detach
+             the codex home (~/.codex, CODEX_HOME): path, size, prune, migrate, workspace sets
   daemon     install uninstall status run                   (advanced: codex help daemon)
              the background runtime: the daemon, its jobs, cron, sessions, journal
   trust      secret agents audit elevated

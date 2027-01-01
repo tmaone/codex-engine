@@ -447,23 +447,14 @@ fn cache_error(action: &str, path: &Path, err: &std::io::Error) -> CodexError {
 }
 
 fn cache_root_for_host(host: &Host) -> Option<PathBuf> {
-    if let Some(value) = host.var(CACHE_ENV_NAME)
-        && !value.is_empty()
-    {
-        return Some(PathBuf::from(value));
-    }
-    if let Some(xdg) = host
-        .var("XDG_CACHE_HOME")
-        .map(PathBuf::from)
-        .filter(|path| path.is_absolute())
-    {
-        return Some(xdg.join("codex"));
-    }
-    if host.home.as_os_str().is_empty() {
-        None
-    } else {
-        Some(host.home.join(".cache/codex"))
-    }
+    let lookup = |name: &str| match name {
+        "HOME" if !host.home.as_os_str().is_empty() => Some(host.home.display().to_string()),
+        other => host
+            .var(other)
+            .filter(|value| !value.is_empty())
+            .map(str::to_string),
+    };
+    codex_proto::home::cache_root(&lookup).map(|resolved| resolved.dir)
 }
 
 fn corpus_root_for_host(host: &Host) -> PathBuf {

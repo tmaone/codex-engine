@@ -26,7 +26,6 @@ use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
-use codex_write::StateDir;
 use serde_json::{Map, Value, json};
 
 use crate::cli::{ServiceCommand, ServiceManagerArg, ServiceOptions};
@@ -726,49 +725,33 @@ fn executable_in_path(name: &str) -> bool {
 fn resolve_state_dir(home: &Path) -> PathBuf {
     // T176: both scopes keep the state under the user's own directories — a system-scope unit
     // runs as the installing user, so nothing under the state root is ever root-owned.
-    let env_state = env_nonempty("CODEX_STATE_DIR");
-    let xdg_state = env_nonempty("XDG_STATE_HOME");
-    StateDir::resolve(env_state.as_deref(), xdg_state.as_deref(), Some(home)).unwrap_or_else(|| {
-        if cfg!(target_os = "macos") {
-            home.join("Library/Application Support/codex")
-        } else {
-            home.join(".local/state/codex")
-        }
-    })
+    // T203: the state root is the codex home's `state/` subtree (`~/.codex/state`, §6.3).
+    let home_text = home.display().to_string();
+    let lookup = |name: &str| match name {
+        "HOME" => Some(home_text.clone()),
+        other => env_nonempty(other),
+    };
+    codex_proto::home::state_root(&lookup)
+        .map(|resolved| resolved.dir)
+        .unwrap_or_else(|| home.join(".codex").join("state"))
 }
 
-/// The runtime socket rule of §18.3: `$XDG_RUNTIME_DIR/codex/daemon.sock` on Linux and a
-/// Library path on macOS (never `$TMPDIR`), kept under the `sun_path` limit.
+/// The runtime socket rule of §6.3: the codex runtime directory (per user `$XDG_RUNTIME_DIR/codex`
+/// or `$TMPDIR/codex`, system `/run/codex` · `/var/run/codex` — never `/tmp`), under `sun_path`.
 fn resolve_socket(home: &Path, state_dir: &Path, uid: &str) -> PathBuf {
     if let Some(socket) = env_nonempty("CODEX_SOCKET") {
         return PathBuf::from(socket);
     }
-    // `home` is only read by the macOS Library path branch (Linux resolves the socket from
-    // XDG_RUNTIME_DIR/state); keep the parameter warning-free on Linux builds.
-    let _ = home;
-    #[cfg(target_os = "macos")]
-    {
-        let _ = state_dir;
-        let candidate = home.join("Library/Runtime/codex/daemon.sock");
-        if candidate.as_os_str().as_encoded_bytes().len() <= 103 {
-            return candidate;
-        }
-        PathBuf::from(format!("/tmp/codex-{uid}/daemon.sock"))
+    let _ = (state_dir, uid);
+    let runtime = codex_proto::home::runtime_dir(&codex_proto::home::env_lookup);
+    let candidate = runtime.dir.join("daemon.sock");
+    if codex_proto::home::check_sun_path(&candidate).is_ok() {
+        return candidate;
     }
-    #[cfg(not(target_os = "macos"))]
-    {
-        if let Some(runtime) = env_nonempty("XDG_RUNTIME_DIR") {
-            let candidate = Path::new(&runtime).join("codex/daemon.sock");
-            if candidate.as_os_str().as_encoded_bytes().len() <= 107 {
-                return candidate;
-            }
-        }
-        let candidate = state_dir.join("run/daemon.sock");
-        if candidate.as_os_str().as_encoded_bytes().len() <= 107 {
-            return candidate;
-        }
-        PathBuf::from(format!("/tmp/codex-{uid}/daemon.sock"))
-    }
+    home.join(".codex")
+        .join("state")
+        .join("run")
+        .join("daemon.sock")
 }
 
 fn unit_name_for(manager: ManagerKind) -> &'static str {

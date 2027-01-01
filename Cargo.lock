@@ -1181,7 +1181,6 @@ dependencies = [
  "codex-jobs",
  "codex-proto",
  "cron",
- "dirs",
  "serde",
  "serde_json",
  "tempfile",
@@ -1323,7 +1322,6 @@ dependencies = [
  "chrono",
  "codex-graph",
  "codex-proto",
- "dirs",
  "serde",
  "serde_json",
  "tempfile",
@@ -1379,6 +1377,7 @@ name = "codex-models"
 version = "0.1.0-rc.1"
 dependencies = [
  "blake3",
+ "codex-proto",
  "ort",
  "serde",
  "serde_json",

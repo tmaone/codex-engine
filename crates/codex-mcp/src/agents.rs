@@ -195,22 +195,10 @@ pub(crate) fn expand_tilde(text: &str, home: &Path) -> PathBuf {
     PathBuf::from(text)
 }
 
-/// Resolve the config root: `CODEX_CONFIG_HOME`, else `$XDG_CONFIG_HOME/codex`, else
-/// `~/.config/codex` (the T113 rule).
+/// Resolve the config root: the codex home root (§6.3, T203: `~/.codex`, or `CODEX_HOME`; legacy
+/// `CODEX_CONFIG_HOME` → `$XDG_CONFIG_HOME/codex` → `~/.config/codex` in the deprecation window).
 pub fn config_root_from_env() -> Option<PathBuf> {
-    if let Some(value) = std::env::var_os("CODEX_CONFIG_HOME")
-        && !value.is_empty()
-    {
-        return Some(PathBuf::from(value));
-    }
-    if let Some(value) = std::env::var_os("XDG_CONFIG_HOME")
-        && !value.is_empty()
-    {
-        return Some(PathBuf::from(value).join("codex"));
-    }
-    std::env::var_os("HOME")
-        .filter(|value| !value.is_empty())
-        .map(|home| PathBuf::from(home).join(".config").join("codex"))
+    codex_proto::home::config_root(&codex_proto::home::env_lookup).map(|resolved| resolved.dir)
 }
 
 /// Load one agent file strictly (missing/malformed/id mismatch are errors with the path).

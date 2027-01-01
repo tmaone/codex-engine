@@ -231,8 +231,8 @@ impl WorkspaceConfig {
         }
     }
 
-    /// The config root: `CODEX_CONFIG_HOME` → `XDG_CONFIG_HOME/codex` → `~/.config/codex`
-    /// (the same rule `config.toml` uses).
+    /// The config root: the codex home root (`~/.codex`, or `$CODEX_HOME`; §6.3, T203 — the
+    /// same rule `config.toml` uses).
     pub fn config_root() -> Option<PathBuf> {
         codex_client::state::config_root()
     }

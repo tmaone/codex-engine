@@ -164,21 +164,12 @@ fn is_executable(path: &Path) -> bool {
     path.is_file()
 }
 
-/// The config file: `CODEX_CONFIG_HOME/providers.toml`, else `$XDG_CONFIG_HOME/codex/providers.toml`,
-/// else `~/.config/codex/providers.toml`.
+/// The config file: `<codex home>/providers.toml` (§6.3: `~/.codex/providers.toml`, or
+/// `$CODEX_HOME/providers.toml`; legacy `CODEX_CONFIG_HOME` → `$XDG_CONFIG_HOME/codex` →
+/// `~/.config/codex` in the deprecation window).
 pub fn config_path() -> Option<PathBuf> {
-    if let Ok(dir) = std::env::var("CODEX_CONFIG_HOME")
-        && !dir.is_empty()
-    {
-        return Some(PathBuf::from(dir).join("providers.toml"));
-    }
-    if let Ok(dir) = std::env::var("XDG_CONFIG_HOME")
-        && !dir.is_empty()
-    {
-        return Some(PathBuf::from(dir).join("codex").join("providers.toml"));
-    }
-    let home = std::env::var("HOME").ok()?;
-    Some(PathBuf::from(home).join(".config/codex/providers.toml"))
+    codex_proto::home::config_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir.join("providers.toml"))
 }
 
 /// The `provider` domain resolver: `provider.<op>` is the resolved choice, `provider.<op>.argv`

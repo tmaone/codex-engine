@@ -4,11 +4,9 @@ use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use codex_mcp::{
-    agent_list_json, config_root_from_env, init_agent, list_agents, parse_rfc3339_utc, read_lines,
-    verify_chain,
+    agent_list_json, init_agent, list_agents, parse_rfc3339_utc, read_lines, verify_chain,
 };
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
-use codex_write::StateDir;
 
 fn home_dir() -> PathBuf {
     std::env::var_os("HOME")
@@ -18,25 +16,23 @@ fn home_dir() -> PathBuf {
 }
 
 fn config_root() -> PathBuf {
-    config_root_from_env().unwrap_or_else(|| home_dir().join(".config").join("codex"))
+    codex_proto::home::config_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir)
+        .unwrap_or_else(|| home_dir().join(".codex"))
 }
 
 pub(crate) fn state_root() -> Result<PathBuf, CodexError> {
-    StateDir::resolve(
-        std::env::var_os("CODEX_STATE_DIR")
-            .as_deref()
-            .and_then(|value| value.to_str()),
-        std::env::var_os("XDG_STATE_HOME")
-            .as_deref()
-            .and_then(|value| value.to_str()),
-        Some(&home_dir()),
-    )
-    .ok_or_else(|| {
-        CodexError::Coded(ErrorPayload::new(
-            ErrorCode::Validation,
-            "cannot locate the codex state directory: set CODEX_STATE_DIR or HOME",
-        ))
-    })
+    codex_proto::home::state_root(&codex_proto::home::env_lookup)
+        .map(|resolved| {
+            codex_proto::home::warn_resolved(&resolved);
+            resolved.dir
+        })
+        .ok_or_else(|| {
+            CodexError::Coded(ErrorPayload::new(
+                ErrorCode::Validation,
+                "cannot locate the codex state directory: set HOME or CODEX_HOME",
+            ))
+        })
 }
 
 fn validation(message: impl Into<String>) -> CodexError {

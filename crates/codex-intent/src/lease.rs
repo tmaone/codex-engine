@@ -272,29 +272,14 @@ fn env_nonempty(name: &str) -> Option<String> {
     std::env::var(name).ok().filter(|value| !value.is_empty())
 }
 
-/// The socket the daemon arbiter listens on: `CODEX_SOCKET`, else the §18.3 default path.
+/// The socket the daemon arbiter listens on: `CODEX_SOCKET`, else the §6.3 runtime rule
+/// (`$XDG_RUNTIME_DIR/codex`, `$TMPDIR/codex`, `/run/codex` · `/var/run/codex`, never `/tmp`).
 pub fn arbiter_socket_path() -> Option<PathBuf> {
     if let Some(path) = env_nonempty("CODEX_SOCKET") {
         return Some(PathBuf::from(path));
     }
-    let home = env_nonempty("HOME").map(PathBuf::from)?;
-    #[cfg(target_os = "macos")]
-    {
-        Some(home.join("Library/Runtime/codex/daemon.sock"))
-    }
-    #[cfg(not(target_os = "macos"))]
-    {
-        if let Some(runtime) = env_nonempty("XDG_RUNTIME_DIR") {
-            return Some(PathBuf::from(runtime).join("codex/daemon.sock"));
-        }
-        let state = env_nonempty("CODEX_STATE_DIR")
-            .map(PathBuf::from)
-            .or_else(|| {
-                env_nonempty("XDG_STATE_HOME").map(|state| PathBuf::from(state).join("codex"))
-            })
-            .unwrap_or_else(|| home.join(".local/state/codex"));
-        Some(state.join("run/daemon.sock"))
-    }
+    let runtime = codex_proto::home::runtime_dir(&codex_proto::home::env_lookup);
+    Some(runtime.dir.join("daemon.sock"))
 }
 
 /// One request/response line on the daemon socket. `None` when the daemon is unreachable or the

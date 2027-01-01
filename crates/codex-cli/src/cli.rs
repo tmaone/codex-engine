@@ -2696,6 +2696,39 @@ pub(crate) enum HomeCommand {
         #[arg(long)]
         json: bool,
     },
+    /// Print the codex home root (`~/.codex`, or `CODEX_HOME`): one root for every kind of state
+    Path {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Per-subtree usage of the codex home
+    Size {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Remove the rebuildable trees: cache/, logs/, and with --deep index/ (never models/)
+    Prune {
+        /// Also remove index/ (the search index — rebuildable)
+        #[arg(long)]
+        deep: bool,
+        /// Show what would be removed, remove nothing
+        #[arg(long)]
+        dry_run: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Copy the legacy XDG trees into the codex home and verify (the old tree stays unless --prune)
+    Migrate {
+        /// Remove the legacy trees after every file verified
+        #[arg(long)]
+        prune: bool,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
 }
 
 /// Subcommands of `codex net mirror`.

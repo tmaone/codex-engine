@@ -19,17 +19,18 @@ pub fn net_dir(state_dir: &Path) -> PathBuf {
     state_dir.join("net")
 }
 
-/// The state directory from the environment (`CODEX_STATE_DIR`, else `~/.codex`).
+/// The state directory from the environment: the legacy `CODEX_STATE_DIR` alias when set, else
+/// the codex home root (`CODEX_HOME`, or `~/.codex`; §6.3) — the netnode keeps its own `net/`
+/// namespace (`net/node.json`, `net/roster.json`, `net/shares/`, …) inside it.
 pub fn default_state_dir() -> PathBuf {
     if let Ok(dir) = std::env::var("CODEX_STATE_DIR")
         && !dir.is_empty()
     {
         return PathBuf::from(dir);
     }
-    if let Ok(home) = std::env::var("HOME") {
-        return PathBuf::from(home).join(".codex");
-    }
-    PathBuf::from(".codex")
+    codex_proto::home::resolve(&codex_proto::home::env_lookup)
+        .map(|home| home.root)
+        .unwrap_or_else(|| PathBuf::from(".codex"))
 }
 
 /// The node's identity and network names.

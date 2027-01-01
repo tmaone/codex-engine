@@ -14,7 +14,6 @@ use std::thread::JoinHandle;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
-use codex_write::StateDir;
 use serde_json::{Value, json};
 
 /// A coded error.
@@ -40,17 +39,12 @@ pub fn home_dir() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("/"))
 }
 
-/// The config root of the front binaries (§10.1): `CODEX_CONFIG_HOME` → `XDG_CONFIG_HOME/codex`
-/// → `~/.config/codex`. One rule, shared by the CLI's `config.toml` palette and the workspace's
-/// `workspace.toml` (ORD-196). `None` when `HOME` is unset and no override is given.
+/// The config root of the front binaries: the codex home root (§6.3, T203: `~/.codex`, or
+/// `CODEX_HOME`; legacy `CODEX_CONFIG_HOME` → `XDG_CONFIG_HOME/codex` → `~/.config/codex` in the
+/// deprecation window). One rule, shared by the CLI's `config.toml` palette and the workspace's
+/// `workspace.toml`. `None` when `HOME` is unset and no override is given.
 pub fn config_root() -> Option<PathBuf> {
-    if let Some(root) = env_nonempty("CODEX_CONFIG_HOME") {
-        return Some(PathBuf::from(root));
-    }
-    if let Some(xdg) = env_nonempty("XDG_CONFIG_HOME") {
-        return Some(PathBuf::from(xdg).join("codex"));
-    }
-    env_nonempty("HOME").map(|home| PathBuf::from(home).join(".config").join("codex"))
+    codex_proto::home::config_root(&codex_proto::home::env_lookup).map(|resolved| resolved.dir)
 }
 
 pub fn current_uid(home: &Path) -> String {
@@ -115,17 +109,15 @@ pub fn resolve_state_root(arg: Option<&str>) -> Result<PathBuf, CodexError> {
     {
         return Ok(PathBuf::from(path));
     }
-    let env_state = env_nonempty("CODEX_STATE_DIR");
-    let xdg_state = env_nonempty("XDG_STATE_HOME");
-    let home = home_dir();
-    StateDir::resolve(env_state.as_deref(), xdg_state.as_deref(), Some(&home)).ok_or_else(|| {
-        validation(
-            "cannot locate the codex state directory: set CODEX_STATE_DIR, --state-dir or HOME",
-        )
-    })
+    codex_proto::home::state_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir)
+        .ok_or_else(|| {
+            validation("cannot locate the codex state directory: set HOME or CODEX_HOME")
+        })
 }
 
-/// Resolve the socket path: explicit flag, then `CODEX_SOCKET`, then the §18.3 rule.
+/// Resolve the socket path: explicit flag, then `CODEX_SOCKET`, then the §6.3 runtime rule
+/// (`$XDG_RUNTIME_DIR/codex`, `$TMPDIR/codex`, `/run/codex` · `/var/run/codex`, never `/tmp`).
 pub fn resolve_socket_path(arg: Option<&str>, state_root: &Path) -> Result<PathBuf, CodexError> {
     if let Some(path) = arg
         && !path.is_empty()
@@ -135,31 +127,11 @@ pub fn resolve_socket_path(arg: Option<&str>, state_root: &Path) -> Result<PathB
     if let Some(path) = env_nonempty("CODEX_SOCKET") {
         return Ok(PathBuf::from(path));
     }
-    let home = home_dir();
-    let uid = current_uid(&home);
-    #[cfg(target_os = "macos")]
-    {
-        let _ = state_root;
-        let candidate = home.join("Library/Runtime/codex/daemon.sock");
-        if candidate.as_os_str().as_encoded_bytes().len() <= 103 {
-            return Ok(candidate);
-        }
-        Ok(PathBuf::from(format!("/tmp/codex-{uid}/daemon.sock")))
-    }
-    #[cfg(not(target_os = "macos"))]
-    {
-        if let Some(runtime) = env_nonempty("XDG_RUNTIME_DIR") {
-            let candidate = Path::new(&runtime).join("codex/daemon.sock");
-            if candidate.as_os_str().as_encoded_bytes().len() <= 107 {
-                return Ok(candidate);
-            }
-        }
-        let candidate = state_root.join("run/daemon.sock");
-        if candidate.as_os_str().as_encoded_bytes().len() <= 107 {
-            return Ok(candidate);
-        }
-        Ok(PathBuf::from(format!("/tmp/codex-{uid}/daemon.sock")))
-    }
+    let _ = state_root;
+    let runtime = codex_proto::home::runtime_dir(&codex_proto::home::env_lookup);
+    let candidate = runtime.dir.join("daemon.sock");
+    validate_socket_len(&candidate)?;
+    Ok(candidate)
 }
 
 pub fn sun_path_limit() -> usize {
@@ -204,7 +176,7 @@ pub struct DaemonLog {
 
 impl DaemonLog {
     pub fn open(state_root: &Path) -> Result<Self, CodexError> {
-        let logs = state_root.join("logs");
+        let logs = codex_proto::home::logs_dir(&codex_proto::home::env_lookup, state_root);
         fs::create_dir_all(&logs).map_err(|error| {
             validation(format!(
                 "cannot create daemon log directory `{}`: {error}",

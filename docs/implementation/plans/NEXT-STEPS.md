@@ -826,3 +826,27 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - Records: D326; exit `tests/M3-EXIT.md` (Table A: A1 PASS, A2 PASS, A3 **FAIL**, A4 PASS; Table
   B: R20 PASS, R25 PASS, R30 PARTIAL); results `M3-RESULTS.md`; numbers `benches/M3.md` +
   `benches/results/m3-semantic-{eval,idle-rss}.json`; next is T146 sign-off.
+
+## T203 the codex home — one root `~/.codex` (`CODEX_HOME`) (2027-01-01, ORD-199)
+
+- **`codex_proto::home` is the one resolver**: `CODEX_HOME` → `~/.codex` (0700); the §6.3
+  subtrees (`agents fn prompts routines domains profiles seeds models embeddings index graph
+  claims captures shares state cache logs` + the netnode's `net`); retention classes; legacy
+  trees + legacy variable window (one-time warning naming `codex home migrate`); runtime dir
+  `$XDG_RUNTIME_DIR/codex` → `$TMPDIR/codex` → `/run/codex` · `/var/run/codex` → home fallback,
+  never `/tmp`, `sun_path`-checked.
+- **`codex home` grew** `path [--json]`, `size [--json]`, `prune [--deep] [--dry-run] [--json]`,
+  `migrate [--prune] [--json]` (copy → BLAKE3-verify → leave the old tree; conflicts fail and
+  prune nothing); `attach|status|detach` unchanged.
+- **Every default moved**: config root `<home>`, state `<home>/state` (sessions
+  `state/sessions`), models `<home>/models`, index `<home>/index`, logs `<home>/logs`, daemon log
+  there; readers in codex-cli, codex-index, codex-models, codex-graph, codex-jobs, codex-daemon,
+  codex-netnode and (for acceptance 1) the resolver lines of codex-client, codex-write,
+  codex-lang, codex-intent, codex-mcp, codex-pkg, codex-toolchain (+ codex-dev), codex-workspace.
+  Legacy env variables still resolve (explicit overrides, not defaults) with the deprecation
+  warning.
+- **D347**; results `CODEX-HOME-RESULTS.md`; exit `tests/CODEX-HOME-EXIT.md` (A1–A4 PASS); new
+  tests `crates/codex-cli/tests/codex_home.rs` + `codex-proto` home unit tests.
+- **Carried**: `codex-graph::layers` XDG source-layer table; mountd/vfs volume runtime dir;
+  `codex-mcp::Session::for_home`; the deprecation window closes when the legacy variables are
+  dropped (a later order).

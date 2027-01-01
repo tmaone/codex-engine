@@ -76,6 +76,7 @@ pub mod envelope;
 pub mod epoch;
 pub mod error;
 pub mod facet;
+pub mod home;
 pub mod motion;
 pub mod path;
 pub mod span;

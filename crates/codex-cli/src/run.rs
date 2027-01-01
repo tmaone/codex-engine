@@ -25,7 +25,7 @@ use codex_lang::{
     SwitchTable, SwitchType, WriteOutcome, evaluate_program, parse,
 };
 use codex_proto::{CodexError, DataValue, ErrorCode, ErrorPayload};
-use codex_write::{FileMeta, Op, RefusalRequest, Refusals, StateDir, render_plan};
+use codex_write::{FileMeta, Op, RefusalRequest, Refusals, render_plan};
 use serde_json::Value as JsonValue;
 
 use codex_graph::{SwitchStore, SwitchValueType as GraphSwitchType};
@@ -149,10 +149,7 @@ fn resolve_with_parent(path: &Path) -> PathBuf {
 }
 
 fn state_root() -> Option<PathBuf> {
-    let env_state = std::env::var("CODEX_STATE_DIR").ok();
-    let xdg = std::env::var("XDG_STATE_HOME").ok();
-    let home = std::env::var_os("HOME").map(PathBuf::from);
-    StateDir::resolve(env_state.as_deref(), xdg.as_deref(), home.as_deref())
+    codex_proto::home::state_root(&codex_proto::home::env_lookup).map(|resolved| resolved.dir)
 }
 
 fn refusal_to_eval(error: CodexError) -> EvalError {

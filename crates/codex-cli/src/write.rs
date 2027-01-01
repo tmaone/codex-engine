@@ -226,13 +226,9 @@ pub(crate) enum SetOutcome {
 /// real `/etc/environment` (or any temp fixture elsewhere) is outside it and needs the explicit
 /// outside-roots consent (`--allow-outside-state`).
 pub(crate) fn env_surface_root() -> PathBuf {
-    if let Some(dirs) = std::env::var_os("CODEX_CONFIG_HOME").filter(|value| !value.is_empty()) {
-        return PathBuf::from(dirs);
-    }
-    if let Some(home) = std::env::var_os("HOME") {
-        return PathBuf::from(home).join(".config/codex");
-    }
-    PathBuf::from(".")
+    codex_proto::home::config_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir)
+        .unwrap_or_else(|| PathBuf::from("."))
 }
 
 /// Plan + (unless dry-run) commit one write through the gate for a shell / env adapter file

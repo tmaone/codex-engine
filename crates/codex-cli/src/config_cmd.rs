@@ -372,17 +372,10 @@ pub(crate) fn palette_string(section: &str, key: &str) -> Option<String> {
 }
 
 fn config_root() -> Result<PathBuf, CodexError> {
-    if let Some(root) = std::env::var_os("CODEX_CONFIG_HOME").filter(|value| !value.is_empty()) {
-        return Ok(PathBuf::from(root));
-    }
-    if let Some(xdg) = std::env::var_os("XDG_CONFIG_HOME").filter(|value| !value.is_empty()) {
-        return Ok(PathBuf::from(xdg).join("codex"));
-    }
-    let home = std::env::var_os("HOME")
-        .filter(|value| !value.is_empty())
-        .map(PathBuf::from)
+    let resolved = codex_proto::home::config_root(&codex_proto::home::env_lookup)
         .ok_or_else(|| validation("cannot locate the config root (HOME is unset)"))?;
-    Ok(home.join(".config").join("codex"))
+    codex_proto::home::warn_resolved(&resolved);
+    Ok(resolved.dir)
 }
 
 /// Write (or clear) `models.dir` in the config file through the same palette `codex config set`

@@ -234,21 +234,13 @@ impl IntentStore {
         Self { root: root.into() }
     }
 
-    /// The store from the environment: `CODEX_STATE_DIR/intents`, else
-    /// `$XDG_STATE_HOME/codex/intents`, else `~/.local/state/codex/intents`.
+    /// The store from the environment: `<state root>/intents` — the codex home's `state/` subtree
+    /// (`~/.codex/state/intents`, or `$CODEX_HOME/state/intents`; legacy `CODEX_STATE_DIR` →
+    /// `$XDG_STATE_HOME/codex` → `~/.local/state/codex` during the deprecation window).
     pub fn from_env() -> Self {
-        let root = if let Ok(dir) = std::env::var("CODEX_STATE_DIR")
-            && !dir.is_empty()
-        {
-            PathBuf::from(dir).join("intents")
-        } else if let Ok(dir) = std::env::var("XDG_STATE_HOME")
-            && !dir.is_empty()
-        {
-            PathBuf::from(dir).join("codex").join("intents")
-        } else {
-            let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
-            PathBuf::from(home).join(".local/state/codex/intents")
-        };
+        let root = codex_proto::home::state_root(&codex_proto::home::env_lookup)
+            .map(|resolved| resolved.dir.join("intents"))
+            .unwrap_or_else(|| PathBuf::from(".codex").join("state").join("intents"));
         Self { root }
     }
 

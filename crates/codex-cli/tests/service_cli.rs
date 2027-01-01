@@ -248,9 +248,14 @@ fn unit_launchd_is_a_well_formed_plist_with_required_keys() {
     let socket = value["socket"].as_str().expect("socket");
     #[cfg(target_os = "macos")]
     {
-        assert!(
-            socket.ends_with("/Library/Runtime/codex/daemon.sock"),
-            "{socket}"
+        assert_eq!(
+            socket,
+            fixture
+                .runtime
+                .join("codex/daemon.sock")
+                .display()
+                .to_string(),
+            "macOS per-user socket must be $XDG_RUNTIME_DIR/codex/daemon.sock"
         );
     }
     #[cfg(not(target_os = "macos"))]

@@ -8,15 +8,17 @@
 
 use std::io::Write;
 
-use codex_lang::{FnNode, FnRegistry, config_home_from_env};
+use codex_lang::{FnNode, FnRegistry};
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 
 /// Run `codex fn list`; returns stdout text (stderr diagnostics are written directly).
 pub(crate) fn run_list(json: bool) -> Result<String, CodexError> {
-    let Some(home) = config_home_from_env() else {
+    let Some(home) =
+        codex_proto::home::config_root(&codex_proto::home::env_lookup).map(|resolved| resolved.dir)
+    else {
         return Err(CodexError::Coded(ErrorPayload::new(
             ErrorCode::Validation,
-            "cannot locate the config home (CODEX_CONFIG_HOME, XDG_CONFIG_HOME or HOME)",
+            "cannot locate the codex config home (CODEX_HOME or HOME)",
         )));
     };
     let registry = FnRegistry::load(&home);

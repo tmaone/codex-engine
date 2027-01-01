@@ -21,9 +21,10 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> Fixture {
-        Fixture {
-            home: tempfile::tempdir().expect("tempdir"),
-        }
+        let home = tempfile::tempdir().expect("tempdir");
+        // the legacy state alias points at an existing state root (as a real install has)
+        std::fs::create_dir_all(home.path().join("state/models")).expect("state dir");
+        Fixture { home }
     }
 
     fn root(&self) -> &Path {
@@ -38,9 +39,9 @@ impl Fixture {
         self.root().join("state")
     }
 
-    /// The default models root: `<state>/models`.
+    /// The default models root: `<home>/models` (`~/.codex/models`; §6.3, T203).
     fn default_root(&self) -> PathBuf {
-        self.state_dir().join("models")
+        self.root().join(".codex").join("models")
     }
 
     fn command(&self, args: &[&str], envs: &[(&str, &str)]) -> Command {
@@ -118,7 +119,7 @@ fn paths_reports_the_roots_and_their_source_with_the_precedence() {
     let fx = Fixture::new();
     fake_models(&fx.default_root());
 
-    // nothing set: the state-dir default
+    // nothing set: the home default (`<home>/models`)
     let value = fx.json(&["models", "paths", "--json"]);
     assert_eq!(value["weights"]["source"], "default", "{value}");
     assert_eq!(value["weights"]["source_kind"], "default");

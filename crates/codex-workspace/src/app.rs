@@ -188,12 +188,12 @@ impl App {
             view_bodies: BTreeMap::new(),
             plan: crate::planview::PlanView::from_process_env(
                 codex_graph::env_card::CardStore::seed(),
-                std::env::var("CODEX_CONFIG_HOME")
-                    .map(std::path::PathBuf::from)
-                    .unwrap_or_else(|_| std::path::PathBuf::from(".")),
-                std::env::var("CODEX_CONFIG_HOME")
-                    .map(std::path::PathBuf::from)
-                    .unwrap_or_else(|_| std::path::PathBuf::from("."))
+                codex_proto::home::config_root(&codex_proto::home::env_lookup)
+                    .map(|resolved| resolved.dir)
+                    .unwrap_or_else(|| std::path::PathBuf::from(".")),
+                codex_proto::home::config_root(&codex_proto::home::env_lookup)
+                    .map(|resolved| resolved.dir)
+                    .unwrap_or_else(|| std::path::PathBuf::from("."))
                     .join("config.toml"),
             ),
             job_started: None,

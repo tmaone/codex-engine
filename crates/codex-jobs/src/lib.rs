@@ -912,25 +912,12 @@ impl Resolver for JobResolver {
     }
 }
 
-/// The config-home root resolution: `CODEX_CONFIG_HOME`, else `$XDG_CONFIG_HOME/codex`, else
-/// `~/.config/codex` (same convention as `codex_lang::config_home_from_env`).
+/// The config-home root: the codex home root (`~/.codex`, or `$CODEX_HOME`; §6.3, T203; legacy
+/// `CODEX_CONFIG_HOME` → `$XDG_CONFIG_HOME/codex` → `~/.config/codex` in the deprecation window).
 pub fn config_home() -> PathBuf {
-    if let Some(value) = std::env::var_os("CODEX_CONFIG_HOME")
-        && !value.is_empty()
-    {
-        return PathBuf::from(value);
-    }
-    if let Some(value) = std::env::var_os("XDG_CONFIG_HOME")
-        && !value.is_empty()
-    {
-        return PathBuf::from(value).join("codex");
-    }
-    if let Some(home) = std::env::var_os("HOME").filter(|value| !value.is_empty()) {
-        return PathBuf::from(home).join(".config").join("codex");
-    }
-    dirs::config_dir()
-        .unwrap_or_else(|| PathBuf::from("."))
-        .join("codex")
+    codex_proto::home::config_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir)
+        .unwrap_or_else(|| PathBuf::from(".").join(".codex"))
 }
 
 /// Load jobs from the default config location.

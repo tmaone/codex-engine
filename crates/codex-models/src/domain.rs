@@ -218,20 +218,13 @@ pub fn model(id: &str) -> Option<&'static ModelEntry> {
 
 // ---------------------------------------------------------------- state
 
-/// The state directory (`CODEX_STATE_DIR`, `$XDG_STATE_HOME/codex`, `~/.local/state/codex`).
+/// The state directory: the codex home's `state/` subtree (`~/.codex/state`, or
+/// `$CODEX_HOME/state`; §6.3, T203; legacy `CODEX_STATE_DIR` → `$XDG_STATE_HOME/codex` →
+/// `~/.local/state/codex` in the deprecation window).
 pub fn state_dir() -> PathBuf {
-    if let Ok(dir) = std::env::var("CODEX_STATE_DIR")
-        && !dir.is_empty()
-    {
-        return PathBuf::from(dir);
-    }
-    if let Ok(dir) = std::env::var("XDG_STATE_HOME")
-        && !dir.is_empty()
-    {
-        return PathBuf::from(dir).join("codex");
-    }
-    let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
-    PathBuf::from(home).join(".local/state/codex")
+    codex_proto::home::state_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir)
+        .unwrap_or_else(|| PathBuf::from(".codex").join("state"))
 }
 
 fn models_dir() -> PathBuf {
@@ -1025,13 +1018,8 @@ fn pick_variant(entry: &ModelEntry, host_ram_mb: u64) -> Option<(String, &Varian
 
 fn parse_config_override(id: &str, knob: &str) -> Option<String> {
     let mut files = Vec::new();
-    if let Ok(dir) = std::env::var("CODEX_CONFIG_HOME")
-        && !dir.is_empty()
-    {
-        files.push(PathBuf::from(dir).join("config.toml"));
-    }
-    if let Ok(home) = std::env::var("HOME") {
-        files.push(PathBuf::from(home).join(".config/codex/config.toml"));
+    if let Some(root) = codex_proto::home::config_root(&codex_proto::home::env_lookup) {
+        files.push(root.dir.join("config.toml"));
     }
     let section = format!("models.tuning.{id}");
     for file in files {

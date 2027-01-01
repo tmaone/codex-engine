@@ -52,15 +52,12 @@ impl Session {
             .map(PathBuf::from)
             .map(|base| base.join("fish"))
             .unwrap_or_else(|| home.join(".config").join("fish"));
-        let layout = IndexLayout::from_env().or_else(|| {
-            Some(IndexLayout::at_cache_root(
-                home.join(".cache").join("codex"),
-            ))
-        });
-        let config_root =
-            config_root_from_env().unwrap_or_else(|| home.join(".config").join("codex"));
-        let state_root = StateDir::resolve(None, None, Some(&home))
-            .unwrap_or_else(|| home.join(".local").join("state").join("codex"));
+        let layout = IndexLayout::from_env()
+            .or_else(|| Some(IndexLayout::at_cache_root(home.join(".codex"))));
+        let config_root = config_root_from_env().unwrap_or_else(|| home.join(".codex"));
+        let state_root = codex_proto::home::state_root(&codex_proto::home::env_lookup)
+            .map(|resolved| resolved.dir)
+            .unwrap_or_else(|| home.join(".codex").join("state"));
         Self::build(
             home,
             fish_dir,
@@ -129,21 +126,14 @@ impl Session {
         &self.config_root
     }
 
-    /// The state root resolved for this session (env override, else platform default under home).
+    /// The state root resolved for this session (codex home's `state/` subtree, §6.3).
     pub fn state_root(&self) -> PathBuf {
         if self.explicit_state {
             return self.state_root.clone();
         }
-        StateDir::resolve(
-            std::env::var_os("CODEX_STATE_DIR")
-                .as_deref()
-                .and_then(|value| value.to_str()),
-            std::env::var_os("XDG_STATE_HOME")
-                .as_deref()
-                .and_then(|value| value.to_str()),
-            Some(&self.home),
-        )
-        .unwrap_or_else(|| self.state_root.clone())
+        codex_proto::home::state_root(&codex_proto::home::env_lookup)
+            .map(|resolved| resolved.dir)
+            .unwrap_or_else(|| self.state_root.clone())
     }
 
     /// The mounted graph.

@@ -1,11 +1,8 @@
-//! The models root — one resolver for where model artefacts live (T206 / ORD-202; §30.3, D346
-//! §6.3).
+//! The models root — one resolver for where model artefacts live (T206 / ORD-202; §30.3, §6.3).
 //!
 //! Precedence: `CODEX_MODELS_DIR` > `CODEX_MODEL_DIR` (the embedder's historical alias) >
-//! `[models] dir` in `config.toml` > the default. The default is `$CODEX_HOME/models`; until the
-//! codex home lands (ORD-199) a set `CODEX_HOME` still wins and without it the state-dir default
-//! stays (`<state root>/models`: `CODEX_STATE_DIR` → `$XDG_STATE_HOME/codex` →
-//! `~/.local/state/codex`). Every reader resolves through [`resolve_root`].
+//! `[models] dir` in `config.toml` > the default `<codex home>/models` (`~/.codex/models`, or
+//! `$CODEX_HOME/models`; §6.3, T203). Every reader resolves through [`resolve_root`].
 
 use std::path::{Path, PathBuf};
 
@@ -60,45 +57,29 @@ fn env_of(lookup: &dyn Fn(&str) -> Option<String>, name: &str) -> Option<String>
     lookup(name).filter(|value| !value.is_empty())
 }
 
-/// The state root: `CODEX_STATE_DIR` → `$XDG_STATE_HOME/codex` → `~/.local/state/codex`.
+/// The state root: the codex home's `state/` subtree (`$CODEX_HOME/state` or
+/// `~/.codex/state`; legacy `CODEX_STATE_DIR` → `$XDG_STATE_HOME/codex` →
+/// `~/.local/state/codex` during the deprecation window).
 pub fn state_root(lookup: &dyn Fn(&str) -> Option<String>) -> Option<PathBuf> {
-    if let Some(dir) = env_of(lookup, "CODEX_STATE_DIR") {
-        return Some(PathBuf::from(dir));
-    }
-    if let Some(xdg) = env_of(lookup, "XDG_STATE_HOME") {
-        return Some(PathBuf::from(xdg).join("codex"));
-    }
-    env_of(lookup, "HOME").map(|home| PathBuf::from(home).join(".local/state/codex"))
+    codex_proto::home::state_root(lookup).map(|resolved| resolved.dir)
 }
 
-/// The codex home: `CODEX_HOME` → `~/.codex` (the ORD-199 direction; `None` without HOME).
+/// The codex home: `CODEX_HOME` → `~/.codex` (`None` without HOME).
 pub fn codex_home(lookup: &dyn Fn(&str) -> Option<String>) -> Option<PathBuf> {
-    if let Some(home) = env_of(lookup, "CODEX_HOME") {
-        return Some(PathBuf::from(home));
-    }
-    env_of(lookup, "HOME").map(|home| PathBuf::from(home).join(".codex"))
+    codex_proto::home::resolve(lookup).map(|home| home.root)
 }
 
-/// The default models root: `$CODEX_HOME/models` when `CODEX_HOME` is set, else the state-dir
-/// default `<state root>/models` (the pre-ORD-199 default stays until the codex home lands).
+/// The default models root: `<codex home>/models` (§6.3: `~/.codex/models`, or `$CODEX_HOME/models`).
 pub fn default_root(lookup: &dyn Fn(&str) -> Option<String>) -> PathBuf {
-    if let Some(home) = env_of(lookup, "CODEX_HOME") {
-        return PathBuf::from(home).join("models");
-    }
-    state_root(lookup)
-        .unwrap_or_else(|| PathBuf::from("."))
-        .join("models")
+    codex_proto::home::resolve(lookup)
+        .map(|home| home.models_dir())
+        .unwrap_or_else(|| PathBuf::from(".").join("models"))
 }
 
-/// The config root: `CODEX_CONFIG_HOME` → `$XDG_CONFIG_HOME/codex` → `~/.config/codex`.
+/// The config root: the codex home root itself (`config.toml` at the root, §6.3; legacy
+/// `CODEX_CONFIG_HOME` → `$XDG_CONFIG_HOME/codex` → `~/.config/codex` in the deprecation window).
 pub fn config_root(lookup: &dyn Fn(&str) -> Option<String>) -> Option<PathBuf> {
-    if let Some(root) = env_of(lookup, "CODEX_CONFIG_HOME") {
-        return Some(PathBuf::from(root));
-    }
-    if let Some(xdg) = env_of(lookup, "XDG_CONFIG_HOME") {
-        return Some(PathBuf::from(xdg).join("codex"));
-    }
-    env_of(lookup, "HOME").map(|home| PathBuf::from(home).join(".config").join("codex"))
+    codex_proto::home::config_root(lookup).map(|resolved| resolved.dir)
 }
 
 /// The `config.toml` file the palette writes (`<config root>/config.toml`).
@@ -228,7 +209,7 @@ mod tests {
         assert_eq!(root.root, PathBuf::from(&canonical));
         assert_eq!(root.source, RootSource::Env("CODEX_MODELS_DIR"));
 
-        // nothing set: the state-dir default stays
+        // nothing set: the home default (`<home>/models`, §6.3)
         let env = env_of(&[
             ("HOME", &home),
             ("CODEX_CONFIG_HOME", &config_root_text),
@@ -236,7 +217,10 @@ mod tests {
         ]);
         std::fs::write(&config_path, "[models]\n").expect("rewrite");
         let root = resolve_root(&env);
-        assert_eq!(root.root, PathBuf::from(&state).join("models"));
+        assert_eq!(
+            root.root,
+            PathBuf::from(&home).join(".codex").join("models")
+        );
         assert_eq!(root.source, RootSource::Default);
 
         // CODEX_HOME names the default root once set

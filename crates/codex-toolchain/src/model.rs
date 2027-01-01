@@ -748,21 +748,13 @@ impl ToolchainStore {
         Self { root: root.into() }
     }
 
-    /// The store from the environment: `CODEX_STATE_DIR/toolchain`, else
-    /// `$XDG_STATE_HOME/codex/toolchain`, else `~/.local/state/codex/toolchain`.
+    /// The store from the environment: `<state root>/toolchain` — the codex home's `state/`
+    /// subtree (§6.3, T203: `~/.codex/state/toolchain`, or `$CODEX_HOME/state/toolchain`; legacy
+    /// `CODEX_STATE_DIR` → `$XDG_STATE_HOME/codex` → `~/.local/state/codex` on the alias).
     pub fn from_env() -> Self {
-        let root = if let Ok(dir) = std::env::var("CODEX_STATE_DIR")
-            && !dir.is_empty()
-        {
-            PathBuf::from(dir).join("toolchain")
-        } else if let Ok(dir) = std::env::var("XDG_STATE_HOME")
-            && !dir.is_empty()
-        {
-            PathBuf::from(dir).join("codex").join("toolchain")
-        } else {
-            let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
-            PathBuf::from(home).join(".local/state/codex/toolchain")
-        };
+        let root = codex_proto::home::state_root(&codex_proto::home::env_lookup)
+            .map(|resolved| resolved.dir.join("toolchain"))
+            .unwrap_or_else(|| PathBuf::from(".codex").join("state").join("toolchain"));
         Self { root }
     }
 

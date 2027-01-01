@@ -25,13 +25,14 @@ pub struct SessionResolver {
 impl SessionResolver {
     /// The resolver over the session root from the process environment.
     pub fn from_env() -> Self {
-        Self {
-            root: session_root_from(
-                std::env::var("CODEX_SESSION_DIR").ok().as_deref(),
-                std::env::var("CODEX_STATE_DIR").ok().as_deref(),
-                std::env::var("HOME").ok().as_deref(),
-            ),
-        }
+        let explicit = std::env::var("CODEX_SESSION_DIR")
+            .ok()
+            .filter(|dir| !dir.is_empty());
+        let root = explicit.map(PathBuf::from).or_else(|| {
+            codex_proto::home::state_root(&codex_proto::home::env_lookup)
+                .map(|resolved| resolved.dir.join("sessions"))
+        });
+        Self { root }
     }
 
     /// The resolver over an explicit session root.
@@ -134,7 +135,8 @@ impl SessionResolver {
 }
 
 /// Resolve the session root from the environment: `CODEX_SESSION_DIR`, else
-/// `$CODEX_STATE_DIR/sessions`, else `$HOME/.local/state/codex/sessions` (§22.3).
+/// `<state root>/sessions` (the codex home's `state/sessions`, §6.3: `~/.codex/state/sessions`,
+/// or `$CODEX_STATE_DIR/sessions` through the legacy alias).
 pub fn session_root_from(
     session_dir: Option<&str>,
     state_dir: Option<&str>,
@@ -146,8 +148,12 @@ pub fn session_root_from(
     if let Some(state) = state_dir.filter(|state| !state.is_empty()) {
         return Some(PathBuf::from(state).join("sessions"));
     }
-    home.filter(|home| !home.is_empty())
-        .map(|home| PathBuf::from(home).join(".local/state/codex/sessions"))
+    home.filter(|home| !home.is_empty()).map(|home| {
+        PathBuf::from(home)
+            .join(".codex")
+            .join("state")
+            .join("sessions")
+    })
 }
 
 fn session_name(path: &CellPath) -> Option<String> {

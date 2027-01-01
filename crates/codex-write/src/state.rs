@@ -2,7 +2,6 @@
 //! 0600 files, non-symlink verification, the content-addressed snapshots, the epoch counter and
 //! the per-file history JSONL.
 
-use std::ffi::OsStr;
 use std::fs::{DirBuilder, File, OpenOptions};
 use std::io::Write;
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
@@ -22,23 +21,18 @@ pub struct StateDir {
 }
 
 impl StateDir {
-    /// The state directory from the environment: `CODEX_STATE_DIR`, else
-    /// `$XDG_STATE_HOME/codex`, else the platform default under `$HOME`.
+    /// The state directory from the environment: the codex home's `state/` subtree (§6.3, T203:
+    /// `~/.codex/state`, or `$CODEX_HOME/state`; legacy `CODEX_STATE_DIR` →
+    /// `$XDG_STATE_HOME/codex` → `~/.local/state/codex` in the deprecation window).
     pub fn discover() -> Result<Self, CodexError> {
-        let env_state = std::env::var_os("CODEX_STATE_DIR");
-        let xdg = std::env::var_os("XDG_STATE_HOME");
-        let home = std::env::var_os("HOME").map(PathBuf::from);
-        let root = Self::resolve(
-            env_state.as_deref().and_then(OsStr::to_str),
-            xdg.as_deref().and_then(OsStr::to_str),
-            home.as_deref(),
-        )
-        .ok_or_else(|| {
-            error(
-                ErrorCode::UnsafePath,
-                "cannot locate the codex state directory: set CODEX_STATE_DIR or HOME",
-            )
-        })?;
+        let root = codex_proto::home::state_root(&codex_proto::home::env_lookup)
+            .map(|resolved| resolved.dir)
+            .ok_or_else(|| {
+                error(
+                    ErrorCode::UnsafePath,
+                    "cannot locate the codex state directory: set HOME or CODEX_HOME",
+                )
+            })?;
         Self::at(root)
     }
 

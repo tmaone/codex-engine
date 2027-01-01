@@ -114,28 +114,13 @@ impl ManagerStore {
     }
 }
 
-/// Resolve the codex cache root the same way the index and switches stores do:
-/// `CODEX_CACHE_DIR` → absolute `XDG_CACHE_HOME/codex` → `$HOME/.cache/codex`.
+/// Resolve the codex cache root: the codex home root (`~/.codex`, or `$CODEX_HOME`; §6.3,
+/// T203; legacy `CODEX_CACHE_DIR` → absolute `XDG_CACHE_HOME/codex` → `$HOME/.cache/codex` in the
+/// deprecation window).
 pub fn cache_root_from_env() -> Result<PathBuf, CodexError> {
-    if let Some(value) = std::env::var_os("CODEX_CACHE_DIR")
-        && !value.is_empty()
-    {
-        return Ok(PathBuf::from(value));
-    }
-    if let Some(xdg) = std::env::var_os("XDG_CACHE_HOME") {
-        let path = PathBuf::from(xdg);
-        if path.is_absolute() {
-            return Ok(path.join("codex"));
-        }
-    }
-    if let Some(home) = std::env::var_os("HOME")
-        && !home.is_empty()
-    {
-        return Ok(PathBuf::from(home).join(".cache/codex"));
-    }
-    Err(validation(
-        "cannot resolve the codex cache root (set CODEX_CACHE_DIR or HOME)",
-    ))
+    codex_proto::home::cache_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir)
+        .ok_or_else(|| validation("cannot resolve the codex home (CODEX_HOME or HOME)"))
 }
 
 /// A loaded catalogue: the live store when warmed, otherwise the embedded seed sample.

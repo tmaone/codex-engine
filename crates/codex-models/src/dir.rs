@@ -163,7 +163,7 @@ mod tests {
         let env = env_of(&[("HOME", "/home/u"), ("CODEX_STATE_DIR", "/home/u/state")]);
         assert_eq!(
             candidate_roots(&env),
-            vec![PathBuf::from("/home/u/state/models")]
+            vec![PathBuf::from("/home/u/.codex/models")]
         );
     }
 

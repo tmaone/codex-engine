@@ -185,7 +185,7 @@ fn run_paths(json: bool) -> Result<String, CodexError> {
             "config    {}  (models.dir unset)\n",
             file.display()
         )),
-        (None, _) => out.push_str("config    (not located: HOME and CODEX_CONFIG_HOME unset)\n"),
+        (None, _) => out.push_str("config    (not located: HOME and CODEX_HOME unset)\n"),
     }
     Ok(out)
 }

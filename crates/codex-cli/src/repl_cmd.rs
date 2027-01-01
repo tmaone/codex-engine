@@ -63,21 +63,12 @@ fn env_nonempty(name: &str) -> Option<String> {
         .filter(|value| !value.is_empty())
 }
 
-/// The codex home: `CODEX_HOME`, else the state root (`CODEX_STATE_DIR` → `XDG_STATE_HOME/codex`
-/// → `~/.local/state/codex`). The history file lives here unless `CODEX_HISTORY` names one.
+/// The codex home's state root: `CODEX_HOME/state` (`~/.codex/state` by default, §6.3). The
+/// history file lives here unless `CODEX_HISTORY` names one.
 fn home_root() -> PathBuf {
-    if let Some(home) = env_nonempty("CODEX_HOME") {
-        return PathBuf::from(home);
-    }
-    if let Some(dir) = env_nonempty("CODEX_STATE_DIR") {
-        return PathBuf::from(dir);
-    }
-    if let Some(xdg) = env_nonempty("XDG_STATE_HOME") {
-        return PathBuf::from(xdg).join("codex");
-    }
-    env_nonempty("HOME")
-        .map(|home| PathBuf::from(home).join(".local/state/codex"))
-        .unwrap_or_else(|| PathBuf::from(".codex"))
+    codex_proto::home::state_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir)
+        .unwrap_or_else(|| PathBuf::from(".codex").join("state"))
 }
 
 /// The history file: `CODEX_HISTORY`, else `<home root>/history.codex`.

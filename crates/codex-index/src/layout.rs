@@ -113,21 +113,12 @@ impl IndexLayout {
         }
     }
 
-    /// Resolve the layout from the environment: `CODEX_CACHE_DIR` → `$XDG_CACHE_HOME/codex` →
-    /// `~/.cache/codex`; `None` when none of them is set.
+    /// Resolve the layout from the environment: the codex home (`CODEX_HOME` → `~/.codex`, §6.3,
+    /// T203) — the index is `<home>/index`; legacy `CODEX_CACHE_DIR` → `$XDG_CACHE_HOME/codex` →
+    /// `~/.cache/codex` (index at `<cache root>/index`) during the deprecation window.
     pub fn from_env() -> Option<Self> {
-        if let Some(value) = non_empty_env(CODEX_CACHE_DIR_ENV) {
-            return Some(Self::at_cache_root(PathBuf::from(value)));
-        }
-        if let Some(value) = non_empty_env(XDG_CACHE_HOME_ENV) {
-            return Some(Self::at_cache_root(PathBuf::from(value).join("codex")));
-        }
-        if let Some(home) = non_empty_env("HOME") {
-            return Some(Self::at_cache_root(
-                PathBuf::from(home).join(".cache").join("codex"),
-            ));
-        }
-        None
+        codex_proto::home::cache_root(&codex_proto::home::env_lookup)
+            .map(|resolved| Self::at_cache_root(resolved.dir))
     }
 
     /// Like [`IndexLayout::from_env`], but a missing environment is an error.
@@ -135,7 +126,7 @@ impl IndexLayout {
         Self::from_env().ok_or_else(|| {
             CodexError::Coded(ErrorPayload::new(
                 ErrorCode::Validation,
-                "cannot locate the codex cache directory (CODEX_CACHE_DIR, XDG_CACHE_HOME or HOME)",
+                "cannot locate the codex home (CODEX_HOME or HOME)",
             ))
         })
     }
@@ -243,10 +234,6 @@ impl IndexLayout {
             .with_hint("run `codex index rebuild`"),
         )
     }
-}
-
-fn non_empty_env(name: &str) -> Option<std::ffi::OsString> {
-    std::env::var_os(name).filter(|value| !value.is_empty())
 }
 
 /// Build an `E_UNAVAILABLE` error for an I/O failure at `path`.

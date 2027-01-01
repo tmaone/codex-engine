@@ -405,7 +405,10 @@ fn cli_mode_is_a_config_palette_key_and_round_trips() {
     let (ok, code, _, err) = codex(home.path(), &path, &["config", "set", "cli.mode", "nope"]);
     assert!(!ok);
     assert_eq!(code, 1);
-    assert!(err.starts_with("E_VALIDATION:"), "{err}");
+    assert!(
+        err.lines().any(|line| line.starts_with("E_VALIDATION:")),
+        "{err}"
+    );
     let (ok, _, out, _) = codex(home.path(), &path, &["config", "get", "cli.mode"]);
     assert!(ok);
     assert!(out.starts_with("cli.mode = \"tui\""), "{out}");

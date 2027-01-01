@@ -50,22 +50,11 @@ pub const RESERVED_ROOTS: &[&str] = &[
     "ctx",
 ];
 
-/// The config-home root resolution: `CODEX_CONFIG_HOME`, else `$XDG_CONFIG_HOME/codex`, else
-/// `~/.config/codex`. Returns `None` when none of the variables is set.
+/// The config-home root: the codex home root (§6.3, T203: `~/.codex`, or `CODEX_HOME`; legacy
+/// `CODEX_CONFIG_HOME` → `$XDG_CONFIG_HOME/codex` → `~/.config/codex` in the deprecation window).
+/// Returns `None` when neither `CODEX_HOME` nor `HOME` is set.
 pub fn config_home_from_env() -> Option<PathBuf> {
-    if let Some(value) = std::env::var_os("CODEX_CONFIG_HOME")
-        && !value.is_empty()
-    {
-        return Some(PathBuf::from(value));
-    }
-    if let Some(value) = std::env::var_os("XDG_CONFIG_HOME")
-        && !value.is_empty()
-    {
-        return Some(PathBuf::from(value).join("codex"));
-    }
-    std::env::var_os("HOME")
-        .filter(|value| !value.is_empty())
-        .map(|home| PathBuf::from(home).join(".config").join("codex"))
+    codex_proto::home::config_root(&codex_proto::home::env_lookup).map(|resolved| resolved.dir)
 }
 
 /// The mounted-function tree under a config home: `<config_home>/fn`.

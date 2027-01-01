@@ -483,6 +483,14 @@ fn main() -> ExitCode {
                 home_cmd::run_status(set.as_deref(), json)
             }
             crate::cli::HomeCommand::Detach { set, json } => home_cmd::run_detach(&set, json),
+            crate::cli::HomeCommand::Path { json } => home_cmd::run_path(json),
+            crate::cli::HomeCommand::Size { json } => home_cmd::run_size(json),
+            crate::cli::HomeCommand::Prune {
+                deep,
+                dry_run,
+                json,
+            } => home_cmd::run_prune(deep, dry_run, json),
+            crate::cli::HomeCommand::Migrate { prune, json } => home_cmd::run_migrate(prune, json),
         },
         Command::Mount {
             target,

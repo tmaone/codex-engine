@@ -12,8 +12,8 @@ use codex_redact::SecretScrubber;
 
 use crate::cli::SessionCommand;
 
-/// Resolve the session root: `--root`, `CODEX_SESSION_DIR`, `$CODEX_STATE_DIR/sessions`,
-/// `~/.local/state/codex/sessions` (§22.3).
+/// Resolve the session root: `--root`, `CODEX_SESSION_DIR`, else the home's state subtree
+/// (`<home>/state/sessions`: `$CODEX_HOME/state/sessions` or `~/.codex/state/sessions`, §6.3).
 fn session_root(explicit: Option<PathBuf>) -> PathBuf {
     if let Some(root) = explicit {
         return root;
@@ -23,13 +23,9 @@ fn session_root(explicit: Option<PathBuf>) -> PathBuf {
     {
         return PathBuf::from(dir);
     }
-    if let Ok(state) = std::env::var("CODEX_STATE_DIR")
-        && !state.is_empty()
-    {
-        return PathBuf::from(state).join("sessions");
-    }
-    let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
-    PathBuf::from(home).join(".local/state/codex/sessions")
+    codex_proto::home::state_root(&codex_proto::home::env_lookup)
+        .map(|resolved| resolved.dir.join("sessions"))
+        .unwrap_or_else(|| PathBuf::from(".codex").join("state").join("sessions"))
 }
 
 /// Run a `codex session` subcommand.
