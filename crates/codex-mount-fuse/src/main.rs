@@ -1,15 +1,20 @@
-//! `codex-mount-fuse` — the thin libfuse(-t) adapter over `codex-vfs` (2-R100 §13; ORD-190 / T194).
+//! `codex-mount-fuse` — the thin libfuse(-t) adapter over `codex-vfs` (2-R100 §13.1; ORD-190 /
+//! T194, made a pure RPC client in ORD-191 / T195).
 //!
-//! The filesystem lives in [`codex_vfs`] (`Volume`, `ShareSource`); this binary only translates:
-//! `--driver fuse-t --alias <a> --node <id> --addr <addr> --share <name> --prefix <p>
-//! --mountpoint <m> [--ro]` connects to the peer, opens the share as a `ShareSource`, and hands
-//! the FUSE callbacks (in `csrc/fuset_adapter.c`, libfuse 2.9 as FUSE-T ships it) the `Volume`
-//! calls. Built without FUSE-T (CI Linux, a Mac without the library) the binary is a stub that
-//! exits with the typed `E_MOUNT_NO_DRIVER`.
+//! This binary holds no filesystem semantics: the daemon `codex-mountd` owns the volume set and
+//! serves one RPC endpoint per volume; the adapter connects to that endpoint as a
+//! [`RemoteVolume`] and hands the FUSE callbacks (in `csrc/fuset_adapter.c`, libfuse 2.9 as
+//! FUSE-T ships it) the `Volume` calls over the framed protocol.
+//!
+//! `--driver fuse-t --alias <a> --socket <endpoint> --mountpoint <m> [--ro]` — `--node`, `--addr`,
+//! `--share` and `--prefix` are still accepted for the log line (the endpoint's `Info` is the
+//! authority for name, kind, read-only and capabilities). `--capabilities [--json]` prints the
+//! capability set this adapter declares and exits; it works without FUSE-T. Built without FUSE-T
+//! the mount exits with the typed `E_MOUNT_NO_DRIVER`.
 //!
 //! Mount options: `fsname=codex:<alias>`, `volname=codex <alias>`, `subtype=codex-<driver>`,
-//! `default_permissions`, `backend=nfs` (FUSE-T's default), plus `ro` when the mount is
-//! read-only or the share cannot publish.
+//! `default_permissions`, `backend=nfs` (FUSE-T's default), plus `ro` when the volume is
+//! read-only.
 
 /// The typed capability gap when the binary was built without FUSE-T.
 pub const E_MOUNT_NO_DRIVER: &str = "E_MOUNT_NO_DRIVER";
@@ -22,8 +27,10 @@ struct Args {
     addr: String,
     share: String,
     prefix: String,
+    socket: String,
     mountpoint: String,
     read_only: bool,
+    capabilities: bool,
 }
 
 fn parse_args(argv: &[String]) -> Result<Args, String> {
@@ -34,8 +41,10 @@ fn parse_args(argv: &[String]) -> Result<Args, String> {
         addr: String::new(),
         share: String::new(),
         prefix: String::new(),
+        socket: String::new(),
         mountpoint: String::new(),
         read_only: false,
+        capabilities: false,
     };
     let mut index = 0;
     while index < argv.len() {
@@ -53,12 +62,21 @@ fn parse_args(argv: &[String]) -> Result<Args, String> {
             "--addr" => args.addr = value()?,
             "--share" => args.share = value()?,
             "--prefix" => args.prefix = value()?,
+            "--socket" => args.socket = value()?,
             "--mountpoint" => args.mountpoint = value()?,
             "--ro" => args.read_only = true,
+            "--capabilities" => args.capabilities = true,
+            "--json" => {}
             "--fg" => {}
             other => return Err(format!("unknown argument `{other}`")),
         }
         index += 1;
+    }
+    if args.capabilities {
+        return Ok(args);
+    }
+    if args.socket.is_empty() {
+        return Err("`--socket` (the volume endpoint from codex-mountd) is required".to_string());
     }
     if args.alias.is_empty() {
         return Err("`--alias` is required".to_string());
@@ -96,14 +114,10 @@ mod adapter {
     use std::ffi::{CStr, CString, c_char, c_int, c_void};
     use std::sync::OnceLock;
 
+    use codex_vfs::remote::RemoteVolume;
     use codex_vfs::{Kind, VfsError, Volume};
 
     use super::{Args, mount_options};
-    use codex_vfs::share::{ShareOptions, ShareSource};
-
-    fn state_dir() -> std::path::PathBuf {
-        codex_netnode::state::default_state_dir()
-    }
 
     /// The attribute struct the C shim fills (mirrors `codex_attr` in `fuset_adapter.h`).
     #[repr(C)]
@@ -127,13 +141,12 @@ mod adapter {
         ) -> c_int;
     }
 
-    static VOLUME: OnceLock<Box<dyn Volume>> = OnceLock::new();
+    static VOLUME: OnceLock<RemoteVolume> = OnceLock::new();
 
-    fn volume() -> &'static dyn Volume {
+    fn volume() -> &'static RemoteVolume {
         VOLUME
             .get()
-            .expect("the volume is installed before the mount")
-            .as_ref()
+            .expect("the volume endpoint is connected before the mount")
     }
 
     fn path_of<'a>(path: *const c_char) -> std::borrow::Cow<'a, str> {
@@ -197,7 +210,6 @@ mod adapter {
 
     #[unsafe(no_mangle)]
     pub extern "C" fn codex_fs_open(path: *const c_char, flags: c_int) -> c_int {
-        let _ = flags;
         let access_mode = flags & 3;
         if access_mode != 0 && volume().read_only() {
             return -30; // EROFS
@@ -317,46 +329,60 @@ mod adapter {
 
     #[unsafe(no_mangle)]
     pub extern "C" fn codex_fs_getxattr(
-        _path: *const c_char,
-        _name: *const c_char,
-        _buf: *mut c_char,
-        _size: u32,
+        path: *const c_char,
+        name: *const c_char,
+        buf: *mut c_char,
+        size: u32,
     ) -> c_int {
-        -45 // ENOTSUP: the share carries no extended attributes
+        let name = path_of(name).to_string();
+        match volume().getxattr(&path_of(path), &name) {
+            Ok(Some(value)) => {
+                if size == 0 {
+                    return c_int::try_from(value.len()).unwrap_or(-5);
+                }
+                if u32::try_from(value.len()).unwrap_or(u32::MAX) > size || buf.is_null() {
+                    return -34; // ERANGE
+                }
+                unsafe {
+                    std::ptr::copy_nonoverlapping(value.as_ptr(), buf.cast::<u8>(), value.len())
+                };
+                c_int::try_from(value.len()).unwrap_or(0)
+            }
+            Ok(None) => -93, // ENOATTR (macOS)
+            Err(error) => -error.errno(),
+        }
     }
 
-    /// Open the share and run the libfuse-t loop in the foreground (returns when unmounted).
+    /// Connect to the volume endpoint and run the libfuse-t loop in the foreground (returns when
+    /// unmounted).
     pub fn run(args: &Args) -> Result<i32, String> {
-        let options = ShareOptions {
-            name: args.share.clone(),
-            prefix: args.prefix.clone(),
-            state_dir: state_dir(),
-            read_only: args.read_only,
-            alias: args.alias.clone(),
-        };
-        let source = ShareSource::open(&options).map_err(|error| format!("{error}"))?;
-        let read_only = source.read_only();
-        let _ = VOLUME.set(Box::new(source) as Box<dyn Volume>);
+        let remote = RemoteVolume::connect(std::path::Path::new(&args.socket))?;
+        let read_only = remote.read_only() || args.read_only;
+        eprintln!(
+            "codex-mount-fuse: volume {} ({} {}) from {} — {} bytes declared…",
+            remote.info().name,
+            remote.info().kind,
+            remote.info().protocol,
+            args.socket,
+            remote.info().capabilities.missing().len()
+        );
+        if VOLUME.set(remote).is_err() {
+            return Err("the volume endpoint is already installed".to_string());
+        }
         let program = CString::new("codex-mount-fuse").map_err(|error| error.to_string())?;
         let mountpoint =
             CString::new(args.mountpoint.clone()).map_err(|error| error.to_string())?;
         let opts =
             CString::new(mount_options(args, read_only)).map_err(|error| error.to_string())?;
         eprintln!(
-            "codex-mount-fuse: share {} at {} ({})…",
-            args.share,
+            "codex-mount-fuse: {} at {} ({})…",
+            args.alias,
             args.mountpoint,
             opts.to_string_lossy()
         );
         let code = unsafe { codex_fuset_run(program.as_ptr(), mountpoint.as_ptr(), opts.as_ptr()) };
         eprintln!("codex-mount-fuse: the mount loop returned {code}");
         Ok(code)
-    }
-
-    #[allow(dead_code)]
-    fn _assert_send_sync() {
-        fn check<T: Send + Sync>() {}
-        check::<ShareSource>();
     }
 }
 
@@ -369,6 +395,17 @@ fn main() {
             std::process::exit(2);
         }
     };
+    if args.capabilities {
+        let caps = codex_vfs::caps::Capabilities::fuse_t();
+        match serde_json::to_string(&caps) {
+            Ok(json) => println!("{json}"),
+            Err(error) => {
+                eprintln!("codex-mount-fuse: {error}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
     #[cfg(not(fuset))]
     {
         let _ = &args;
@@ -405,8 +442,10 @@ mod tests {
             addr: "127.0.0.1:7000".to_string(),
             share: "titan".to_string(),
             prefix: String::new(),
+            socket: "/tmp/codex-mountd-0123456789abcdef/v1.sock".to_string(),
             mountpoint: "/tmp/mnt".to_string(),
             read_only: false,
+            capabilities: false,
         }
     }
 
@@ -417,10 +456,8 @@ mod tests {
             "fuse-t",
             "--alias",
             "titan",
-            "--node",
-            "n",
-            "--addr",
-            "127.0.0.1:7000",
+            "--socket",
+            "/tmp/codex-mountd-0123456789abcdef/v1.sock",
             "--prefix",
             "",
             "--mountpoint",
@@ -434,17 +471,26 @@ mod tests {
         assert_eq!(parsed.share, "titan", "the share defaults to the alias");
         assert_eq!(parsed.prefix, "");
         assert_eq!(parsed.mountpoint, "/tmp/mnt");
+        assert_eq!(parsed.socket, "/tmp/codex-mountd-0123456789abcdef/v1.sock");
         assert!(!parsed.read_only);
-        assert!(parse_args(&["--alias".to_string()]).is_err());
+        assert!(
+            parse_args(&["--alias".to_string()]).is_err(),
+            "--socket is required"
+        );
         assert!(
             parse_args(&[
                 "--alias".to_string(),
                 "a".to_string(),
+                "--socket".to_string(),
+                "/tmp/s".to_string(),
                 "--mountpoint".to_string(),
                 "/x,y".to_string()
             ])
             .is_err()
         );
+        // --capabilities needs no endpoint and no mountpoint
+        let caps = parse_args(&["--capabilities".to_string(), "--json".to_string()]).expect("caps");
+        assert!(caps.capabilities);
     }
 
     #[test]

@@ -63,35 +63,60 @@ fn mount_view(set: &str, peer: &str, peer_node: &str, peer_addr: &str) -> JsonVa
             ),
         });
     };
-    let plan = mount_cmd::plan_for(&mount_cmd::MountRequest {
-        platform,
-        driver,
-        alias: peer,
-        node: peer_node,
-        addr: peer_addr,
-        share: set,
-        prefix: "",
-        mountpoint: &mountpoint,
-        read_only: false,
-    });
     let state_dir = codex_netnode::state::default_state_dir();
-    let mut record = plan.to_json();
-    match mount_cmd::mount_via_plan(&plan, &state_dir, set, &mountpoint) {
-        Ok((_, pid)) => {
-            record["state"] = json!("mounted");
-            record["typed"] = JsonValue::Null;
-            record["pid"] = json!(pid);
-            record["message"] = json!(format!("mounted at {mountpoint} ({driver}, pid {pid})"));
+    // the volume is opened in `codex-mountd` (the `home` source: the workspace set's declared
+    // paths, nothing else) and the adapter talks to its endpoint
+    let source = codex_vfs::control::Source::Home {
+        alias: peer.to_string(),
+        set: set.to_string(),
+    };
+    match mount_cmd::open_volume(&state_dir, &source) {
+        Ok(volume) => {
+            let socket = volume["socket"].as_str().unwrap_or("").to_string();
+            let plan = mount_cmd::plan_for(&mount_cmd::MountRequest {
+                platform,
+                driver,
+                alias: peer,
+                node: peer_node,
+                addr: peer_addr,
+                share: set,
+                prefix: "",
+                mountpoint: &mountpoint,
+                socket: &socket,
+                read_only: false,
+            });
+            let mut record = plan.to_json();
+            match mount_cmd::mount_via_plan(&plan, &state_dir, set, &mountpoint, &volume) {
+                Ok((mount_record, pid)) => {
+                    record = mount_record;
+                    record["state"] = json!("mounted");
+                    record["typed"] = JsonValue::Null;
+                    record["pid"] = json!(pid);
+                    record["message"] =
+                        json!(format!("mounted at {mountpoint} ({driver}, pid {pid})"));
+                }
+                Err(message) => {
+                    record["state"] = json!("helper-failed");
+                    record["typed"] = json!("E_MOUNT_HELPER");
+                    record["message"] = json!(format!(
+                        "the {driver} mount failed ({message}): the restored paths are the address layer and still work"
+                    ));
+                }
+            }
+            record
         }
-        Err(message) => {
-            record["state"] = json!("helper-failed");
-            record["typed"] = json!("E_MOUNT_HELPER");
-            record["message"] = json!(format!(
-                "the {driver} mount failed ({message}): the restored paths are the address layer and still work"
-            ));
-        }
+        Err(message) => json!({
+            "state": "source-failed",
+            "typed": "E_MOUNT_SOURCE",
+            "platform": platform,
+            "driver": driver,
+            "mountpoint": mountpoint,
+            "address_layer": address_layer,
+            "message": format!(
+                "the home source could not be opened in codex-mountd ({message}): the restored paths are the address layer and still work"
+            ),
+        }),
     }
-    record
 }
 
 /// `codex home attach <set> --from <alias>`: restore the workspace set, then mount the view.

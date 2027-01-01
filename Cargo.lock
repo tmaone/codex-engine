@@ -1126,6 +1126,7 @@ dependencies = [
  "codex-slots",
  "codex-toolchain",
  "codex-tui",
+ "codex-vfs",
  "codex-write",
  "dirs",
  "serde_json",
@@ -1354,6 +1355,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "codex-mountd"
+version = "0.1.0-rc.1"
+dependencies = [
+ "codex-netnode",
+ "codex-vfs",
+ "serde",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
 name = "codex-net"
 version = "0.1.0-rc.1"
 dependencies = [
@@ -1487,6 +1499,7 @@ name = "codex-vfs"
 version = "0.1.0-rc.1"
 dependencies = [
  "codex-netnode",
+ "serde",
  "serde_json",
  "tempfile",
 ]

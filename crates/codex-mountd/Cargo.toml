@@ -1,0 +1,33 @@
+[package]
+name = "codex-mountd"
+description = "codex-mountd — the per-user mount daemon: owns the volume set, opens the share and home sources through codex-vfs, and serves one framed RPC endpoint per volume (2-R100 §13.1; ORD-191 T195)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "codex-mountd"
+path = "src/main.rs"
+
+[lib]
+name = "codex_mountd"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+codex-netnode = { version = "0.1.0-rc.1", path = "../codex-netnode" }
+codex-vfs = { version = "0.1.0-rc.1", path = "../codex-vfs" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"

@@ -1138,6 +1138,26 @@ impl Inner {
             );
         }
         share::save_share(&self.state_dir, &share)?;
+        // a pending entry whose blocks are already in the blob store (the same content arrived
+        // before, or the file is empty) has nothing to wait for: assemble it now, or it would sit
+        // until an unrelated `BLOB_PUT` (T195 / D0338)
+        let ready: Vec<String> = self
+            .pending
+            .iter()
+            .filter(|(_, pending)| {
+                pending.share == name
+                    && pending
+                        .blocks
+                        .iter()
+                        .all(|block| self.blob_path(block).is_file())
+            })
+            .map(|(key, _)| key.clone())
+            .collect();
+        for key in ready {
+            if let Some(pending) = self.pending.remove(&key) {
+                self.assemble(&pending, _principal)?;
+            }
+        }
         Ok(json!({"wanted": wanted, "accepted": accepted, "conflicts": conflicts}))
     }
 }

@@ -12,6 +12,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use codex_netnode::state::{default_state_dir, load_aliases};
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
+use codex_vfs::caps::Capabilities;
+use codex_vfs::control::{CONTROL_VERSION, ControlRequest, Source, control_call, daemon_running};
 use serde_json::{Value as JsonValue, json};
 
 fn validation(message: impl Into<String>) -> CodexError {
@@ -101,6 +103,8 @@ pub(crate) struct MountPlan {
     pub mountpoint: String,
     pub platform: String,
     pub driver: String,
+    /// The volume endpoint of `codex-mountd` the adapter connects to (`<runtime>/<volume>.sock`).
+    pub socket: String,
     pub argv: Vec<String>,
     pub options: Vec<String>,
 }
@@ -115,6 +119,7 @@ impl MountPlan {
             "mountpoint": self.mountpoint,
             "platform": self.platform,
             "driver": self.driver,
+            "socket": self.socket,
             "candidates": candidates(&self.platform),
             "argv": self.argv,
             "options": self.options,
@@ -135,6 +140,8 @@ pub(crate) struct MountRequest<'a> {
     pub(crate) share: &'a str,
     pub(crate) prefix: &'a str,
     pub(crate) mountpoint: &'a str,
+    /// The volume endpoint of `codex-mountd` (the adapter's `--socket`).
+    pub(crate) socket: &'a str,
     pub(crate) read_only: bool,
 }
 
@@ -149,6 +156,7 @@ pub(crate) fn plan_for(request: &MountRequest<'_>) -> MountPlan {
         share,
         prefix,
         mountpoint,
+        socket,
         read_only,
     } = *request;
     let mut server_args: Vec<String> = vec![
@@ -162,6 +170,8 @@ pub(crate) fn plan_for(request: &MountRequest<'_>) -> MountPlan {
         share.to_string(),
         "--prefix".to_string(),
         prefix.to_string(),
+        "--socket".to_string(),
+        socket.to_string(),
         "--mountpoint".to_string(),
         mountpoint.to_string(),
     ];
@@ -204,6 +214,7 @@ pub(crate) fn plan_for(request: &MountRequest<'_>) -> MountPlan {
         mountpoint: mountpoint.to_string(),
         platform: platform.to_string(),
         driver: driver.to_string(),
+        socket: socket.to_string(),
         argv,
         options,
     }
@@ -258,6 +269,79 @@ pub(crate) fn helper_binary(name: &str) -> String {
         }
     }
     name.to_string()
+}
+
+/// The tail of a log file (why a helper or the daemon failed).
+fn log_tail(path: &Path) -> String {
+    std::fs::read_to_string(path)
+        .unwrap_or_default()
+        .lines()
+        .rev()
+        .take(6)
+        .collect::<Vec<_>>()
+        .into_iter()
+        .rev()
+        .collect::<Vec<_>>()
+        .join(" | ")
+}
+
+/// Ensure `codex-mountd` serves `state_dir`: start it detached when its control socket does not
+/// answer, and wait (bounded) for the ping (ORD-191 / T195).
+pub(crate) fn ensure_mountd(state_dir: &Path) -> Result<(), String> {
+    if daemon_running(state_dir) {
+        return Ok(());
+    }
+    let log_dir = state_dir.join("mounts");
+    std::fs::create_dir_all(&log_dir).map_err(|error| error.to_string())?;
+    let log = log_dir.join("mountd.log");
+    let log_file = std::fs::File::create(&log).map_err(|error| error.to_string())?;
+    let log_err = log_file.try_clone().map_err(|error| error.to_string())?;
+    let binary = helper_binary("codex-mountd");
+    let child = std::process::Command::new(&binary)
+        .args(["serve", "--state-dir", &state_dir.to_string_lossy()])
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::from(log_file))
+        .stderr(std::process::Stdio::from(log_err))
+        .spawn()
+        .map_err(|error| format!("codex-mountd `{binary}` could not be started ({error})"))?;
+    // the daemon outlives this command (it owns the volume set)
+    std::mem::forget(child);
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+    while std::time::Instant::now() < deadline {
+        if daemon_running(state_dir) {
+            return Ok(());
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    Err(format!(
+        "codex-mountd did not answer within 5 s (control protocol {CONTROL_VERSION}); daemon log: {}",
+        log_tail(&log)
+    ))
+}
+
+/// Open a volume in `codex-mountd` (starting the daemon when needed) and return the daemon's
+/// answer: `{volume, socket, name, kind, read_only, capabilities, state}`.
+pub(crate) fn open_volume(state_dir: &Path, source: &Source) -> Result<JsonValue, String> {
+    ensure_mountd(state_dir)?;
+    control_call(
+        state_dir,
+        &ControlRequest::Mount {
+            source: source.clone(),
+        },
+    )
+}
+
+/// Close a volume in `codex-mountd` (best effort: a daemon that is not running holds nothing).
+pub(crate) fn close_volume(state_dir: &Path, volume: &str) {
+    if volume.is_empty() || !daemon_running(state_dir) {
+        return;
+    }
+    let _ = control_call(
+        state_dir,
+        &ControlRequest::Unmount {
+            volume: volume.to_string(),
+        },
+    );
 }
 
 /// Whether `mountpoint` currently appears in the host's mount table (the table shows resolved
@@ -393,12 +477,20 @@ pub(crate) fn mount_via_plan(
     state_dir: &Path,
     share: &str,
     mountpoint: &str,
+    volume: &JsonValue,
 ) -> Result<(JsonValue, u32), String> {
     if !Path::new(mountpoint).is_dir() {
         std::fs::create_dir_all(mountpoint)
             .map_err(|error| format!("cannot create the mountpoint `{mountpoint}`: {error}"))?;
     }
-    let live = spawn_mount(plan, state_dir, mountpoint)?;
+    let live = match spawn_mount(plan, state_dir, mountpoint) {
+        Ok(live) => live,
+        Err(message) => {
+            // the endpoint was opened for this mount: close it again so the volume set stays clean
+            close_volume(state_dir, volume["volume"].as_str().unwrap_or(""));
+            return Err(message);
+        }
+    };
     let mut mounts = load_registry(state_dir);
     mounts.retain(|mount| mount["mountpoint"].as_str() != Some(mountpoint));
     let mut record = plan.to_json();
@@ -407,23 +499,36 @@ pub(crate) fn mount_via_plan(
     record["at"] = json!(now());
     record["pid"] = json!(live.pid);
     record["log"] = json!(live.log.to_string_lossy());
+    record["volume"] = volume["volume"].clone();
+    record["volume_name"] = volume["name"].clone();
+    record["volume_kind"] = volume["kind"].clone();
+    record["capabilities"] = volume["capabilities"].clone();
     mounts.push(record.clone());
     save_registry(state_dir, &mounts).map_err(|error| format!("{error:?}"))?;
     Ok((record, live.pid))
 }
 
-/// End the mount at `mountpoint` (helper TERM → KILL → `umount` fallback) and drop its row from
-/// the mount registry. Used by `codex unmount`, `codex home detach` and by `codex home attach`
-/// when it replaces an earlier attachment. Returns whether the mountpoint is still mounted.
+/// End the mount at `mountpoint` (helper TERM → KILL → `umount` fallback), close its volume in
+/// `codex-mountd` and drop its row from the mount registry. Used by `codex unmount`,
+/// `codex home detach` and by `codex home attach` when it replaces an earlier attachment. Returns
+/// whether the mountpoint is still mounted.
 pub(crate) fn unmount_mountpoint(state_dir: &Path, pid: Option<u32>, mountpoint: &str) -> bool {
     if pid.is_some() || is_mounted(mountpoint) {
         end_mount(state_dir, pid, mountpoint);
     }
     let mut mounts = load_registry(state_dir);
     let before = mounts.len();
+    let volumes: Vec<String> = mounts
+        .iter()
+        .filter(|mount| mount["mountpoint"].as_str() == Some(mountpoint))
+        .filter_map(|mount| mount["volume"].as_str().map(str::to_string))
+        .collect();
     mounts.retain(|mount| mount["mountpoint"].as_str() != Some(mountpoint));
     if mounts.len() != before {
         let _ = save_registry(state_dir, &mounts);
+    }
+    for volume in volumes {
+        close_volume(state_dir, &volume);
     }
     is_mounted(mountpoint)
 }
@@ -431,6 +536,10 @@ pub(crate) fn unmount_mountpoint(state_dir: &Path, pid: Option<u32>, mountpoint:
 fn status_json(state_dir: &Path) -> JsonValue {
     let platform = platform();
     let driver = host_driver();
+    let capabilities = driver
+        .and_then(Capabilities::adapter)
+        .map(|caps| json!(caps))
+        .unwrap_or(JsonValue::Null);
     let mounts: Vec<JsonValue> = load_registry(state_dir)
         .into_iter()
         .map(|mount| {
@@ -442,6 +551,8 @@ fn status_json(state_dir: &Path) -> JsonValue {
                 "driver": mount["driver"],
                 "share": mount["share"],
                 "pid": mount["pid"],
+                "volume": mount["volume"],
+                "capabilities": mount["capabilities"],
                 "mounted_now": live,
             })
         })
@@ -449,10 +560,23 @@ fn status_json(state_dir: &Path) -> JsonValue {
     let mounted_now = mounts
         .iter()
         .any(|mount| mount["mounted_now"].as_bool().unwrap_or(false));
+    let (daemon, volumes) = if daemon_running(state_dir) {
+        match control_call(state_dir, &ControlRequest::List) {
+            Ok(value) => (
+                value["daemon"].clone(),
+                value["volumes"].as_array().cloned().unwrap_or_default(),
+            ),
+            Err(_) => (json!({"running": true}), Vec::new()),
+        }
+    } else {
+        (json!({"running": false}), Vec::new())
+    };
     json!({
         "platform": platform,
         "driver": driver,
         "candidates": candidates(platform),
+        "capabilities": capabilities,
+        "mountd": {"pid": daemon["pid"], "running": daemon["pid"].is_number() || daemon["running"] == json!(true), "volumes": volumes},
         "mounted": mounted_now,
         "mounts": mounts,
     })
@@ -516,6 +640,33 @@ pub(crate) fn run_mount(
             "mounted: {}\n",
             status["mounted"].as_bool().unwrap_or(false)
         ));
+        if let Some(caps) = status["capabilities"].as_object() {
+            let carried: Vec<String> = caps
+                .iter()
+                .filter(|(_, value)| value.as_bool() == Some(true))
+                .map(|(name, _)| name.clone())
+                .collect();
+            out.push_str(&format!("capabilities: {}\n", carried.join(", ")));
+        }
+        if status["mountd"]["running"].as_bool() == Some(true) {
+            out.push_str(&format!(
+                "mountd: pid {}  volumes: {}\n",
+                status["mountd"]["pid"],
+                status["mountd"]["volumes"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|volume| format!(
+                        "{} {} {} ({})",
+                        volume["volume"].as_str().unwrap_or(""),
+                        volume["kind"].as_str().unwrap_or(""),
+                        volume["name"].as_str().unwrap_or(""),
+                        volume["state"].as_str().unwrap_or("")
+                    ))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ));
+        }
         for mount in status["mounts"].as_array().into_iter().flatten() {
             out.push_str(&format!(
                 "  {}  alias={} driver={} share={} pid={} live={}\n",
@@ -581,6 +732,38 @@ pub(crate) fn run_mount(
             candidates(platform).join(", ")
         )));
     };
+    if plan_only {
+        let mounted_plan = plan_for(&MountRequest {
+            platform,
+            driver,
+            alias: &entry.alias,
+            node: &entry.node,
+            addr: &entry.addr,
+            share: &share,
+            prefix: &prefix,
+            mountpoint: &mountpoint,
+            socket: "<codex-mountd volume socket>",
+            read_only,
+        });
+        return Ok(format!(
+            "{}\n",
+            serde_json::to_string_pretty(&mounted_plan.to_json()).unwrap_or_default()
+        ));
+    }
+    // the volume set lives in `codex-mountd`: open the volume (the daemon starts when needed) and
+    // hand the adapter the endpoint; the adapter is a thin RPC client of that endpoint
+    let source = Source::Share {
+        alias: entry.alias.clone(),
+        share: share.clone(),
+        prefix: prefix.clone(),
+        read_only,
+    };
+    let volume = open_volume(&state_dir, &source).map_err(|message| {
+        validation(format!(
+            "{message}: the address layer still works (`{address_layer}`)"
+        ))
+    })?;
+    let socket = volume["socket"].as_str().unwrap_or("").to_string();
     let mounted_plan = plan_for(&MountRequest {
         platform,
         driver,
@@ -590,16 +773,11 @@ pub(crate) fn run_mount(
         share: &share,
         prefix: &prefix,
         mountpoint: &mountpoint,
+        socket: &socket,
         read_only,
     });
-    if plan_only {
-        return Ok(format!(
-            "{}\n",
-            serde_json::to_string_pretty(&mounted_plan.to_json()).unwrap_or_default()
-        ));
-    }
-    let (record, pid) =
-        mount_via_plan(&mounted_plan, &state_dir, &share, &mountpoint).map_err(|message| {
+    let (record, pid) = mount_via_plan(&mounted_plan, &state_dir, &share, &mountpoint, &volume)
+        .map_err(|message| {
             validation(format!(
                 "{message}: the address layer still works (`{address_layer}`)"
             ))
@@ -635,6 +813,7 @@ pub(crate) fn run_unmount(target: &str, json_output: bool) -> Result<String, Cod
     if was_mounted || is_mounted(&mountpoint) {
         end_mount(&state_dir, pid, &mountpoint);
     }
+    close_volume(&state_dir, record["volume"].as_str().unwrap_or(""));
     save_registry(&state_dir, &mounts)?;
     let still_mounted = is_mounted(&mountpoint);
     if json_output {
@@ -666,6 +845,7 @@ mod tests {
             share: "titan",
             prefix: "etc",
             mountpoint: "/Users/x/codex-mounts/titan",
+            socket: "/tmp/codex-mountd-x/v1.sock",
             read_only: false,
         });
         assert_eq!(fskit.argv[0], "codex-mount-fskit");
@@ -698,6 +878,7 @@ mod tests {
             share: "titan",
             prefix: "",
             mountpoint: "/mnt",
+            socket: "/tmp/codex-mountd-x/v1.sock",
             read_only: false,
         });
         assert_eq!(fuset.argv[0], "codex-mount-fuse");
@@ -714,6 +895,7 @@ mod tests {
             share: "proj",
             prefix: "etc",
             mountpoint: "/mnt",
+            socket: "/tmp/codex-mountd-x/v1.sock",
             read_only: true,
         });
         assert!(read_only.argv.contains(&"--ro".to_string()));
@@ -728,6 +910,7 @@ mod tests {
             share: "titan",
             prefix: "var",
             mountpoint: "/mnt",
+            socket: "/tmp/codex-mountd-x/v1.sock",
             read_only: false,
         });
         assert_eq!(fuse3.argv[0], "codex-mount-fuse");

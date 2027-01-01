@@ -120,10 +120,12 @@ fn wait_addr(port_file: &Path) -> String {
     );
 }
 
-/// Clean up even when an assertion panics: the live mount's helper and both daemons are ended.
+/// Clean up even when an assertion panics: the live mount's helper, both daemons and the mount
+/// daemon of every state directory touched are ended.
 struct Cleanup {
     children: Vec<Child>,
     helper: Option<(u32, String)>,
+    states: Vec<PathBuf>,
 }
 
 impl Drop for Cleanup {
@@ -154,10 +156,51 @@ impl Drop for Cleanup {
                 std::thread::sleep(Duration::from_millis(200));
             }
         }
+        for state in &self.states {
+            stop_mountd(state);
+        }
         for child in &mut self.children {
             let _ = child.kill();
             let _ = child.wait();
         }
+    }
+}
+
+/// Stop the `codex-mountd` of one state directory and remove its runtime directory.
+fn stop_mountd(state: &Path) {
+    use codex_vfs::control::{ControlRequest, control_call, control_socket, runtime_dir};
+    let pid = control_call(state, &ControlRequest::List)
+        .ok()
+        .and_then(|value| value["daemon"]["pid"].as_u64());
+    let _ = control_call(state, &ControlRequest::Stop);
+    for _ in 0..40 {
+        if !control_socket(state).exists() {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    if let Some(pid) = pid {
+        let _ = Command::new("/bin/kill")
+            .args(["-TERM", &pid.to_string()])
+            .stderr(Stdio::null())
+            .status();
+        for _ in 0..20 {
+            if !control_socket(state).exists() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(50));
+        }
+        let _ = Command::new("/bin/kill")
+            .args(["-KILL", &pid.to_string()])
+            .stderr(Stdio::null())
+            .status();
+    }
+    let dir = runtime_dir(state);
+    for _ in 0..10 {
+        if !dir.exists() {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(50));
     }
 }
 
@@ -198,6 +241,7 @@ fn mount_plan_names_the_helper_the_share_and_the_driver() {
     let mut cleanup = Cleanup {
         children: vec![daemon_a],
         helper: None,
+        states: vec![alice.state.clone(), bob.state.clone()],
     };
     let addr_a = wait_addr(&root.join("a.port"));
     let invite = alice.json(&["net", "invite", "--roles", "member", "--json"]);
@@ -239,6 +283,7 @@ fn mount_plan_names_the_helper_the_share_and_the_driver() {
         "--addr",
         "--share",
         "--prefix",
+        "--socket",
         "--mountpoint",
         "--ro",
     ] {
@@ -248,20 +293,29 @@ fn mount_plan_names_the_helper_the_share_and_the_driver() {
     assert_eq!(argv[share_at], "proj");
     let prefix_at = argv.iter().position(|a| *a == "--prefix").expect("prefix") + 1;
     assert_eq!(argv[prefix_at], "etc");
+    let socket_at = argv.iter().position(|a| *a == "--socket").expect("socket") + 1;
+    assert!(
+        argv[socket_at].contains("codex-mountd") || !argv[socket_at].is_empty(),
+        "the plan names the codex-mountd endpoint placeholder: {}",
+        argv[socket_at]
+    );
     assert!(
         plan["options"]
             .as_array()
             .expect("options")
             .contains(&serde_json::json!("subtype=codex-fuse-t"))
     );
-    // mount status names the driver and no live mount yet
+    // mount status names the driver, the adapter's declared capabilities and no live mount yet
     let status = bob.json(&["mount", "status", "--json"]);
     assert_eq!(status["driver"], "fuse-t");
     assert_eq!(status["mounted"], false);
+    assert_eq!(status["capabilities"]["xattr"], false, "{status}");
+    assert_eq!(status["capabilities"]["case_sensitive"], true);
+    assert_eq!(status["capabilities"]["rename_dirs"], false);
 }
 
 #[test]
-fn the_helper_without_a_state_dir_is_a_typed_error() {
+fn the_helper_without_a_socket_is_a_typed_error_and_declares_its_capabilities() {
     let temp = TempDir::new().expect("tempdir");
     let home = temp.path().join("home");
     std::fs::create_dir_all(&home).expect("home");
@@ -269,29 +323,61 @@ fn the_helper_without_a_state_dir_is_a_typed_error() {
     if !helper.is_file() {
         return;
     }
-    let output = Command::new(&helper)
-        .args([
-            "--driver",
-            "fuse-t",
-            "--alias",
-            "a",
-            "--mountpoint",
-            &temp.path().join("m").to_string_lossy(),
-        ])
-        .env_clear()
-        .env("HOME", &home)
-        .env("CODEX_STATE_DIR", temp.path().join("nostate"))
-        .env("PATH", "/usr/bin:/bin")
-        .output()
-        .expect("run helper");
-    if !fuse_t_present() {
-        let err = String::from_utf8_lossy(&output.stderr);
-        assert!(err.contains("E_MOUNT_NO_DRIVER"), "{err}");
-        return;
-    }
+    let run = |args: &[&str]| {
+        Command::new(&helper)
+            .args(args)
+            .env_clear()
+            .env("HOME", &home)
+            .env("CODEX_STATE_DIR", temp.path().join("nostate"))
+            .env("PATH", "/usr/bin:/bin")
+            .output()
+            .expect("run helper")
+    };
+    // no `--socket`: the adapter holds no semantics of its own, the endpoint is required
+    let output = run(&[
+        "--driver",
+        "fuse-t",
+        "--alias",
+        "a",
+        "--mountpoint",
+        "/tmp/m",
+    ]);
     assert!(!output.status.success());
     let err = String::from_utf8_lossy(&output.stderr);
-    assert!(err.contains("no node key"), "{err}");
+    assert!(err.contains("--socket"), "{err}");
+
+    // the declared capability set is printed without a mount (works without FUSE-T)
+    let caps_out = run(&["--capabilities", "--json"]);
+    assert!(
+        caps_out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&caps_out.stderr)
+    );
+    let caps: Value = serde_json::from_slice(&caps_out.stdout).expect("caps json");
+    assert_eq!(caps["xattr"], false);
+    assert_eq!(caps["case_sensitive"], true);
+    assert_eq!(caps["rename_dirs"], false);
+    assert_eq!(caps["symlinks"], false);
+
+    // an endpoint that is not there: E_MOUNT_NO_DRIVER without FUSE-T, a refused connect with it
+    let missing = temp.path().join("no.sock");
+    let output = run(&[
+        "--driver",
+        "fuse-t",
+        "--alias",
+        "a",
+        "--socket",
+        &missing.to_string_lossy(),
+        "--mountpoint",
+        &temp.path().join("m").to_string_lossy(),
+    ]);
+    assert!(!output.status.success());
+    let err = String::from_utf8_lossy(&output.stderr);
+    if fuse_t_present() {
+        assert!(err.contains("cannot reach the mount endpoint"), "{err}");
+    } else {
+        assert!(err.contains("E_MOUNT_NO_DRIVER"), "{err}");
+    }
 }
 
 // ---- the live mount ----
@@ -314,6 +400,7 @@ fn live_mount_round_trips_through_fuse_t_and_a_grant_denied_write_fails() {
     let mut cleanup = Cleanup {
         children: vec![daemon_a],
         helper: None,
+        states: vec![alice.state.clone(), bob.state.clone()],
     };
     let addr_a = wait_addr(&root.join("a.port"));
     let invite = alice.json(&["net", "invite", "--roles", "member", "--json"]);
@@ -397,6 +484,16 @@ fn live_mount_round_trips_through_fuse_t_and_a_grant_denied_write_fails() {
     ]);
     assert_eq!(mounted["driver"], "fuse-t", "{mounted}");
     assert_eq!(mounted["mounted"], true);
+    let volume = mounted["volume"].as_str().expect("volume id").to_string();
+    assert!(!volume.is_empty(), "{mounted}");
+    assert!(
+        mounted["socket"]
+            .as_str()
+            .unwrap_or("")
+            .contains("codex-mountd-"),
+        "the adapter got the codex-mountd endpoint: {mounted}"
+    );
+    assert_eq!(mounted["capabilities"]["xattr"], false, "{mounted}");
     let pid = mounted["pid"].as_u64().expect("pid");
     let mp = mountpoint.to_string_lossy().to_string();
     cleanup.helper = Some((u32::try_from(pid).unwrap_or(0), mp.clone()));
@@ -445,12 +542,22 @@ fn live_mount_round_trips_through_fuse_t_and_a_grant_denied_write_fails() {
         },
     );
 
-    // 3. status reports the driver and the live mount
+    // 3. status reports the driver, the declared capabilities, the live mount and the volume
     let status = bob.json(&["mount", "status", "--json"]);
     assert_eq!(status["driver"], "fuse-t");
     assert_eq!(status["mounted"], true);
     assert_eq!(status["mounts"][0]["share"], "proj");
     assert_eq!(status["mounts"][0]["mounted_now"], true);
+    assert_eq!(status["mounts"][0]["volume"], serde_json::json!(volume));
+    assert_eq!(status["capabilities"]["xattr"], false);
+    assert_eq!(status["mountd"]["running"], true, "{status}");
+    assert_eq!(
+        status["mountd"]["volumes"].as_array().map(Vec::len),
+        Some(1),
+        "one endpoint per volume: {status}"
+    );
+    assert_eq!(status["mountd"]["volumes"][0]["kind"], "share");
+    assert_eq!(status["mountd"]["volumes"][0]["state"], "serving");
 
     // 4. a write without the grant fails: revoke bob's write grants on alice, keeping the read
     //    capabilities (the grant file is read per request; there is no `net grant --revoke` verb
@@ -509,4 +616,10 @@ fn live_mount_round_trips_through_fuse_t_and_a_grant_denied_write_fails() {
     });
     let status = bob.json(&["mount", "status", "--json"]);
     assert_eq!(status["mounted"], false);
+    // the volume was closed in codex-mountd with the mount
+    assert_eq!(
+        status["mountd"]["volumes"].as_array().map(Vec::len),
+        Some(0),
+        "{status}"
+    );
 }

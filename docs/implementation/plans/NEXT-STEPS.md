@@ -523,3 +523,36 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   Commit on `main`, not pushed.
 - Carried: FSKit (Phase 3, ORD-193); Linux fuse3 shim; `xattr` not carried; ORD-191
   (`codex-mountd` + RPC + conformance) queued.
+
+## T195 mount core — `codex-mountd`, the local RPC, capabilities, the conformance suite (2027-01-01)
+
+- **`crates/codex-mountd`** (new, lib + bin): the per-user daemon owning the volume set — `mount` /
+  `unmount` / `list` / `stop` on a control socket, one framed RPC endpoint per volume
+  (`/tmp/codex-mountd-<hash>/<id>.sock`), restore on start from `<state>/mountd/volumes.json`
+  (same ids), `serve|status|stop`.
+- **`codex-vfs`**: `caps` (the capability model: xattr, symlinks, locks, notifications,
+  case_sensitive, rename_dirs), `rpc` (length-delimited JSON frames, versioned, the full op set
+  and the typed error codes), `remote::RemoteVolume` (the client library), `mem::MemVolume` (the
+  CI transport), `home::HomeSource` (a workspace set confined to its declared roots),
+  `control` (the mountd control protocol + runtime paths), `conformance` (the suite runner and
+  the gate refusal leg).
+- **`codex-mount-fuse` is a pure RPC client**: `--socket` required, `--capabilities --json`,
+  `getxattr` forwarded to the volume; the probe and the stub are unchanged.
+- **`codex mount`**: `ensure_mountd` / `open_volume` / `close_volume`, `--socket` in the plan,
+  `status --json` reports `capabilities` and `mountd {pid, running, volumes}`; `home attach`
+  mounts the `home` source through mountd; `unmount`/`detach` close the volume.
+- **Conformance suite** run against: memory, memory over RPC, `share` over mountd+RPC, `home`
+  over mountd+RPC, and the FUSE-T adapter through the mountpoint (`PosixVolume`). 5 + 3 + 2 new
+  tests; the live mount test now runs over the RPC.
+- **Fixes**: netnode `apply_manifest` now assembles a pending entry whose blocks are already in
+  the blob store (empty files, identical content); `ShareSource::rmdir` counts pending children.
+- **Recorded defect (follow-up)**: the node's blob store is keyed by the plaintext block id,
+  so two confidential shares on one node with identical content collide (`E_INVALID` on the
+  second share's assembly). Fix: key the blob path by the share key (or a share-scoped id) in
+  `codex-netnode`.
+- **FUSE-T NFS front-end** flattens `-ENOTSUP` to `EACCES` (typed at the adapter/RPC boundary,
+  refusal on the POSIX side).
+- Records: D338; exit `tests/MOUNT-CORE-EXIT.md`; results `MOUNT-CORE-RESULTS.md`. Commit on
+  `main`, not pushed.
+- Closed T194's carry: ORD-191 done; carried: key-scoped blob ids (above), FSKit (ORD-193), 9p
+  (ORD-194), ORD-192 sources.

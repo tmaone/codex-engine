@@ -15,9 +15,20 @@
 
 #![allow(clippy::module_name_repetitions)]
 
+pub mod caps;
+pub mod conformance;
+pub mod control;
+pub mod home;
+pub mod mem;
+pub mod remote;
+pub mod rpc;
 pub mod share;
 
 use std::fmt;
+
+pub use caps::Capabilities;
+pub use mem::MemVolume;
+pub use remote::{RemoteVolume, VolumeInfo};
 
 /// A directory's mode bits (`S_IFDIR | 0755`).
 pub const MODE_DIR: u32 = 0o040_755;
@@ -257,9 +268,16 @@ pub trait Volume: Send + Sync {
         false
     }
 
-    /// Read an extended attribute; `Ok(None)` when the volume carries none.
+    /// The capabilities the source declares, when it declares them (`None` = unknown).
+    fn capabilities(&self) -> Option<Capabilities> {
+        None
+    }
+
+    /// Read an extended attribute; `E_UNSUPPORTED` unless the volume carries xattrs.
     fn getxattr(&self, _path: &str, _name: &str) -> Result<Option<Vec<u8>>, VfsError> {
-        Ok(None)
+        Err(VfsError::Unsupported(
+            "this volume carries no extended attributes".to_string(),
+        ))
     }
 
     /// Write an extended attribute (refused unless the source carries xattrs).
@@ -271,7 +289,9 @@ pub trait Volume: Send + Sync {
 
     /// List the extended attribute names of a path.
     fn listxattr(&self, _path: &str) -> Result<Vec<String>, VfsError> {
-        Ok(Vec::new())
+        Err(VfsError::Unsupported(
+            "this volume carries no extended attributes".to_string(),
+        ))
     }
 }
 

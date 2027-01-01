@@ -29,6 +29,7 @@ members = [
     "crates/codex-fuzz",
     "crates/codex-vfs",
     "crates/codex-mount-fuse",
+    "crates/codex-mountd",
 ]
 
 [workspace.package]

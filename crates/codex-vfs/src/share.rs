@@ -21,6 +21,7 @@ use codex_netnode::grants::Decision;
 use codex_netnode::share::{self, FileEntry};
 use codex_netnode::state;
 
+use crate::caps::Capabilities;
 use crate::{Attr, DirEntry, Kind, StatFs, VfsError, Volume, join, normalise};
 
 /// How long a manifest is trusted before it is fetched again (a mounted peer may change the
@@ -175,6 +176,42 @@ impl ShareSource {
                 epoch,
             }),
         })
+    }
+
+    /// The share's kind (`files` or `workspace`).
+    pub fn kind(&self) -> String {
+        self.inner
+            .lock()
+            .map(|inner| {
+                inner.manifest["kind"]
+                    .as_str()
+                    .unwrap_or("files")
+                    .to_string()
+            })
+            .unwrap_or_else(|_| "files".to_string())
+    }
+
+    /// A workspace set's declared home paths (relative); empty for a `files` share or an error.
+    pub fn workspace_paths(&self) -> Vec<String> {
+        self.inner
+            .lock()
+            .map(|inner| {
+                inner.manifest["paths"]
+                    .as_array()
+                    .map(|items| {
+                        items
+                            .iter()
+                            .filter_map(|item| item.as_str().map(str::to_string))
+                            .collect()
+                    })
+                    .unwrap_or_default()
+            })
+            .unwrap_or_default()
+    }
+
+    /// The capabilities the share source declares.
+    pub fn capabilities(&self) -> Capabilities {
+        Capabilities::share()
     }
 
     /// The share name.
@@ -734,6 +771,7 @@ impl Volume for ShareSource {
         }
         let prefix = format!("{share_path}/");
         if inner.files.keys().any(|path| path.starts_with(&prefix))
+            || inner.dirty.keys().any(|path| path.starts_with(&prefix))
             || inner.dirs.iter().any(|path| path.starts_with(&prefix))
         {
             return Err(VfsError::NotEmpty);
@@ -806,6 +844,10 @@ impl Volume for ShareSource {
 
     fn read_only(&self) -> bool {
         self.read_only
+    }
+
+    fn capabilities(&self) -> Option<Capabilities> {
+        Some(Capabilities::share())
     }
 }
 
