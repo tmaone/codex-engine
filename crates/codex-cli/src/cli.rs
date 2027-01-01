@@ -317,9 +317,22 @@ command run)."
         #[arg(long)]
         json: bool,
     },
-    /// Evaluate a codex-lang expression, read a program from stdin, run a script file, or start
-    /// the eval REPL: `codex e '1 + 1'`, `codex e`, `codex e -f file.codex [args…]`
-    #[command(visible_alias = "e")]
+    /// Evaluate a codex-lang expression, run a script, read a program from stdin, or start the
+    /// REPL: `codex e '1 + 1'`, `codex e`, `codex e -f file.codex [args…]`
+    #[command(
+        visible_alias = "e",
+        long_about = "Evaluate a codex-lang expression, run a script, read a program from stdin, or \
+start the REPL.\n\n\
+Forms: `codex e '<expr>'`, `codex e -f file.codex [args…]`, `codex e` on a TTY starts the REPL.\n\
+The root forms do the same: `codex -e '<expr>'`, `codex <file>`, `codex -` (stdin).\n\n\
+REPL commands: :help, :type <expr>, :load <file>, :quit (aliases help, exit, quit).\n\
+Startup file: ~/.config/codex/init.codex, else ~/.config/codex/startup.codex; --no-startup\n\
+skips it, CODEX_STARTUP points elsewhere, a broken startup file is a typed error.\n\
+History: CODEX_HISTORY, else <CODEX_HOME | state root>/history.codex.\n\
+Env: CODEX_PATH (script search path), CODEX_STARTUP, CODEX_HISTORY, CODEX_COLOR (auto|always|\n\
+never), CODEX_HOME.\n\
+Exit: 0 ok, 1 the program failed, 2 usage, 130 SIGINT."
+    )]
     Eval {
         /// One expression (or program) to evaluate; omit to read a program from stdin, or start
         /// the eval REPL when stdin and stdout are a TTY
@@ -328,7 +341,7 @@ command run)."
         /// Run a script file instead (`codex e -f file.codex [args…]`)
         #[arg(short = 'f', long = "file", value_name = "FILE")]
         file: Option<String>,
-        /// Script arguments (with `-f`), exposed to the script as `args`
+        /// Script arguments (with `-f`), exposed to the script as `args` and `codex.args`
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
         args: Vec<String>,
         /// Print every value as JSON instead of the CLI's text form
@@ -338,6 +351,18 @@ command run)."
         /// host is read-only and `intent.run` is refused)
         #[arg(long)]
         grant: bool,
+        /// The REPL prompt symbol (`--prompt ''` empties it)
+        #[arg(long, value_name = "STR")]
+        prompt: Option<String>,
+        /// Skip the startup file (`~/.config/codex/init.codex` or `startup.codex`)
+        #[arg(long)]
+        no_startup: bool,
+        /// No banner on the REPL start
+        #[arg(short = 'q', long)]
+        quiet: bool,
+        /// Run in this directory
+        #[arg(long, value_name = "DIR")]
+        workspace: Option<String>,
     },
     /// Run a codex script file: `codex s file.codex [args…]` (same output contract as `codex run`)
     #[command(visible_alias = "s")]

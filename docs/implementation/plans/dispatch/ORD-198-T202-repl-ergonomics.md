@@ -58,4 +58,45 @@ Executor: **development** session (sequential, `main`); persona per `AGENTS.md`.
 
 ## ACK
 
+Executor: development session (sprint 3), 2027-01-01. Goal: the python/julia-shaped ergonomics of
+the `codex` front — the root invocation forms (`-e/--eval`, `<file>`, `-`, `--check`, `--inspect`,
+`-q`, `--prompt`, `--workspace`, `--no-startup`, `--no-color`, `--json`), the environment
+(`CODEX_PATH`, `CODEX_STARTUP`, `CODEX_HISTORY`, `CODEX_COLOR`, `CODEX_HOME`), the startup file
+(`init.codex` over `startup.codex`), the REPL commands (`:help`, `:type`, `:load`, `:quit`),
+history, the exit codes 0/1/2/130, and the help pages. Out of scope: the language
+(`codex-lang` untouched), line editing, a caught SIGINT, a type pass for `--check`, the verb move /
+libexec layout (ORD-200), `data/`, the GPU job.
+
 ## RESULT
+
+Delivered; rows 1–6 pass. One reconciliation recorded in D345 §2: the order's Goal cites 2-R101
+§9.4 ("no `-c`", "no python-style `-i`"), so the canonical spellings are `-e/--eval` and
+`--inspect`; `-c` is rejected (exit 2), and `-i` is accepted only as `--inspect`'s hidden alias so
+`codex -i file` still stays interactive (bare `-i` is a usage error).
+
+1. **Invocation** (`crates/codex-cli/src/repl_cmd.rs`, routed from `main.rs::prepare`): bare `codex`
+   on a TTY → the REPL (a pipe still prints the root help, exit 0); `codex <file> [args…]`; `codex -`;
+   `codex -e/--eval '<expr>'`; `codex --check [file|-e|-]` → 0, or 1 with `E_PARSE` and `at line:col`.
+   Args after `--` (and after the file) bind `codex.args` and `args`. `--inspect` runs the program
+   in the REPL session and keeps that session interactive; `--workspace` chdir's; `--prompt`
+   verbatim (`''` empties); `--no-color`, `--json` (kept), `-q`, `-V`, `-h`.
+2. **Environment**: `CODEX_PATH` (search path for a bare program name and `:load`), `CODEX_STARTUP`,
+   `CODEX_HISTORY`, `CODEX_COLOR` (`auto|always|never`), `CODEX_HOME` (new: the history home) —
+   documented on the root page and on the `eval` surface page.
+3. **Startup**: `~/.config/codex/init.codex` else `startup.codex` — one only, silent, REPL-only;
+   `--no-startup` skips (and ignores `CODEX_STARTUP`); broken/missing → typed error, REPL does not
+   start, exit 1.
+4. **REPL**: `Session` on one persistent `Ctx`; `:help`, `:type <expr>`, `:load <file>`, `:quit`
+   (aliases `help`, `exit`, `quit`); history write-through with consecutive-duplicate collapse, cap
+   1000, read back at the next start; banner (`-q` hides).
+5. **Exit codes**: 0 ok; 1 program/startup/read error; 2 usage; 130 SIGINT (default disposition:
+   dies by SIGINT → `signal 2`, 128+2 in a shell). The error report carries `at line:col`.
+6. **Help**: the root page (USAGE forms, OPTIONS, REPL COMMANDS, SURFACES, DOMAINS, CONFIGURATION
+   with the five new variables) and `codex e --help` (forms, the four new flags, env, startup, exit
+   codes).
+7. **Gates**: `cargo fmt --all -- --check` clean; `cargo clippy --workspace --all-targets -- -D
+   warnings` clean; `cargo test --workspace --no-fail-fast` 1402 passed / 0 failed / 3 ignored
+   (+17: `repl_ergonomics.rs` 14 + `repl_cmd.rs` unit tests 3); `python3 tools/docs/build.py`
+   records 922. D345 written; exit `tests/REPL-ERGONOMICS-EXIT.md`; results
+   `docs/implementation/plans/REPL-ERGONOMICS-RESULTS.md`; NEXT-STEPS § T202. Commit on `main`
+   (not pushed — the researcher pushes).

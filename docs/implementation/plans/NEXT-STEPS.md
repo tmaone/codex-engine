@@ -749,3 +749,28 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - Records: D344; exit `tests/ENGINE-AUTONOMY-EXIT.md`; results `ENGINE-AUTONOMY-RESULTS.md`.
 - **Carried**: socket activation + libexec `codexd` path; the node/models/mounts/index roles in
   `codexd`; the daemon-verb crates + full `tools/guard/cli-deps.sh` — all ORD-200.
+
+## T202 the REPL ergonomics — pythonic root forms, env, startup, commands, history, exit codes (2027-01-01)
+
+- **The root invocation** (`crates/codex-cli/src/repl_cmd.rs`, routed from `main.rs::prepare`):
+  bare `codex` (TTY) → REPL; `codex <file> [args…]`; `codex -`; `codex -e/--eval '<expr>'`;
+  `codex --check [file]` (0 / 1 + `E_PARSE` + `at line:col`); `--inspect` (stays interactive in the
+  same session; `-i` its hidden alias — 2-R101 §9.4 dropped `-c` and Python's `-i`); `-q`,
+  `--no-startup`, `--workspace <dir>`, `--prompt <str>`, `--no-color`, `--json` (kept), `-V`, `-h`.
+  Args after `--` (and after the file) bind `codex.args` and `args` (`run::session_ctx`).
+- **Env**: `CODEX_PATH` (search path for a bare program name and `:load`), `CODEX_STARTUP`,
+  `CODEX_HISTORY`, `CODEX_COLOR` (`auto|always|never` in `help::color_enabled`), `CODEX_HOME`
+  (history home; new). Root page + `codex e --help` document them.
+- **Startup**: `~/.config/codex/init.codex` else `startup.codex` (one only, silent, REPL-only);
+  `--no-startup` skips (and ignores `CODEX_STARTUP`); a broken one is a typed error, exit 1.
+- **REPL** (`Session` on one persistent `Ctx`): `:help`, `:type <expr>`, `:load <file>`, `:quit`
+  (aliases `help`, `exit`, `quit`); history write-through, consecutive duplicates collapsed, cap
+  1000; banner (`-q` hides); prompt from `--prompt` (`''` empties). `codex e` on a TTY is the same
+  loop and takes the four flags.
+- **Exit codes**: 0 ok; 1 program/startup/read error; 2 usage; 130 SIGINT (default disposition —
+  dies by SIGINT, 128+2; no handler).
+- Tests: `crates/codex-cli/tests/repl_ergonomics.rs` (14, pty-driven where the TTY matters) + 3 unit
+  tests in `repl_cmd.rs`; `cli_help.rs` root page re-pinned.
+- Records: D345; exit `tests/REPL-ERGONOMICS-EXIT.md`; results `REPL-ERGONOMICS-RESULTS.md`.
+- **Carried**: line editing (readline), a caught SIGINT that clears the line, a type pass for
+  `--check`; ORD-200's verb move / libexec layout unchanged.

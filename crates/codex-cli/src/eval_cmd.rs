@@ -7,7 +7,6 @@
 //! `CODE: message` line and the loop continues, `:quit` or EOF exits 0.
 
 use std::io::{IsTerminal, Write};
-use std::path::Path;
 use std::process::ExitCode;
 
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
@@ -58,15 +57,27 @@ fn take_json_flag(args: &mut Vec<String>, json: &mut bool) {
     }
 }
 
-/// `codex eval` / `codex e`.
+/// `codex eval` / `codex e` (and the root forms through `repl_cmd`).
 pub(crate) fn run_eval(
     expr: Option<String>,
     file: Option<String>,
     mut args: Vec<String>,
     mut json: bool,
     grant: bool,
+    repl: crate::repl_cmd::ReplOptions,
 ) -> Result<String, CodexError> {
     take_json_flag(&mut args, &mut json);
+    let mut repl = repl;
+    if json {
+        repl.json = true;
+    }
+    if let Some(dir) = &repl.workspace
+        && let Err(error) = std::env::set_current_dir(dir)
+    {
+        return Err(usage(format!(
+            "`--workspace {dir}`: cannot enter the directory: {error}"
+        )));
+    }
     if let Some(file) = file {
         // `codex e -f file.codex [args…]`: the first positional slot may hold the first arg
         let mut all: Vec<String> = Vec::with_capacity(args.len() + 1);
@@ -77,50 +88,16 @@ pub(crate) fn run_eval(
         return run::run_script_grant(&file, &all, json, false, grant);
     }
     if let Some(expr) = expr {
-        return run::evaluate_source_grant(&expr, &[], json, false, grant);
+        return run::evaluate_source_grant(&expr, &args, json, false, grant);
     }
     if std::io::stdin().is_terminal() && std::io::stdout().is_terminal() {
-        return Ok(repl_loop(json));
+        return crate::repl_cmd::run_repl(&repl, &args);
     }
     // stdin is not a TTY (or stdout is not): read the program from stdin and evaluate it once
     let mut source = String::new();
     std::io::Read::read_to_string(&mut std::io::stdin(), &mut source)
         .map_err(|error| usage(format!("cannot read the program from stdin: {error}")))?;
-    run::evaluate_source_grant(&source, &[], json, false, grant)
-}
-
-/// The eval REPL: a plain stdio loop. Reads `stdin`, writes the prompt and values to `stdout`.
-pub(crate) fn repl_loop(json: bool) -> String {
-    let stdin = std::io::stdin();
-    let mut stdout = std::io::stdout();
-    loop {
-        let _ = write!(stdout, "codex> ");
-        let _ = stdout.flush();
-        let mut line = String::new();
-        match stdin.read_line(&mut line) {
-            Ok(0) => break, // EOF (Ctrl-D): exit 0
-            Ok(_) => {}
-            Err(_) => break,
-        }
-        let trimmed = line.trim();
-        if trimmed.is_empty() {
-            continue;
-        }
-        if trimmed == ":quit" {
-            break;
-        }
-        match run::evaluate_source(trimmed, &[], json, false) {
-            Ok(output) => {
-                let _ = write!(stdout, "{output}");
-                let _ = stdout.flush();
-            }
-            Err(error) => {
-                let rendered = crate::render_cli_error(&error);
-                let _ = std::io::stderr().write_all(rendered.as_bytes());
-            }
-        }
-    }
-    String::new()
+    run::evaluate_source_grant(&source, &args, json, false, grant)
 }
 
 /// `codex script` / `codex s` (and the hidden `codex run`).
@@ -134,27 +111,13 @@ pub(crate) fn run_script_cmd(
     run::run_script(script, &args, json, false)
 }
 
-/// Path-as-command: a first positional that names a file (and is not a known command) runs it.
-/// A `.codex` file or any file whose first line is a `#!…` shebang runs with script semantics
-/// (shebang stripped, `args` bound); an extensionless file without a shebang is evaluated as a
-/// program, non-interactively (the "fed into the eval loop" path).
-pub(crate) fn run_path_command(path: &str, rest: &[String]) -> Result<String, CodexError> {
-    let file = Path::new(path);
-    if !file.is_file() {
-        return Err(usage(format!("`{path}` is not a file")));
-    }
-    let source = std::fs::read_to_string(file)
-        .map_err(|error| usage(format!("cannot read `{path}`: {error}")))?;
-    let shebang = source.starts_with("#!");
-    if shebang || path.ends_with(".codex") {
-        run::run_script(path, rest, false, false)
-    } else {
-        run::evaluate_source(&source, &[], false, false)
-    }
+/// The bare `codex` default mode (`cli.mode`): repl (a TTY) | tui | help.
+pub(crate) fn bare_default() -> ExitCode {
+    bare_default_with(&crate::repl_cmd::ReplOptions::default())
 }
 
-/// The bare `codex` default mode.
-pub(crate) fn bare_default() -> ExitCode {
+/// As [`bare_default`], with the REPL options the root invocation parsed.
+pub(crate) fn bare_default_with(opts: &crate::repl_cmd::ReplOptions) -> ExitCode {
     match current_cli_mode() {
         "help" => {
             print!("{}", root_help());
@@ -163,9 +126,17 @@ pub(crate) fn bare_default() -> ExitCode {
         "tui" => tui_default(),
         _ => {
             if std::io::stdout().is_terminal() && std::io::stdin().is_terminal() {
-                let leftover = repl_loop(false);
-                let _ = write!(std::io::stdout(), "{leftover}");
-                ExitCode::SUCCESS
+                match crate::repl_cmd::run_repl(opts, &[]) {
+                    Ok(leftover) => {
+                        let _ = write!(std::io::stdout(), "{leftover}");
+                        ExitCode::SUCCESS
+                    }
+                    Err(error) => {
+                        let rendered = crate::render_cli_error(&error);
+                        let _ = std::io::stderr().write_all(rendered.as_bytes());
+                        ExitCode::from(1)
+                    }
+                }
             } else {
                 // never block a pipe or CI: the root help on stdout, exit 0
                 print!("{}", root_help());

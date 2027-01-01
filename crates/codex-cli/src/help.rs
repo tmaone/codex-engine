@@ -2525,8 +2525,33 @@ pub(crate) const SHARED_FLAGS: &[SharedFlag] = &[
     },
 ];
 
-/// The root page's CONFIGURATION block (the design's lines).
+/// The root page's CONFIGURATION block (the design's lines; T202 adds the REPL environment).
 const ROOT_CONFIG: &[(&str, &str, &str)] = &[
+    (
+        "CODEX_PATH",
+        "<dirs>",
+        "the script search path (`:`-separated)",
+    ),
+    (
+        "CODEX_STARTUP",
+        "<file>",
+        "the startup file (else init.codex, startup.codex)",
+    ),
+    (
+        "CODEX_HISTORY",
+        "<file>",
+        "the REPL history file (else <home>/history.codex)",
+    ),
+    (
+        "CODEX_COLOR",
+        "auto|always|never",
+        "colour for the help and errors",
+    ),
+    (
+        "CODEX_HOME",
+        "<dir>",
+        "the codex home: where the history file lands",
+    ),
     (
         "CODEX_CLI_MODE",
         "repl | tui | help",
@@ -2539,6 +2564,58 @@ const ROOT_CONFIG: &[(&str, &str, &str)] = &[
         "no colour (also off when stdout is not a TTY)",
     ),
 ];
+
+/// The root page's OPTIONS block: the pythonic root invocation (2-R101 §9.4).
+const ROOT_OPTIONS: &[(&str, &str)] = &[
+    ("-e, --eval <expr>", "evaluate one expression"),
+    ("-q, --quiet", "no banner"),
+    (
+        "--inspect",
+        "stay interactive after a file or -e (alias -i)",
+    ),
+    ("--check [file]", "parse only; exit 1 on a syntax error"),
+    (
+        "--no-startup",
+        "skip the startup file (init.codex / startup.codex)",
+    ),
+    ("--workspace <dir>", "run in <dir>"),
+    (
+        "--prompt <str>",
+        "the prompt symbol (`--prompt ''` empties it)",
+    ),
+    ("--no-color", "no colour (also CODEX_COLOR=never, NO_COLOR)"),
+    ("--json", "print values as JSON"),
+    ("-V, --version", "print the version"),
+    ("-h, --help", "this page"),
+];
+
+/// The REPL commands (`:help` and the REPL block of the eval surface page).
+pub(crate) const REPL_COMMANDS: &[(&str, &str)] = &[
+    (":help", "the commands, the flags and the environment"),
+    (
+        ":type <expr>",
+        "the type of an expression, without printing it",
+    ),
+    (
+        ":load <file>",
+        "evaluate a file in this session (CODEX_PATH searched)",
+    ),
+    (":quit", "leave (also `quit`, `exit`)"),
+];
+
+/// The `:help` page of the REPL and the REPL block of the eval surface page.
+pub(crate) fn repl_help() -> String {
+    let mut out = String::from("REPL commands\n");
+    for (name, desc) in REPL_COMMANDS {
+        out.push_str(&format!("  {:<18}{}\n", name, desc));
+    }
+    out.push_str(
+        "\n  Startup: ~/.config/codex/init.codex, else ~/.config/codex/startup.codex\n\
+         \n  Env: CODEX_PATH, CODEX_STARTUP, CODEX_HISTORY, CODEX_COLOR, CODEX_HOME\n\
+         \n  Flags: codex --help  ·  exit: :quit or Ctrl-D\n",
+    );
+    out
+}
 
 // The colour palette.
 const ACCENT_TRUECOLOR: &str = "\x1b[38;2;179;166;255m";
@@ -2554,6 +2631,16 @@ pub(crate) fn color_enabled(mode: ColorMode) -> bool {
         ColorMode::Always => true,
         ColorMode::Never => false,
         ColorMode::Auto => {
+            // CODEX_COLOR (auto|always|never) is the environment spelling of --color (T202)
+            match std::env::var("CODEX_COLOR")
+                .ok()
+                .map(|value| value.trim().to_ascii_lowercase())
+                .as_deref()
+            {
+                Some("always" | "1" | "true" | "yes") => return true,
+                Some("never" | "0" | "false" | "no") => return false,
+                _ => {}
+            }
             std::env::var_os("NO_COLOR").is_none() && std::io::stdout().is_terminal()
         }
     }
@@ -2693,9 +2780,39 @@ pub(crate) fn render_root(on: bool) -> String {
     out.push_str("\n\n");
     out.push_str(&paint(on, GRAY, "USAGE"));
     out.push('\n');
-    out.push_str("  codex                       the eval REPL\n");
+    out.push_str("  codex                       the eval REPL (a TTY); the root help on a pipe\n");
+    out.push_str(
+        "  codex <file> [args…]        run a program file (`-- args…` land in codex.args)\n",
+    );
+    out.push_str("  codex -e <expr>             evaluate one expression\n");
+    out.push_str("  codex -                     read the program from stdin\n");
+    out.push_str("  codex --check [file]        parse only; exit 1 on a syntax error\n");
     out.push_str("  codex <domain> <verb> …     a domain and one of its verbs\n");
     out.push_str("  codex help [<domain> | all]\n\n");
+
+    // OPTIONS
+    out.push_str(&paint(on, GRAY, "OPTIONS"));
+    out.push('\n');
+    for (flag, desc) in ROOT_OPTIONS {
+        let padded = pad(flag, 24);
+        out.push_str("  ");
+        out.push_str(&paint(on, accent(true), &padded));
+        out.push_str(&paint(on, GRAY, desc));
+        out.push('\n');
+    }
+    out.push('\n');
+
+    // REPL COMMANDS
+    out.push_str(&paint(on, GRAY, "REPL COMMANDS"));
+    out.push_str("                           the REPL's own lines\n");
+    for (name, desc) in REPL_COMMANDS {
+        let padded = pad(name, 26);
+        out.push_str("  ");
+        out.push_str(&paint(on, accent(true), &padded));
+        out.push_str(&paint(on, GRAY, desc));
+        out.push('\n');
+    }
+    out.push('\n');
 
     // SURFACES
     out.push_str(&paint(on, GRAY, "SURFACES"));

@@ -35,7 +35,7 @@ pub(crate) const STDOUT_CAP: usize = 8 * 1024 * 1024;
 /// Stderr cap (bytes): 8 MiB, keeping the tail for the non-zero-exit message.
 pub(crate) const STDERR_CAP: usize = 8 * 1024 * 1024;
 
-type Plans = Rc<RefCell<Vec<String>>>;
+pub(crate) type Plans = Rc<RefCell<Vec<String>>>;
 
 struct CliHost {
     dry_run: bool,
@@ -708,20 +708,17 @@ pub(crate) fn evaluate_source(
     evaluate_source_grant(source, args, json, dry_run, false)
 }
 
-/// As [`evaluate_source`], with the write grant: `grant` lets `intent.run` execute through the
-/// gate (the eval `--grant` flag, T184); without it the host is read-only for intent runs.
-pub(crate) fn evaluate_source_grant(
-    source: &str,
+/// Build the evaluator context the CLI host runs in: the host, the `env` bindings (`env.<NAME>`,
+/// the bare `ALL_CAPS` flat form, `PATH` as a list), and the script arguments — `args` and, as
+/// `codex.args`, the same list (T202: "args after `--` land in `codex.args`").
+pub(crate) fn session_ctx(
     args: &[String],
-    json: bool,
     dry_run: bool,
     grant: bool,
-) -> Result<String, CodexError> {
-    let program = parse(source)?;
-    let plans: Plans = Rc::new(RefCell::new(Vec::new()));
+    plans: &Plans,
+) -> Result<Ctx, CodexError> {
     let mut ctx = Ctx::new();
-    ctx.set_source(source);
-    ctx.set_host(Box::new(CliHost::new(dry_run, grant, Rc::clone(&plans))));
+    ctx.set_host(Box::new(CliHost::new(dry_run, grant, Rc::clone(plans))));
     // T174: the language's env read — the bare ALL_CAPS literal (`HOME`, SR-06) resolves through
     // the flat `env.<NAME>` binding, and `env.NAME` reads the same value through the `env` map.
     // `PATH` is the list split on `:` (§10), everything else is a Str.
@@ -745,30 +742,71 @@ pub(crate) fn evaluate_source_grant(
     if let Err(error) = ctx.set_script_args(args) {
         return Err(eval_error_to_codex(error));
     }
-    let outcome = evaluate_program(&program, &mut ctx);
+    let listed = EvalValue::List(args.iter().map(|arg| EvalValue::Str(arg.clone())).collect());
+    ctx.bind("codex.args", listed.clone());
+    // the `codex` map: `codex.args` is the script arguments (`codex.args[0]`, `codex.args == args`)
+    let mut codex_map = codex_lang::EvalMap::new();
+    codex_map.insert("args", listed);
+    ctx.bind("codex", EvalValue::Map(codex_map));
+    Ok(ctx)
+}
+
+/// Evaluate one source string in `ctx` and return its value (no output).
+pub(crate) fn eval_value_on(ctx: &mut Ctx, source: &str) -> Result<EvalValue, CodexError> {
+    ctx.set_source(source);
+    let program = parse(source)?;
+    let outcome = evaluate_program(&program, ctx);
     if let Some(error) = outcome.error {
-        for line in plans.borrow().iter() {
-            println!("{line}");
-        }
         return Err(eval_error_to_codex(error));
     }
     if let EvalValue::Error(error) = outcome.value {
-        for line in plans.borrow().iter() {
-            println!("{line}");
-        }
         return Err(eval_error_to_codex(error));
     }
+    Ok(outcome.value)
+}
+
+/// Evaluate one source string in `ctx` (a fresh or a long-lived REPL session context) and return
+/// the stdout text: plan lines, then the value in text or `--json` form.
+pub(crate) fn eval_on(
+    ctx: &mut Ctx,
+    source: &str,
+    json: bool,
+    plans: &Plans,
+) -> Result<String, CodexError> {
+    let value = eval_value_on(ctx, source)?;
     let mut output = String::new();
     for line in plans.borrow().iter() {
         output.push_str(line);
         output.push('\n');
     }
     if json {
-        output.push_str(&render_json(&outcome.value));
+        output.push_str(&render_json(&value));
     } else {
-        output.push_str(&render_text(&outcome.value));
+        output.push_str(&render_text(&value));
     }
     Ok(output)
+}
+
+/// As [`evaluate_source`], with the write grant: `grant` lets `intent.run` execute through the
+/// gate (the eval `--grant` flag, T184); without it the host is read-only for intent runs.
+pub(crate) fn evaluate_source_grant(
+    source: &str,
+    args: &[String],
+    json: bool,
+    dry_run: bool,
+    grant: bool,
+) -> Result<String, CodexError> {
+    let plans: Plans = Rc::new(RefCell::new(Vec::new()));
+    let mut ctx = session_ctx(args, dry_run, grant, &plans)?;
+    match eval_on(&mut ctx, source, json, &plans) {
+        Ok(output) => Ok(output),
+        Err(error) => {
+            for line in plans.borrow().iter() {
+                println!("{line}");
+            }
+            Err(error)
+        }
+    }
 }
 
 #[cfg(test)]

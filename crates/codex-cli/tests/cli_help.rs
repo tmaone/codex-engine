@@ -7,9 +7,32 @@ use std::process::Command;
 const ROOT_PAGE: &str = r##"Codex Engine — the addressable machine graph
 
 USAGE
-  codex                       the eval REPL
+  codex                       the eval REPL (a TTY); the root help on a pipe
+  codex <file> [args…]        run a program file (`-- args…` land in codex.args)
+  codex -e <expr>             evaluate one expression
+  codex -                     read the program from stdin
+  codex --check [file]        parse only; exit 1 on a syntax error
   codex <domain> <verb> …     a domain and one of its verbs
   codex help [<domain> | all]
+
+OPTIONS
+  -e, --eval <expr>         evaluate one expression
+  -q, --quiet               no banner
+  --inspect                 stay interactive after a file or -e (alias -i)
+  --check [file]            parse only; exit 1 on a syntax error
+  --no-startup              skip the startup file (init.codex / startup.codex)
+  --workspace <dir>         run in <dir>
+  --prompt <str>            the prompt symbol (`--prompt ''` empties it)
+  --no-color                no colour (also CODEX_COLOR=never, NO_COLOR)
+  --json                    print values as JSON
+  -V, --version             print the version
+  -h, --help                this page
+
+REPL COMMANDS                           the REPL's own lines
+  :help                       the commands, the flags and the environment
+  :type <expr>                the type of an expression, without printing it
+  :load <file>                evaluate a file in this session (CODEX_PATH searched)
+  :quit                       leave (also `quit`, `exit`)
 
 SURFACES                                what you come here for
   i, tui [options]            the terminal workspace: panes, bars, find
@@ -40,6 +63,11 @@ DOMAINS                                 what the system knows and does
              the model domain: roster, enlistment, bindings, tuner, serving
 
 CONFIGURATION                           set here, or in the config / the environment
+  CODEX_PATH        <dirs>              the script search path (`:`-separated)
+  CODEX_STARTUP     <file>              the startup file (else init.codex, startup.codex)
+  CODEX_HISTORY     <file>              the REPL history file (else <home>/history.codex)
+  CODEX_COLOR       auto|always|never   colour for the help and errors
+  CODEX_HOME        <dir>               the codex home: where the history file lands
   CODEX_CLI_MODE    repl | tui | help   the default for a bare `codex` (config: cli.mode)
   CODEX_STATE_DIR   <path>              the state root (flag: --root)
   NO_COLOR          anything            no colour (also off when stdout is not a TTY)
@@ -116,9 +144,21 @@ fn root_help_prints_the_designed_root_page() {
         "SURFACES",
         "DOMAINS",
         "CONFIGURATION",
+        "OPTIONS",
+        "REPL COMMANDS",
         "the eval REPL",
         "codex help <domain>",
         "codex help all",
+        // T202: the root page documents the flags and the REPL environment
+        "-e, --eval <expr>",
+        "--no-startup",
+        "--check [file]",
+        "CODEX_PATH",
+        "CODEX_STARTUP",
+        "CODEX_HISTORY",
+        "CODEX_HOME",
+        ":type <expr>",
+        ":load <file>",
     ] {
         assert!(out.contains(needle), "{needle} missing");
     }

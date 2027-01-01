@@ -46,6 +46,7 @@ mod net_cmd;
 mod pkg_cmd;
 mod provider_cmd;
 mod recall_cmd;
+mod repl_cmd;
 mod run;
 mod secret_cmd;
 mod segment;
@@ -291,10 +292,16 @@ fn prepare(raw: Vec<String>) -> Prep {
     if !first.starts_with('-')
         && !first.is_empty()
         && !is_known_command(first)
-        && std::path::Path::new(first).is_file()
+        && (std::path::Path::new(first).is_file() || repl_cmd::resolve_program(first).is_some())
     {
-        let rest = raw[1..].to_vec();
-        return Prep::Done(finish(eval_cmd::run_path_command(first, &rest)));
+        // `codex <file> [args…]` — the root invocation (T202): `--inspect`, `-- args…`, `--check`,
+        // and a bare name found on the `CODEX_PATH` search path
+        return Prep::Done(repl_cmd::run_root(&raw));
+    }
+    if first == "-" || (first.starts_with('-') && first.len() > 1) {
+        // the pythonic root invocation (T202): `-e`, `-`, `--check`, `-q`, `--prompt`,
+        // `--workspace`, `--no-startup`, `--no-color`, `--inspect`, `--json`, `-V`, `-h`
+        return Prep::Done(repl_cmd::run_root(&raw));
     }
     let mut argv = vec!["codex".to_string()];
     argv.extend(raw);
@@ -315,7 +322,24 @@ fn main() -> ExitCode {
             args,
             json,
             grant,
-        } => eval_cmd::run_eval(expr, file, args, json, grant),
+            prompt,
+            no_startup,
+            quiet,
+            workspace,
+        } => eval_cmd::run_eval(
+            expr,
+            file,
+            args,
+            json,
+            grant,
+            repl_cmd::ReplOptions {
+                prompt,
+                no_startup,
+                quiet,
+                json,
+                workspace,
+            },
+        ),
         Command::Script { script, args, json } => eval_cmd::run_script_cmd(&script, &args, json),
         Command::Get { cell, json, pretty } => {
             // the pretty text chain stays on the env renderer; `--json` reads the graph's
@@ -516,7 +540,7 @@ fn main() -> ExitCode {
 }
 
 /// Print a command's output on stdout (exit 0) or its rendered error on stderr (exit 1).
-fn finish(result: Result<String, codex_proto::CodexError>) -> ExitCode {
+pub(crate) fn finish(result: Result<String, codex_proto::CodexError>) -> ExitCode {
     match result {
         Ok(output) => {
             let mut stdout = std::io::stdout().lock();
@@ -538,7 +562,7 @@ fn finish(result: Result<String, codex_proto::CodexError>) -> ExitCode {
 /// unbound identifier that names the session context (`ctx`) or a bound session/user alias
 /// reports the spec's `E_UNBOUND_IDENT` wire code at the CLI boundary while `codex-lang`
 /// remains unchanged. Plain unbound identifiers keep `E_NOT_FOUND` (the prior run tests).
-fn render_cli_error(error: &codex_proto::CodexError) -> String {
+pub(crate) fn render_cli_error(error: &codex_proto::CodexError) -> String {
     let rendered = codex_client::display::render_error(error);
     let payload = error.to_payload();
     for custom in [
