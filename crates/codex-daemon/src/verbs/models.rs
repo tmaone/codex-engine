@@ -3,7 +3,9 @@
 //! (the derived profile with its version and audit) and why (rule → value → reason per knob).
 
 use crate::verbs::models_config::set_models_dir;
+use codex_client::cli::ProfilesCommand;
 use codex_models::domain::{self, ModelError};
+use codex_models::tune;
 use codex_proto::{CodexError, ErrorCode, ErrorPayload};
 use serde_json::{Value as JsonValue, json};
 
@@ -110,6 +112,409 @@ pub(crate) fn run_models_with_code(
 
 /// `codex models paths`: the resolved roots (weights, the embedder inside it, state), which one
 /// came from where and whether each exists (T206).
+/// `codex models tune <id>` without a GGUF: the derived profile (the original behaviour).
+fn tune_derived(id: &str, json: bool) -> Result<String, CodexError> {
+    let (tuning, changed, previous) = domain::tune(id).map_err(coded)?;
+    if json {
+        return print_json(&serde_json::to_value(&tuning).unwrap_or(JsonValue::Null));
+    }
+    Ok(format!(
+        "models.tuning.{id}: variant {} ctx {} threads {} batch {}/{} gpu_layers {}{} engram {} rss {} MB (budget {} MB, within={}) source {} version {}{}\n",
+        tuning.variant,
+        tuning.ctx,
+        tuning.n_threads,
+        tuning.n_batch,
+        tuning.n_ubatch,
+        tuning.n_gpu_layers,
+        tuning
+            .n_cpu_moe
+            .map(|v| format!(" cpu_moe {v}"))
+            .unwrap_or_default(),
+        tuning.engram,
+        tuning.estimated_rss_mb,
+        tuning.tier_budget_mb,
+        tuning.within_budget,
+        tuning.source,
+        tuning.tuning_version,
+        if changed {
+            format!(
+                " (changed{}; audited)",
+                previous.map(|p| format!(" from {p}")).unwrap_or_default()
+            )
+        } else {
+            " (unchanged)".to_string()
+        }
+    ))
+}
+
+fn unix_now() -> String {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs().to_string())
+        .unwrap_or_else(|_| "0".to_string())
+}
+
+/// The general tuner (ORD-209 / T213): host facts, the GGUF header, the engine probe, feasibility
+/// first, the measurement (when an engine is named), the Pareto set, the cached profile.
+#[allow(clippy::too_many_arguments)]
+fn tune_general(
+    id: &str,
+    model_file: &str,
+    engine_bin: Option<&str>,
+    quick: bool,
+    full: bool,
+    apply: bool,
+    bench: bool,
+    json: bool,
+) -> Result<String, CodexError> {
+    let _ = full;
+    let mode = if quick {
+        tune::Mode::Quick
+    } else {
+        tune::Mode::Full
+    };
+    let host = domain::host_facts();
+    let fingerprint = tune::host_fingerprint(&host);
+    let model = tune::gguf_facts(std::path::Path::new(model_file)).map_err(coded)?;
+    let engine = match engine_bin {
+        Some(binary) => tune::probe_engine(binary),
+        None => tune::EngineFacts {
+            binary: String::new(),
+            version: "none".to_string(),
+            flags: Vec::new(),
+            valued: Vec::new(),
+        },
+    };
+    let key = tune::Profile::cache_key(&fingerprint, &model.hash, &engine.version);
+    if let Some(cached) = tune::load_profiles()
+        .into_iter()
+        .find(|cached| cached.key == key)
+        .filter(|cached| cached.measured || engine.binary.is_empty())
+    {
+        // the profile is cached by (host fingerprint, model hash, engine version): a second run
+        // reuses it and does not measure again
+        let mut applied = false;
+        if apply {
+            tune::apply_profile(id, &cached).map_err(coded)?;
+            applied = true;
+        }
+        return render_profile(&cached, json, applied, true, None);
+    }
+    let protocol = tune::Protocol::for_mode(mode);
+    let (measurements, outcomes, measured) = if !engine.binary.is_empty() {
+        let (measurements, outcomes) =
+            tune::measure(&host, &model, &engine, mode, protocol, |knobs| {
+                if bench {
+                    tune::run_bench(&engine.binary, std::path::Path::new(model_file), knobs)
+                } else {
+                    tune::run_engine(
+                        &engine.binary,
+                        std::path::Path::new(model_file),
+                        &engine,
+                        knobs,
+                    )
+                }
+            });
+        let survived = measurements.iter().any(|m| m.survived);
+        (measurements, outcomes, survived)
+    } else {
+        // no engine: feasibility only — a candidate that cannot load is a recorded outcome with
+        // its fallback, the defaults point (or its first fitting fallback) is the profile
+        let base = tune::Knobs::defaults(&host, &model);
+        let mut outcomes = Vec::new();
+        if let Err(reason) = tune::feasible(&model, &host, &base) {
+            let fallback = tune::fallbacks_for(&model, &host, &engine, &base)
+                .into_iter()
+                .next()
+                .map(|(why, knobs)| format!("{why}: {}", knobs.label()));
+            outcomes.push(tune::Outcome {
+                knobs: base.label(),
+                outcome: "infeasible".to_string(),
+                reason,
+                fallback,
+            });
+        }
+        (Vec::new(), outcomes, false)
+    };
+    let (fastest, balanced, max_context, frontier) = match tune::pareto(&measurements) {
+        Some(set) => (
+            set.fastest_usable.knobs,
+            set.balanced.knobs,
+            set.max_context.knobs,
+            set.frontier,
+        ),
+        None => {
+            let base = tune::Knobs::defaults(&host, &model);
+            let point = if tune::feasible(&model, &host, &base).is_ok() {
+                base
+            } else {
+                tune::fallbacks_for(&model, &host, &engine, &base)
+                    .into_iter()
+                    .find(|(_, knobs)| tune::feasible(&model, &host, knobs).is_ok())
+                    .map(|(_, knobs)| knobs)
+                    .unwrap_or(base)
+            };
+            (point.clone(), point.clone(), point, Vec::new())
+        }
+    };
+    let fallbacks: Vec<tune::Fallback> = tune::fallbacks_for(&model, &host, &engine, &fastest)
+        .into_iter()
+        .map(|(reason, knobs)| tune::Fallback {
+            knob: reason.split(':').next().unwrap_or("knob").to_string(),
+            from: fastest.label(),
+            to: knobs.label(),
+            reason,
+        })
+        .collect();
+    let profile = tune::Profile {
+        key: tune::Profile::cache_key(&fingerprint, &model.hash, &engine.version),
+        host_fingerprint: fingerprint,
+        model_hash: model.hash.clone(),
+        model_id: id.to_string(),
+        engine_version: engine.version.clone(),
+        engine_binary: engine.binary.clone(),
+        host: host.clone(),
+        model: model.clone(),
+        measured,
+        mode: mode.name().to_string(),
+        protocol,
+        fastest_usable: fastest,
+        balanced,
+        max_context,
+        frontier,
+        fallbacks,
+        failsafes: tune::failsafes(&model, &engine),
+        outcomes,
+        created: unix_now(),
+    };
+    let path = tune::save_profile(&profile).map_err(coded)?;
+    let mut applied = false;
+    if apply {
+        tune::apply_profile(id, &profile).map_err(coded)?;
+        applied = true;
+    }
+    render_profile(&profile, json, applied, false, Some(&path))
+}
+
+/// Print a profile: JSON (with `applied`, `reused`, `file`) or the text report.
+fn render_profile(
+    profile: &tune::Profile,
+    json: bool,
+    applied: bool,
+    reused: bool,
+    path: Option<&std::path::Path>,
+) -> Result<String, CodexError> {
+    if json {
+        let mut value = tune::profile_json(profile);
+        if let Some(object) = value.as_object_mut() {
+            object.insert("applied".to_string(), JsonValue::Bool(applied));
+            object.insert("reused".to_string(), JsonValue::Bool(reused));
+            if let Some(path) = path {
+                object.insert(
+                    "file".to_string(),
+                    JsonValue::String(path.display().to_string()),
+                );
+            }
+        }
+        return print_json(&value);
+    }
+    let mut out = format!(
+        "profile {} ({})\nmodel {} · {} · {} layers · {} KV heads · {} · {} MB\nengine {}{}\nmeasured {} (mode {}, warmup {}, reps {})\n",
+        profile.key,
+        path.map(|path| path.display().to_string())
+            .unwrap_or_else(|| "cached".to_string()),
+        profile.model_id,
+        profile.model.arch,
+        profile.model.layers,
+        profile.model.head_count_kv,
+        profile.model.quant,
+        profile.model.size_bytes / (1024 * 1024),
+        profile.engine_version,
+        if profile.engine_binary.is_empty() {
+            String::new()
+        } else {
+            format!(" ({})", profile.engine_binary)
+        },
+        profile.measured,
+        profile.mode,
+        profile.protocol.warmup,
+        profile.protocol.reps,
+    );
+    out.push_str(&format!(
+        "host {} · {} cores · {} MB ram{} · budget {} MB\n",
+        profile.host.cpu_model,
+        profile.host.cores,
+        profile.host.ram_total_mb,
+        if profile.host.unified {
+            " (unified)"
+        } else {
+            ""
+        },
+        tune::memory_budget_mb(&profile.host),
+    ));
+    out.push_str(&format!(
+        "fastest-usable  {}{}\nbalanced        {}{}\nmax-context     {}{}\n",
+        profile.fastest_usable.label(),
+        point_suffix(&profile.frontier, &profile.fastest_usable),
+        profile.balanced.label(),
+        point_suffix(&profile.frontier, &profile.balanced),
+        profile.max_context.label(),
+        point_suffix(&profile.frontier, &profile.max_context),
+    ));
+    out.push_str(&format!(
+        "frontier {} points · fallbacks {} · failsafes {} · outcomes {}\ncached {}{} · applied {}\n",
+        profile.frontier.len(),
+        profile.fallbacks.len(),
+        profile.failsafes.len(),
+        profile.outcomes.len(),
+        path.map(|path| path.display().to_string())
+            .unwrap_or_else(|| "cached".to_string()),
+        if reused { " (reused, not re-measured)" } else { "" },
+        applied,
+    ));
+    Ok(out)
+}
+
+/// The point suffix of a Pareto knob set when it is on the frontier: its measured speed.
+fn point_suffix(frontier: &[tune::Point], knobs: &tune::Knobs) -> String {
+    frontier
+        .iter()
+        .find(|point| &point.knobs == knobs)
+        .map(|point| {
+            format!(
+                " · {:.1} tok/s (spread {:.2})",
+                point.mean_tok_s, point.spread
+            )
+        })
+        .unwrap_or_default()
+}
+
+fn profiles_list(json: bool) -> Result<String, CodexError> {
+    let profiles = tune::load_profiles();
+    if json {
+        let items: Vec<JsonValue> = profiles
+            .iter()
+            .map(|profile| {
+                json!({
+                    "key": profile.key,
+                    "model": profile.model_id,
+                    "measured": profile.measured,
+                    "mode": profile.mode,
+                    "fastest_usable": profile.fastest_usable,
+                    "created": profile.created,
+                })
+            })
+            .collect();
+        return print_json(&json!({"count": items.len(), "profiles": items}));
+    }
+    if profiles.is_empty() {
+        return Ok("no tuning profiles cached\n".to_string());
+    }
+    let mut out = String::from("KEY  MODEL  MEASURED  FASTEST\n");
+    for profile in &profiles {
+        out.push_str(&format!(
+            "{}  {}  {}  {}\n",
+            profile.key,
+            profile.model_id,
+            profile.measured,
+            profile.fastest_usable.label()
+        ));
+    }
+    Ok(out)
+}
+
+fn profiles_show(key: &str, json: bool) -> Result<String, CodexError> {
+    let profiles = tune::load_profiles();
+    let Some(profile) = profiles
+        .iter()
+        .find(|profile| profile.key == key)
+        .or_else(|| profiles.iter().find(|profile| profile.key.starts_with(key)))
+    else {
+        return Err(coded(ModelError::unavailable(format!(
+            "no tuning profile `{key}` (hint: codex models profiles list)"
+        ))));
+    };
+    if json {
+        return print_json(&tune::profile_json(profile));
+    }
+    let mut out = format!(
+        "profile {}\nmodel {} ({}, {}, {} layers, {} KV heads, {} MB)\nengine {} ({})\nmeasured {} (mode {}, warmup {}, reps {})\nhost {} · {} cores · {} MB{}\n",
+        profile.key,
+        profile.model_id,
+        profile.model.arch,
+        profile.model.quant,
+        profile.model.layers,
+        profile.model.head_count_kv,
+        profile.model.size_bytes / (1024 * 1024),
+        profile.engine_version,
+        if profile.engine_binary.is_empty() {
+            "none"
+        } else {
+            profile.engine_binary.as_str()
+        },
+        profile.measured,
+        profile.mode,
+        profile.protocol.warmup,
+        profile.protocol.reps,
+        profile.host.cpu_model,
+        profile.host.cores,
+        profile.host.ram_total_mb,
+        if profile.host.unified {
+            " (unified)"
+        } else {
+            ""
+        },
+    );
+    out.push_str(&format!(
+        "fastest-usable  {}{}\nbalanced        {}{}\nmax-context     {}{}\n",
+        profile.fastest_usable.label(),
+        point_suffix(&profile.frontier, &profile.fastest_usable),
+        profile.balanced.label(),
+        point_suffix(&profile.frontier, &profile.balanced),
+        profile.max_context.label(),
+        point_suffix(&profile.frontier, &profile.max_context),
+    ));
+    out.push_str(&format!("frontier ({} points)\n", profile.frontier.len()));
+    for point in &profile.frontier {
+        out.push_str(&format!(
+            "  ctx {} · {:.1} tok/s (spread {:.2}) · {} MB · {}\n",
+            point.ctx,
+            point.mean_tok_s,
+            point.spread,
+            point.estimate_mb,
+            point.knobs.label()
+        ));
+    }
+    out.push_str("fallbacks\n");
+    for fallback in &profile.fallbacks {
+        out.push_str(&format!(
+            "  {} → {} ({})\n",
+            fallback.knob, fallback.to, fallback.reason
+        ));
+    }
+    out.push_str("failsafes\n");
+    for (index, step) in profile.failsafes.iter().enumerate() {
+        out.push_str(&format!("  {}. {}\n", index + 1, step));
+    }
+    if !profile.outcomes.is_empty() {
+        out.push_str("outcomes (recorded, not failures)\n");
+        for outcome in &profile.outcomes {
+            out.push_str(&format!(
+                "  {} — {}: {}{}\n",
+                outcome.knobs,
+                outcome.outcome,
+                outcome.reason,
+                outcome
+                    .fallback
+                    .as_deref()
+                    .map(|fallback| format!(" (fallback: {fallback})"))
+                    .unwrap_or_default()
+            ));
+        }
+    }
+    Ok(out)
+}
+
 fn run_paths(json: bool) -> Result<String, CodexError> {
     let root = codex_models::root::resolve_root_env();
     let subdir = root.root.join(codex_models::MODEL_SUBDIR);
@@ -741,44 +1146,45 @@ pub(crate) fn run_models(cmd: codex_client::cli::ModelsCommand) -> Result<String
             }
             Ok(out)
         }
-        ModelsCommand::Tune { id, measure, json } => {
-            if measure {
-                return Err(coded(ModelError::validation(
-                    "`--measure` benchmarks are M3.5 part 2 (GPU-bound); this order computes the derived profile only",
-                )));
-            }
-            let (tuning, changed, previous) = domain::tune(&id).map_err(coded)?;
-            if json {
-                return print_json(&serde_json::to_value(&tuning).unwrap_or(JsonValue::Null));
-            }
-            Ok(format!(
-                "models.tuning.{id}: variant {} ctx {} threads {} batch {}/{} gpu_layers {}{} engram {} rss {} MB (budget {} MB, within={}) source {} version {}{}\n",
-                tuning.variant,
-                tuning.ctx,
-                tuning.n_threads,
-                tuning.n_batch,
-                tuning.n_ubatch,
-                tuning.n_gpu_layers,
-                tuning
-                    .n_cpu_moe
-                    .map(|v| format!(" cpu_moe {v}"))
-                    .unwrap_or_default(),
-                tuning.engram,
-                tuning.estimated_rss_mb,
-                tuning.tier_budget_mb,
-                tuning.within_budget,
-                tuning.source,
-                tuning.tuning_version,
-                if changed {
-                    format!(
-                        " (changed{}; audited)",
-                        previous.map(|p| format!(" from {p}")).unwrap_or_default()
-                    )
-                } else {
-                    " (unchanged)".to_string()
+        ModelsCommand::Tune {
+            id,
+            measure,
+            model_file,
+            engine,
+            quick,
+            full,
+            apply,
+            bench,
+            json,
+        } => {
+            let Some(model_file) = model_file else {
+                if measure {
+                    return Err(coded(ModelError::validation(
+                        "`--measure` is the measured tuner (part 2): it needs --model-file <gguf> (and --engine <bin>); the derived profile needs none",
+                    )));
                 }
-            ))
+                if engine.is_some() || apply || bench {
+                    return Err(coded(ModelError::validation(
+                        "the general tuner needs --model-file <gguf> (the derived profile needs none)",
+                    )));
+                }
+                return tune_derived(&id, json);
+            };
+            tune_general(
+                &id,
+                &model_file,
+                engine.as_deref(),
+                quick,
+                full,
+                apply,
+                bench,
+                json,
+            )
         }
+        ModelsCommand::Profiles { command } => match command {
+            ProfilesCommand::List { json } => profiles_list(json),
+            ProfilesCommand::Show { key, json } => profiles_show(&key, json),
+        },
         ModelsCommand::Why { id, json } => {
             let tuning = domain::why(&id).map_err(coded)?;
             if json {
@@ -1004,7 +1410,7 @@ pub(crate) fn run_models(cmd: codex_client::cli::ModelsCommand) -> Result<String
                 _ => vec!["infer"],
             };
             let enlisted = domain::enlisted().contains_key(&id);
-            let record = json!({
+            let mut record = json!({
                 "id": id,
                 "variant": variant,
                 "class": class,
@@ -1014,6 +1420,20 @@ pub(crate) fn run_models(cmd: codex_client::cli::ModelsCommand) -> Result<String
                 "weights_travel": false,
                 "at": codex_netnode::now(),
             });
+            // the tuning profile adopted for this model (T213): served when it was measured for the
+            // live host fingerprint, with its fallback chain beside the record
+            let host = domain::host_facts();
+            if let Some(profile) = tune::applied_profile(&id, &host) {
+                record["profile"] = json!({
+                    "key": profile.key,
+                    "measured": profile.measured,
+                    "fastest_usable": profile.fastest_usable,
+                    "balanced": profile.balanced,
+                    "max_context": profile.max_context,
+                    "fallbacks": profile.fallbacks,
+                    "failsafes": profile.failsafes,
+                });
+            }
             let state_dir = codex_netnode::state::default_state_dir();
             codex_netnode::model::save_serving(&state_dir, &record).map_err(|reason| {
                 coded(ModelError::validation(format!(

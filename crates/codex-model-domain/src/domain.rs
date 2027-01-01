@@ -227,7 +227,7 @@ pub fn state_dir() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from(".codex").join("state"))
 }
 
-fn models_dir() -> PathBuf {
+pub(crate) fn models_dir() -> PathBuf {
     state_dir().join("models")
 }
 
@@ -306,6 +306,12 @@ pub struct HostFacts {
     pub unified: bool,
     pub gpu_mem_mb: u64,
     pub disk_free_mb: u64,
+    /// The CPU model string (`sysctl -n machdep.cpu.brand_string` here); `CODEX_MODELS_HOST_CPU_MODEL`.
+    #[serde(default)]
+    pub cpu_model: String,
+    /// The OS (`std::env::consts::OS`-`ARCH`); `CODEX_MODELS_HOST_OS`.
+    #[serde(default)]
+    pub os: String,
     #[serde(default)]
     pub source: String,
 }
@@ -381,7 +387,31 @@ pub fn host_facts() -> HostFacts {
         }
         None => real_disk_free_mb().unwrap_or(0),
     };
+    let cpu_model = std::env::var("CODEX_MODELS_HOST_CPU_MODEL")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .unwrap_or_else(|| {
+            if cfg!(target_os = "macos") {
+                run_capture("sysctl", &["-n", "machdep.cpu.brand_string"])
+                    .map(|text| text.trim().to_string())
+                    .unwrap_or_default()
+            } else if let Ok(text) = std::fs::read_to_string("/proc/cpuinfo") {
+                text.lines()
+                    .find(|line| line.starts_with("model name"))
+                    .and_then(|line| line.split(':').nth(1))
+                    .map(|value| value.trim().to_string())
+                    .unwrap_or_default()
+            } else {
+                String::new()
+            }
+        });
+    let os = std::env::var("CODEX_MODELS_HOST_OS")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .unwrap_or_else(|| format!("{}-{}", std::env::consts::OS, std::env::consts::ARCH));
     HostFacts {
+        cpu_model,
+        os,
         ram_total_mb,
         cores,
         gpu,

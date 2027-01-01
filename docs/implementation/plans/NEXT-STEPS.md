@@ -995,3 +995,16 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
 - **Carried**: chain is audit metadata (no forwarded hop); `srv.share` not root-confined; no
   depth/count caps.
 - Docs: `HANDOFF-RESULTS.md`, `tests/HANDOFF-EXIT.md`, D0357.
+
+## T213 process model tuning: host facts in, the best knob set out (2027-01-01, ORD-209)
+
+- **Tuner** (`crates/codex-model-domain/src/tune.rs`): `host_fingerprint`, `gguf_facts`,
+  `probe_engine`, `Knobs`/`args`, feasibility + `fallbacks_for`, `measure`, `pareto`, `Profile`
+  cache + `fallback_chain`/`start_with_fallbacks`, `apply_profile`.
+- **CLI**: `codex models tune <id> [--quick|--full] [--model-file] [--engine] [--bench] [--apply]`;
+  `codex models profiles list|show`.
+- **Host profile**: `docs/implementation/plans/benches/HOST-PROFILE.{md,json}` (llama-bench on
+  embeddinggemma-300m: fastest 1055.6 tok/s ctx 4096 CPU, max-context 665.8 tok/s ctx 8192 Metal).
+- **Carried**: no built-in engine launch for serve (profile recorded, failed-start fallback is
+  the helper); MoE offload savings not in the estimate.
+- Docs: `MODEL-TUNING-RESULTS.md`, `tests/MODEL-TUNING-EXIT.md`, D0358.

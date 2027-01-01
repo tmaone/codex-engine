@@ -2014,6 +2014,25 @@ pub enum DevDbCommand {
     },
 }
 
+/// `codex models profiles …` — the cached tuning profiles (ORD-209 / T213).
+#[derive(Subcommand, Clone, Debug)]
+pub enum ProfilesCommand {
+    /// List the cached tuning profiles
+    List {
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+    /// Show one profile: its Pareto set, fallback chain and failsafes
+    Show {
+        /// The profile key (`h1:…|m1:…|version`), or a prefix of it
+        key: String,
+        /// Print as JSON
+        #[arg(long)]
+        json: bool,
+    },
+}
+
 /// `codex srv …` — the `srv` registry (ORD-204 / T208): the node capability context.
 #[derive(Subcommand, Clone, Debug)]
 pub enum SrvCommand {
@@ -2298,9 +2317,33 @@ pub enum ModelsCommand {
         /// Benchmark a matrix and pin a measured profile (M3.5 part 2 — GPU-bound)
         #[arg(long)]
         measure: bool,
+        /// The GGUF file: the general tuner reads its header (layers, KV heads, quant, size)
+        #[arg(long)]
+        model_file: Option<String>,
+        /// The engine binary: probed with `--version`/`--help` and measured through
+        #[arg(long)]
+        engine: Option<String>,
+        /// The quick candidate set
+        #[arg(long)]
+        quick: bool,
+        /// The full candidate grid (the default)
+        #[arg(long)]
+        full: bool,
+        /// Adopt the profile: `models serve` reads it for the current host fingerprint
+        #[arg(long)]
+        apply: bool,
+        /// Measure with a llama-bench-style binary (`-p 8 -n 0`, the `t/s` table) instead of a
+        /// generating CLI (`tok/s` line)
+        #[arg(long)]
+        bench: bool,
         /// Print as JSON
         #[arg(long)]
         json: bool,
+    },
+    /// The cached tuning profiles: list them, or show one (ORD-209 / T213)
+    Profiles {
+        #[command(subcommand)]
+        command: ProfilesCommand,
     },
     /// Explain each knob of the derived tuning profile (rule → value → reason)
     Why {

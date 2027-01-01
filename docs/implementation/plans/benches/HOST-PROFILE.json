@@ -1,0 +1,144 @@
+{
+  "key": "h1:be394b0367d90825|m1:371c4acd1f3e02ce|version--1.2.0--build-13368--commit-7b923e60a",
+  "host_fingerprint": "h1:be394b0367d90825",
+  "model_hash": "m1:371c4acd1f3e02ce",
+  "model_id": "embeddinggemma-300m",
+  "engine_version": "version: 1.2.0 (build 13368, commit 7b923e60a)",
+  "engine_binary": "/opt/homebrew/bin/llama-bench",
+  "host": {
+    "ram_total_mb": 16384,
+    "cores": 8,
+    "gpu": true,
+    "unified": true,
+    "gpu_mem_mb": 16384,
+    "disk_free_mb": 143846,
+    "cpu_model": "Apple M1",
+    "os": "macos-aarch64",
+    "source": "probe"
+  },
+  "model": {
+    "path": "data/emb/models/gemma-300m/embeddinggemma-300m-qat-Q8_0.gguf",
+    "arch": "gemma-embedding",
+    "layers": 24,
+    "head_count": 3,
+    "head_count_kv": 1,
+    "embedding_length": 768,
+    "quant": "Q8_0",
+    "size_bytes": 328577056,
+    "hash": "m1:371c4acd1f3e02ce"
+  },
+  "measured": true,
+  "mode": "quick",
+  "protocol": {
+    "warmup": 1,
+    "reps": 2
+  },
+  "fastest_usable": {
+    "ctx": 4096,
+    "n_batch": 512,
+    "n_ubatch": 128,
+    "n_gpu_layers": 0,
+    "n_threads": 7,
+    "kv_quant": "f16",
+    "n_cpu_moe": null,
+    "flash_attn": true
+  },
+  "balanced": {
+    "ctx": 8192,
+    "n_batch": 512,
+    "n_ubatch": 128,
+    "n_gpu_layers": 24,
+    "n_threads": 7,
+    "kv_quant": "f16",
+    "n_cpu_moe": null,
+    "flash_attn": true
+  },
+  "max_context": {
+    "ctx": 8192,
+    "n_batch": 512,
+    "n_ubatch": 128,
+    "n_gpu_layers": 24,
+    "n_threads": 7,
+    "kv_quant": "f16",
+    "n_cpu_moe": null,
+    "flash_attn": true
+  },
+  "frontier": [
+    {
+      "name": "ctx 4096 batch 512/128 gpu_layers 0 threads 7 kv f16 flash true",
+      "knobs": {
+        "ctx": 4096,
+        "n_batch": 512,
+        "n_ubatch": 128,
+        "n_gpu_layers": 0,
+        "n_threads": 7,
+        "kv_quant": "f16",
+        "n_cpu_moe": null,
+        "flash_attn": true
+      },
+      "mean_tok_s": 1055.565,
+      "spread": 0.040623694835027126,
+      "ctx": 4096,
+      "estimate_mb": 665
+    },
+    {
+      "name": "ctx 8192 batch 512/128 gpu_layers 24 threads 7 kv f16 flash true",
+      "knobs": {
+        "ctx": 8192,
+        "n_batch": 512,
+        "n_ubatch": 128,
+        "n_gpu_layers": 24,
+        "n_threads": 7,
+        "kv_quant": "f16",
+        "n_cpu_moe": null,
+        "flash_attn": true
+      },
+      "mean_tok_s": 665.75,
+      "spread": 0.1240666121896925,
+      "ctx": 8192,
+      "estimate_mb": 761
+    }
+  ],
+  "fallbacks": [
+    {
+      "knob": "ctx",
+      "from": "ctx 4096 batch 512/128 gpu_layers 0 threads 7 kv f16 flash true",
+      "to": "ctx 2048 batch 512/128 gpu_layers 0 threads 7 kv f16 flash true",
+      "reason": "ctx: halve the context"
+    },
+    {
+      "knob": "kv",
+      "from": "ctx 4096 batch 512/128 gpu_layers 0 threads 7 kv f16 flash true",
+      "to": "ctx 4096 batch 512/128 gpu_layers 0 threads 7 kv q8 flash true",
+      "reason": "kv: quantise the KV cache to q8"
+    },
+    {
+      "knob": "moe",
+      "from": "ctx 4096 batch 512/128 gpu_layers 0 threads 7 kv f16 flash true",
+      "to": "ctx 4096 batch 512/128 gpu_layers 0 threads 7 kv f16 cpu_moe 12 flash true",
+      "reason": "moe: offload half the MoE layers to the CPU"
+    },
+    {
+      "knob": "failsafe",
+      "from": "ctx 4096 batch 512/128 gpu_layers 0 threads 7 kv f16 flash true",
+      "to": "ctx 512 batch 512/128 gpu_layers 0 threads 7 kv q8 cpu_moe 24 flash true",
+      "reason": "failsafe: ctx 512, KV q8, MoE on the CPU"
+    }
+  ],
+  "failsafes": [
+    "kv q8: quantise the KV cache",
+    "ctx halved: halve the context",
+    "gpu_layers 0: run on the CPU",
+    "cpu_moe: offload the MoE layers to the CPU",
+    "ctx 512, kv q8, cpu_moe all"
+  ],
+  "outcomes": [
+    {
+      "knobs": "kv q8: ctx 4096 batch 512/128 gpu_layers 24 threads 7 kv q8 flash true",
+      "outcome": "failed",
+      "reason": "exit Some(1): error: invalid parameter for argument: -ctk",
+      "fallback": "ctx: halve the context: ctx 2048 batch 512/128 gpu_layers 24 threads 7 kv q8 flash true"
+    }
+  ],
+  "created": "1798823487"
+}

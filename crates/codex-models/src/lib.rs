@@ -22,6 +22,7 @@ pub mod bench;
 pub mod contract;
 pub mod dir;
 pub use codex_model_domain::domain;
+pub use codex_model_domain::tune;
 pub mod gate;
 pub mod ort_embedder;
 pub mod relocate;
