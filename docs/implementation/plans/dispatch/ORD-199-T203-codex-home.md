@@ -45,7 +45,7 @@ stays in the OS temp dir (104-byte `sun_path`); the project `.codex/` stays proj
    `~/.local/state/codex`, `~/.local/share/codex`, `~/Library/Caches/codex` by default.
 2. `codex home path`, `size [--json]`, `prune [--deep]`, `migrate [--prune]` behave as specified; `migrate` copies a legacy
    tree, verifies, and leaves the old one unless `--prune`.
-3. The socket/lock are in the temp dir; the root is `0700`.
+3. The runtime dir is canonical (`/run/codex/`, `/var/run/codex/`; per-user `$XDG_RUNTIME_DIR/codex/` or `$TMPDIR/codex/`; never `/tmp`); the path length is checked against `sun_path`; the root is `0700`.
 4. All tests hermetic (temp `HOME`); `cargo fmt --check`, `clippy --workspace --all-targets -- -D
    warnings`, `cargo test --workspace --no-fail-fast` green; exit doc; record D0347; `## ACK` /
    `## RESULT`; commit + push `main`.

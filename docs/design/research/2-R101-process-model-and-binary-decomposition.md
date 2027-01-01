@@ -326,3 +326,97 @@ stays the CLI way); a change that is safe to apply live is applied, the rest is 
   (So `--inspect` from §9.4 is dropped too — there is no after-script-stay flag; run the file
   then `codex` again if wanted.)
 
+---
+
+## 11. Addendum (owner direction, 2026-12-31, fourth pass) — one daemon per machine, and runtime hygiene
+
+### 11.1 "One per machine": what it really requires
+
+The owner's aim: **one daemon per machine** — serving the user, an agent, or all users if the
+machine has several — because two daemons for two users is not reasonable. Agreed as the *default
+posture*; the spec's own round-14 (§6.2) says the per-user daemon is the identity unit, so the
+answer has to distinguish the cases:
+
+| case | one daemon? | how |
+|---|---|---|
+| single-user machine (the common case) | **yes — one per machine** | the system-scope unit (`/Library/LaunchDaemons`, `/etc/systemd/system`) running **as that user** — the default install; the user's agents (same uid) are clients of it |
+| several users | the identity is per user | see below |
+
+**Why a genuinely user-agnostic daemon is not free.** The daemon's per-user work needs the user's
+*identity* — the node key in the login keychain — and the keychain is per-user and unlocked by
+the user's session: a daemon running as `_codex` (or as another user) cannot unlock it. It also
+needs per-user enforcement (grants, audit, lease ownership). So a single cross-user process can
+only own the **userless** parts:
+
+- **Model (A) — per-user daemons, shared pages by mmap** (round-14, the current spec): each user's
+  daemon holds that user's keychain and audit; the weights and the T0 seed cache are mmapped from
+  the machine cache, so the OS page cache keeps **one physical copy** across daemons. N daemons,
+  one set of weights, no cross-user IPC. This is why round-14 retired the machine daemon.
+- **Model (B) — one `_codex` service + per-user workers** (D21 as amended by round 6): the machine
+  daemon (unprivileged `_codex`, socket `/run/codex/codexd.sock`, peer-uid verified on every call)
+  owns the model cache, the T0 index and package metadata, brokering embeddings; the user's worker
+  holds identity and per-user state. Two process kinds per user, one broker hop, a second socket
+  layer — the complexity round-14 removed.
+
+**Recommendation**: keep **A** — the per-user daemon is the identity boundary; the *system scope*
+makes it one per machine in the single-user case (what the owner means by "the daemon");
+agents that run as the user are the same uid and share that daemon. Re-open **B** only if a real
+multi-user deployment appears (it costs the broker hop and a second socket; it buys one process
+for the shared parts only). Do **not** build a cross-user daemon that holds users' secrets: the
+keychain makes it impossible without lowering per-user security.
+
+### 11.2 Runtime directory: canonical, not /tmp
+
+- **System scope**: `/run/codex/` (Linux; the unit's `RuntimeDirectory=codex`) · `/var/run/codex/`
+  (macOS = `/private/var/run/codex/`). Owner root, dir `0755`, sockets `0600`; the unit creates
+  and removes it. Short by construction (`/run/codex/codexd.sock` = 22 bytes — the `sun_path` 104
+  cap is satisfied without a temp dir).
+- **Per-user scope**: `$XDG_RUNTIME_DIR/codex/` (Linux, validated: owned by the uid, mode `0700`)
+  or `$TMPDIR/codex/` (macOS, `confstr(_CS_DARWIN_USER_TEMP_DIR)` — the OS per-user temp dir).
+  **Never `/tmp`** (shared, sticky, world-writable), never under `$HOME` (104 bytes).
+- The daemon checks the path length at start and falls back to the per-user dir with a typed
+  warning.
+
+### 11.3 Runtime hygiene and canonicalisation (the checklist the daemon and its helpers follow)
+
+**Path binding and trust**
+- Canonicalise once at start; record the canonical root in `daemon.json`; resolve and `stat` the
+  parent: refuse a symlinked parent, a parent not owned by the uid (or root for the system scope),
+  or one that is group/world-writable.
+- Refuse to bind when the existing socket path is a symlink or a non-socket; if a stale socket
+  exists, `connect` it first — only on `ECONNREFUSED`, and only when the inode's uid is ours, unlink
+  it; never unlink a live socket. Bind to `name.<pid>.tmp` then `rename(2)` (atomic), so a partial
+  path never appears. The `daemon.lock` (`flock`) stays the real mutual exclusion.
+- Client-supplied paths (share paths, mountpoints, cells): reject absolute paths, `..`, NUL, and
+  non-UTF-8 where the namespace is UTF-8; open relative to the volume root (`openat`-style), never
+  follow a symlink in a state file (`O_NOFOLLOW`, `O_CLOEXEC` on every fd).
+- `umask(0077)` first thing; dirs `0700`, files and sockets `0600`; verify the mode after create
+  (a pre-existing world-writable dir is an error, not an override).
+
+**Peer identity**
+- On every accepted connection read the peer credentials — `SO_PEERCRED` (Linux) /
+  `LOCAL_PEERCRED` + `getpeereid` (macOS) — and check the uid: per-user socket → `uid == our uid`;
+  a system-scope socket → map the uid to a user with `getpwuid` (never a uid the client *declares*
+  in its payload). A payload identity that conflicts with the peer uid is a refusal, not a
+  preference.
+- Never root; `NoNewPrivileges`; the only privileged path stays the separate `codex-elevated`
+  binary (consent, grant, audit). The daemon never prints a secret to a log — `codex-redact` is on
+  the logging path.
+
+**Environment sanitisation for the daemon and the children it spawns**
+- Spawn helpers (`codexd mount-fuse`, adapters) with `env_clear()` and a **fixed minimal
+  environment**: `PATH` (a fixed list), `HOME`/`CODEX_HOME`, `TMPDIR`, `LANG`, the socket path —
+  never the inherited environment; `DYLD_*`/`LD_*`/`LD_PRELOAD` never pass; `chdir` to the root;
+  all other fds `CLOEXEC`.
+- The unit's environment is explicit: launchd `EnvironmentVariables` = `CODEX_HOME` (and the
+  socket if pinned); systemd `Environment=` the same; `UMask=0077`, `RuntimeDirectory=codex`,
+  `NoNewPrivileges=true`, `ProtectSystem=strict` with the home writable, `PrivateTmp=true`,
+  `ProtectKernelTunables=true`, `ProtectControlGroups=true`, `RestrictNamespaces=true`,
+  `RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK`, `CapabilityBoundingSet=`
+  (empty), `SystemCallFilter=@system-service`, `LockPersonality=true`, `LimitNOFILE=` — the
+  systemd hardened-service pattern; on launchd: `Umask`, `ProcessType = Background`, `UserName`
+  (system scope), `HardResourceLimits`.
+- Validate `TMPDIR`/`XDG_RUNTIME_DIR`: owned by the uid and `0700`, else ignore (do not use a
+  world-writable value).
+- Close stdin; stdout/stderr to the journal (launchd/systemd); never log the environment.
+

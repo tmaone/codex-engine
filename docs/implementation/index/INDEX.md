@@ -24,7 +24,7 @@ python3 tools/docs/build.py                     # rebuild edition + index + cove
 | 3 | 3. Goals and non-goals | 4 | 1,599 |
 | 4 | 4. Users and surfaces | 4 | 1,451 |
 | 5 | 5. The core ideas, one by one | 12 | 3,066 |
-| 6 | 6. Architecture | 6 | 3,043 |
+| 6 | 6. Architecture | 6 | 3,171 |
 | 7 | 7. Data model and addressing | 16 | 15,881 |
 | 8 | 8. Language | 15 | 10,515 |
 | 9 | 9. Subsystem: coherence | 8 | 2,028 |
