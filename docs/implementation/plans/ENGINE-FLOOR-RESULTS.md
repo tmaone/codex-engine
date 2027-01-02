@@ -51,7 +51,10 @@ CPU-pinned session): G1 hybrid recall@5 − BM25 recall@5 **+21.66 pp** PASS (�
 p50 **9.20 ms** PASS (≤ 90; was 20.91 ms with auto devices); cold 128.4 ms.
 Idle run (`benches/results/m3-semantic-idle-rss-rebaseline.json`): warm **267.4 MB** (loaded),
 the 300 s idle rule fired at 302 s (`loaded=false`, `loads=1`, `unloads=1`, `idle_unloads=1`),
-idle **267.3 MB**.
+idle **267.3 MB**. (The harness's own `gate.g3_idle_rss_mb` block in that JSON still prints the
+retired 60 MB T145 check — `threshold 60, measured 267.3, pass false`; the G3a/G3b verdicts of
+the re-baseline are the two rows below, from the same run's numbers and the pre-stated GATE.md
+thresholds.)
 
 | gate | threshold | measured | verdict |
 |---|---|---:|---|
