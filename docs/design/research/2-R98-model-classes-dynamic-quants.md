@@ -11,6 +11,7 @@ the SR on model selection, adoption, support, tuning.
 | UD3.5 = per-tensor mixed dynamic quant with an **agentic imatrix** calibration; claims strongest on **Terminal Bench 4.1**, near-BF16 recovery (AICrier: up to 97.1 % of FP8 at 4-bit), 10–20 % less reasoning tokens than rival quants, thinking length closest to FP8 | same |
 | Qwen4-35B-A3B is an MoE model whose **n-gram table (engram, ~11.5 GB) can live on SSD** and be read on demand; "3-bit GGUFs run on 18 GB RAM, with the 11.5 GB engram on SSD" | unsloth.ai docs "Qwen4 35B-A3B: How to Run Locally" (2026-12-28); meghraj.dev quant post (2026-12-16: the model is "really 57B") |
 | llama.cpp MoE cache: `--moe-cache-mib` (GPU cache of CPU-resident experts), `--moe-cache-host-mib`, `--moe-cache-cpu-share`; `--n-cpu-moe N`; `-cmoe`; `--fit`/`--fit-target` auto offload | llama.cpp `docs/moe-cache.md` (ggml-org + unsloth fork); llama.app docs; tokios guide (2026-12-18) |
+| llama.cpp `--moe-cache-fit` (build b13435, 17 Dec 2026, PR #29887; stable v1.2.0/b13368 lacks it): auto-picks the MoE-cache args not given (experts kept in the CPU, `--moe-cache-mib`, `--moe-cache-host-mib`, `--load-mode`, threads, ubatch/batch) from free memory and CPUs; docs/moe-cache.md limits: `-ub`/`-np` ≤ 32, cache slots `min(n_ubatch*n_expert_used, n_expert)` per layer group; third-party 2.20× on an RTX 5090 (xerj.org 2026-12-18) | llama.cpp docs/moe-cache.md, tools/cli/README.md (web checked 2027-01-02); D0369 |
 | Qwen3.5 family (2026-08; 35B-A3B, 27B, 122B-A10B, 397B-A17B; small 0.8B/2B/4B/9B; 256K ctx; thinking + non-thinking; "agentic coding, vision, chat") — the family our adopted 2B/4B/35B come from | unsloth.ai docs "Qwen3.5" (2026-08-13); HF model card (2026-12-04) |
 | Earlier Qwen3.5 quants (Mar 5 update): new imatrix, quant algorithm updated; MXFP4 retired from most quants; imatrix costs 5–10 % speed | unsloth.ai "Qwen3.5 GGUF Benchmarks" |
 
@@ -23,7 +24,7 @@ party claims are published, not measured by us — hence candidate status (D265)
    (e.g. UD3.5, Q4_K_M), `file_bytes` vs **`loads_bytes`**, `min_ram_mb`, `offload {engram:
    ssd|ram, experts: gpu|ram|cpu|ssd}`. Fit is judged by `loads_bytes`.
 2. **The tuner's knobs** (§30.16) include the MoE placement (`n_cpu_moe`, `moe_cache_mib`,
-   `moe_cache_host_mib`, `moe_cache_cpu_share`) and `engram` ssd|ram; the derived profile records
+   `moe_cache_host_mib`, `moe_cache_cpu_share`, `moe_cache_fit` — D0369, measured in ORD-218/T222) and `engram` ssd|ram; the derived profile records
    `estimated_rss_mb` against the §30.6 tier budget.
 3. **The candidate test** (D265, under the GPU lease): UD-Q3_K_XL and UD-Q4_K_XL on Qwen4-35B-A3B
    vs the adopted 35B variant on — the language extraction ladder (§32.8), the semantic subset

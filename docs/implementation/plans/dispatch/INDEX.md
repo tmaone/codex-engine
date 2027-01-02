@@ -358,3 +358,4 @@ exit); then M3.5 (the model domain, `M3.5-DoR.md` A–H — GPU-free). Extractio
 `cards-full` 3,042 / 3,539, 497 left, ETA ~17 h.
 
 | 44 | [ORD-217](ORD-217-T221-embedder-deep-dive.md) | T221 — embedder deep-dive (owner order): the top class on the MTEB-inspired board, semantic interoperability tests | eval | **done** `f0d7201` — voyage-4-nano best balanced (R@10 .6705, nDCG@10 .6085, STS .871, Cohen d 1.63); e5-large/Nomic v2 at 384 chars highest raw (.683/.680); cross-model embeddings not interoperable (.03–.11); D0368 |
+| 45 | [ORD-218](ORD-218-T222-moe-cache-tuning.md) | T222 — the MoE cache tier: measure `--moe-cache-fit` / `--moe-cache-mib` on Qwen4-35B-A3B and Inkling-2-Mini, then wire it as a tuner dimension with fallback (D0369) | eval + tuner | **queued** |
