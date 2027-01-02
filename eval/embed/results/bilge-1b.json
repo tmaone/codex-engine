@@ -1,0 +1,171 @@
+{
+  "model": "bilge-1b",
+  "gguf": "/Volumes/ext/models/embedder-eval/bilge-1b-q8_0.gguf",
+  "pooling": "model",
+  "query_prefix": "",
+  "chunk_chars": 384,
+  "mrl_dims": 2048,
+  "dims": 2048,
+  "docs": 531,
+  "chunks": 6528,
+  "queries": 212,
+  "host": {
+    "cpu": "Apple M1",
+    "cores": 8,
+    "ram_mb": 16384,
+    "os": "macOS 26.1 aarch64"
+  },
+  "engine": "llama-server /opt/homebrew/bin/llama-server",
+  "metrics": {
+    "dense": {
+      "recall@1": 0.1508,
+      "recall@5": 0.2686,
+      "recall@10": 0.3299,
+      "recall@50": 0.5791,
+      "mrr": 0.496,
+      "ndcg@10": 0.3534
+    },
+    "hybrid_bm25_rrf60": {
+      "recall@1": 0.2368,
+      "recall@5": 0.6311,
+      "recall@10": 0.7573,
+      "recall@50": 0.8825,
+      "mrr": 0.737,
+      "ndcg@10": 0.687
+    },
+    "mrl": {
+      "256": {
+        "recall@1": 0.1705,
+        "recall@5": 0.328,
+        "recall@10": 0.4059,
+        "recall@50": 0.6547,
+        "mrr": 0.5497,
+        "ndcg@10": 0.4163
+      },
+      "512": {
+        "recall@1": 0.1648,
+        "recall@5": 0.3089,
+        "recall@10": 0.373,
+        "recall@50": 0.6288,
+        "mrr": 0.5341,
+        "ndcg@10": 0.3927
+      },
+      "1024": {
+        "recall@1": 0.1736,
+        "recall@5": 0.2937,
+        "recall@10": 0.376,
+        "recall@50": 0.6518,
+        "mrr": 0.538,
+        "ndcg@10": 0.393
+      }
+    },
+    "per_subset": {
+      "code_path": {
+        "n": 40,
+        "dense": {
+          "recall@1": 0.1146,
+          "recall@5": 0.3063,
+          "recall@10": 0.3692,
+          "recall@50": 0.6138,
+          "mrr": 0.4287,
+          "ndcg@10": 0.3194
+        },
+        "hybrid": {
+          "recall@1": 0.2437,
+          "recall@5": 0.7671,
+          "recall@10": 0.9155,
+          "recall@50": 0.9938,
+          "mrr": 0.7579,
+          "ndcg@10": 0.7774
+        }
+      },
+      "exact_identifier": {
+        "n": 60,
+        "dense": {
+          "recall@1": 0.105,
+          "recall@5": 0.2069,
+          "recall@10": 0.2667,
+          "recall@50": 0.5564,
+          "mrr": 0.4376,
+          "ndcg@10": 0.2614
+        },
+        "hybrid": {
+          "recall@1": 0.1577,
+          "recall@5": 0.7014,
+          "recall@10": 0.8556,
+          "recall@50": 0.958,
+          "mrr": 0.745,
+          "ndcg@10": 0.7487
+        }
+      },
+      "long_document": {
+        "n": 30,
+        "dense": {
+          "recall@1": 0.0964,
+          "recall@5": 0.2329,
+          "recall@10": 0.3076,
+          "recall@50": 0.5986,
+          "mrr": 0.3814,
+          "ndcg@10": 0.2822
+        },
+        "hybrid": {
+          "recall@1": 0.3015,
+          "recall@5": 0.759,
+          "recall@10": 0.8193,
+          "recall@50": 0.9479,
+          "mrr": 0.8361,
+          "ndcg@10": 0.7265
+        }
+      },
+      "multilingual": {
+        "n": 16,
+        "dense": {
+          "recall@1": 0.0156,
+          "recall@5": 0.0502,
+          "recall@10": 0.0666,
+          "recall@50": 0.3075,
+          "mrr": 0.1799,
+          "ndcg@10": 0.0484
+        },
+        "hybrid": {
+          "recall@1": 0.0,
+          "recall@5": 0.0642,
+          "recall@10": 0.1291,
+          "recall@50": 0.3865,
+          "mrr": 0.1626,
+          "ndcg@10": 0.0603
+        }
+      },
+      "title_question": {
+        "n": 66,
+        "dense": {
+          "recall@1": 0.2718,
+          "recall@5": 0.3711,
+          "recall@10": 0.4374,
+          "recall@50": 0.6357,
+          "mrr": 0.7185,
+          "ndcg@10": 0.5638
+        },
+        "hybrid": {
+          "recall@1": 0.3324,
+          "recall@5": 0.5641,
+          "recall@10": 0.6961,
+          "recall@50": 0.8371,
+          "mrr": 0.8111,
+          "ndcg@10": 0.71
+        }
+      }
+    }
+  },
+  "latency": {
+    "query_ms_p50": 37.26,
+    "query_ms_p95": 52.08,
+    "corpus_embed_secs": 663.2,
+    "docs_per_sec": 9.84,
+    "ms_per_chunk": 101.6
+  },
+  "cost": {
+    "index_bytes_fp32": 53477376,
+    "server_rss_mb_peak": 1470.6
+  }
+}

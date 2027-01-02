@@ -197,3 +197,45 @@ answers `{"error":{"code":400,"message":"Input content cannot be empty"}}` for t
 tokenizers of those GGUFs on an empty input. The chunker was fixed (`chunk_text` no longer emits an
 empty chunk) and both models re-run; their numbers are below. The prior runs (2,791 chunks) included
 that one empty chunk (0.03% of chunks); its effect on metrics is nil but it is recorded.
+
+## The unmeasured eight — ORD-216 continuation A (2027-01-02)
+
+Same frozen set (531 docs / 212 queries, `eval/embed/MANIFEST.json`), same harness
+(`eval/embed/measure.py`, llama-server 1.3.0-dev build f1abd29 full build), run sequentially
+(`eval/embed/run_unmeasured.sh`). Chunk 1024 chars / ctx 8192 unless noted. `INSTR` = the Qwen3
+query instruction. Six measured; two cannot run on llama.cpp here (reasons recorded below).
+
+| model (licence) | quant / file | dims | chunks | pooling | prefix | dense nDCG@10 | hybrid nDCG@10 | dense R@10 | hybrid R@10 | query p50 | chunks/s | RSS |
+|---|---|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| granite-embedding-small-english-r2 (Apache-2.0) | Q8_0, 52 MB | 384 | 2790 | model | no | 0.5631 | 0.8077 | 0.5789 | 0.7890 | 10.19 ms | 64.15 | 201.5 MB |
+| EmbeddingGemma-biomed (health-ai-developer-foundations) | Q8_0, 310 MB | 768 | 2790 | mean | no | 0.4705 | 0.7952 | 0.5286 | 0.7827 | 21.85 ms | 14.29 | 536.2 MB |
+| Bilge-embedding-1B (bilge-community-1.0) | Q8_0, 1.35 GB | 2048 | 6528 (384-char) | model | no | 0.3534 | 0.6870 | 0.3299 | 0.7573 | 37.26 ms | 9.84 | 1470.6 MB |
+| WeMM-Embedding-Omni-0.9B (Apache-2.0, text path: language GGUF) | Q4_K_M, 1.15 GB | 1024 | 2790 | model | no | 0.5135 | 0.8052 | 0.5685 | 0.7996 | 37.22 ms | 5.17 | 1474.0 MB |
+| Qwen3-Embedding-8B (Apache-2.0) | Q4_K_M, 4.68 GB | 4096 | 2790 | last | yes (INSTR) | 0.5750 | 0.8331 | 0.6140 | 0.8290 | 288.6 ms | 0.55 | 5784.5 MB |
+| Qwen3-VL-Embedding-8B (Apache-2.0, text path) | Q4_K_M, 4.68 GB | 4096 | 2790 | last | yes (INSTR) | 0.5607 | 0.8092 | 0.6123 | 0.8091 | 295.6 ms | 0.55 | 5773.0 MB |
+
+Recall@1/5/50 and MRR are in `eval/embed/results/<name>.json` and the generated `summary.py` table.
+
+**Not measured (reasons recorded, nothing invented)**
+- `pplx-embed-v2-late-9b` (MIT) — no GGUF for the late-9b variant; only
+  `ariurez/pplx-embed-v2-context-9b-GGUF` Q8_0 (8.48 GB, MIT) for the sibling context-9b; and
+  llama.cpp master (`src/llama-arch.cpp`) has **no `pplx` architecture** — the engine cannot load
+  it. Needs a different runtime (transformers) or converter support (fallback not tried further).
+- `Param2-Embedding-1.4B` (Apache-2.0, base repo gated `auto`) — no GGUF repository found by HF
+  search; the base repo has safetensors plus custom modeling code
+  (`configuration_param2_embedding.py`, `modeling_param2_embedding.py`) — no known llama.cpp
+  converter path.
+
+**Verdict — does any of the eight beat voyage-4-nano (dense 0.6085 / hybrid 0.8362)?**
+- Closest: **Qwen3-Embedding-8B at Q4_K_M**: hybrid 0.8331 (just under 0.8362) but dense 0.5750
+  (under 0.6085), 288.6 ms per query vs 15.7 ms, 0.55 chunks/s (84 min corpus embed) vs 17.4,
+  RSS 5,785 vs 936 MB. **No** — same Qwen3 family, 13× the model size, no gain on this set.
+- Qwen3-VL-Embedding-8B (text path): hybrid 0.8092, dense 0.5607 — no.
+- granite-small-r2: dense 0.5631 / hybrid 0.8077 at 10.19 ms, 64 chunks/s, 201.5 MB — a strong
+  **tiny fast tier** (beats granite-97m-r2 0.5104/0.8046 on both and is faster; below voyage).
+- EmbeddingGemma-biomed, WeMM-Embedding-Omni-0.9B, Bilge-1B: all below the ceiling (Bilge at
+  384-char chunks 0.6870 hybrid is the weakest of the programme; it is a Turkish-domain model).
+- The ceiling stands: **voyage-4-nano hybrid 0.8362 / dense 0.6085**; the picks are unchanged
+  (long-run voyage-4-nano, fallback Qwen3-Embedding 0.6B then EmbeddingGemma 2); e5-large /
+  Nomic v2 MoE at 384-char chunks remain the higher-granularity numbers (0.8449 / 0.8424 hybrid)
+  and are not directly comparable.

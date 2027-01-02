@@ -1,0 +1,163 @@
+{
+  "model": "embeddinggemma-biomed",
+  "gguf": "/Volumes/ext/models/embedder-eval/embeddinggemma-biomed-q8_0.gguf",
+  "pooling": "mean",
+  "query_prefix": "",
+  "chunk_chars": 1024,
+  "mrl_dims": 768,
+  "dims": 768,
+  "docs": 531,
+  "chunks": 2790,
+  "queries": 212,
+  "host": {
+    "cpu": "Apple M1",
+    "cores": 8,
+    "ram_mb": 16384,
+    "os": "macOS 26.1 aarch64"
+  },
+  "engine": "llama-server /opt/homebrew/bin/llama-server",
+  "metrics": {
+    "dense": {
+      "recall@1": 0.1268,
+      "recall@5": 0.3789,
+      "recall@10": 0.5286,
+      "recall@50": 0.7635,
+      "mrr": 0.5493,
+      "ndcg@10": 0.4705
+    },
+    "hybrid_bm25_rrf60": {
+      "recall@1": 0.2867,
+      "recall@5": 0.6861,
+      "recall@10": 0.7827,
+      "recall@50": 0.9277,
+      "mrr": 0.8688,
+      "ndcg@10": 0.7952
+    },
+    "mrl": {
+      "256": {
+        "recall@1": 0.1214,
+        "recall@5": 0.3453,
+        "recall@10": 0.489,
+        "recall@50": 0.7462,
+        "mrr": 0.5297,
+        "ndcg@10": 0.4427
+      },
+      "512": {
+        "recall@1": 0.1315,
+        "recall@5": 0.3822,
+        "recall@10": 0.5277,
+        "recall@50": 0.7561,
+        "mrr": 0.548,
+        "ndcg@10": 0.4698
+      }
+    },
+    "per_subset": {
+      "code_path": {
+        "n": 40,
+        "dense": {
+          "recall@1": 0.0848,
+          "recall@5": 0.3457,
+          "recall@10": 0.569,
+          "recall@50": 0.8658,
+          "mrr": 0.4369,
+          "ndcg@10": 0.409
+        },
+        "hybrid": {
+          "recall@1": 0.3484,
+          "recall@5": 0.8876,
+          "recall@10": 0.9448,
+          "recall@50": 0.9875,
+          "mrr": 0.9875,
+          "ndcg@10": 0.9417
+        }
+      },
+      "exact_identifier": {
+        "n": 60,
+        "dense": {
+          "recall@1": 0.0387,
+          "recall@5": 0.2759,
+          "recall@10": 0.4961,
+          "recall@50": 0.8143,
+          "mrr": 0.4144,
+          "ndcg@10": 0.3654
+        },
+        "hybrid": {
+          "recall@1": 0.2474,
+          "recall@5": 0.8643,
+          "recall@10": 0.9222,
+          "recall@50": 0.981,
+          "mrr": 0.9917,
+          "ndcg@10": 0.9416
+        }
+      },
+      "long_document": {
+        "n": 30,
+        "dense": {
+          "recall@1": 0.1481,
+          "recall@5": 0.5389,
+          "recall@10": 0.6322,
+          "recall@50": 0.7891,
+          "mrr": 0.6186,
+          "ndcg@10": 0.5801
+        },
+        "hybrid": {
+          "recall@1": 0.3093,
+          "recall@5": 0.6462,
+          "recall@10": 0.7277,
+          "recall@50": 0.961,
+          "mrr": 0.8778,
+          "ndcg@10": 0.758
+        }
+      },
+      "multilingual": {
+        "n": 16,
+        "dense": {
+          "recall@1": 0.0806,
+          "recall@5": 0.4317,
+          "recall@10": 0.546,
+          "recall@50": 0.8609,
+          "mrr": 0.6532,
+          "ndcg@10": 0.4701
+        },
+        "hybrid": {
+          "recall@1": 0.0181,
+          "recall@5": 0.1769,
+          "recall@10": 0.3873,
+          "recall@50": 0.8453,
+          "mrr": 0.4019,
+          "ndcg@10": 0.3472
+        }
+      },
+      "title_question": {
+        "n": 66,
+        "dense": {
+          "recall@1": 0.2339,
+          "recall@5": 0.4072,
+          "recall@10": 0.4822,
+          "recall@50": 0.6201,
+          "mrr": 0.6833,
+          "ndcg@10": 0.5536
+        },
+        "hybrid": {
+          "recall@1": 0.34,
+          "recall@5": 0.5436,
+          "recall@10": 0.6785,
+          "recall@50": 0.8478,
+          "mrr": 0.7944,
+          "ndcg@10": 0.6989
+        }
+      }
+    }
+  },
+  "latency": {
+    "query_ms_p50": 21.85,
+    "query_ms_p95": 28.33,
+    "corpus_embed_secs": 195.2,
+    "docs_per_sec": 14.29,
+    "ms_per_chunk": 69.97
+  },
+  "cost": {
+    "index_bytes_fp32": 8570880,
+    "server_rss_mb_peak": 536.2
+  }
+}

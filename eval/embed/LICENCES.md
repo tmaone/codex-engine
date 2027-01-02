@@ -63,3 +63,16 @@ from memory. `measure-only` = measured, never shipped (non-commercial or researc
   `unsloth/bge-small-en-v1.5-GGUF`, EmbeddingGemma 2 Q8_0 309.9 MB from
   `unsloth/embeddinggemma-2-GGUF`) landed in `/Volumes/ext/models/embedder-eval/` (the models
   root), never in the repository.
+
+## ORD-216 continuation A (checked 2027-01-02, HF API cardData)
+
+| candidate | HF id | licence (card) | state |
+|---|---|---|---|
+| Qwen3-Embedding-8B | `Qwen/Qwen3-Embedding-8B` | apache-2.0 | measured — GGUF Q4_K_M 4.68 GB (Qwen/Qwen3-Embedding-8B-GGUF), `/Volumes/ext/models/embedder-eval/qwen3-emb-8b-q4_k_m.gguf` |
+| Qwen3-VL-Embedding-8B | `Qwen/Qwen3-VL-Embedding-8B` | apache-2.0 | measured (text path) — mradermacher GGUF Q4_K_M 4.68 GB, `/Volumes/ext/models/embedder-eval/qwen3-vl-emb-8b-q4_k_m.gguf` |
+| granite-embedding-small-english-r2 | `ibm-granite/granite-embedding-small-english-r2` | apache-2.0 | measured — generalinference GGUF Q8_0 52 MB |
+| WeMM-Embedding-Omni-0.9B | `tencent/WeMM-Embedding-Omni-0.9B` | apache-2.0 | measured (text path, language GGUF Q4_K_M 1.15 GB, tencent/…-GGUF) |
+| pplx-embed-v2-late-9b | `perplexity-ai/pplx-embed-v2-late-9b` | mit | not measured — no GGUF for late-9b; llama.cpp has no `pplx` arch |
+| Param2-Embedding-1.4B | `bharatgenai/Param2-Embedding-1.4B` | apache-2.0 (gated: auto) | not measured — no GGUF repo found; custom modeling code |
+| EmbeddingGemma-biomed | `google/embeddinggemma-biomed` | other — `health-ai-developer-foundations` (Google Health AI Developer Foundations terms) | measured — ggml-org GGUF Q8_0 310 MB; **terms-conditioned**, not adoption-eligible without reading the terms |
+| Bilge-embedding-1B | `BILGEM-AI/Bilge-embedding-1B` | other — `bilge-community-1.0` (base repo gated/restricted — LICENSE not readable with this token) | measured via risorc GGUF Q8_0 1.35 GB; **terms-conditioned**: the `bilge-community-1.0` terms must be read before any adoption |

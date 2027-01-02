@@ -1,0 +1,171 @@
+{
+  "model": "qwen3-vl-emb-8b",
+  "gguf": "/Volumes/ext/models/embedder-eval/qwen3-vl-emb-8b-q4_k_m.gguf",
+  "pooling": "last",
+  "query_prefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ",
+  "chunk_chars": 1024,
+  "mrl_dims": 4096,
+  "dims": 4096,
+  "docs": 531,
+  "chunks": 2790,
+  "queries": 212,
+  "host": {
+    "cpu": "Apple M1",
+    "cores": 8,
+    "ram_mb": 16384,
+    "os": "macOS 26.1 aarch64"
+  },
+  "engine": "llama-server /opt/homebrew/bin/llama-server",
+  "metrics": {
+    "dense": {
+      "recall@1": 0.178,
+      "recall@5": 0.4747,
+      "recall@10": 0.6123,
+      "recall@50": 0.824,
+      "mrr": 0.6582,
+      "ndcg@10": 0.5607
+    },
+    "hybrid_bm25_rrf60": {
+      "recall@1": 0.2983,
+      "recall@5": 0.7178,
+      "recall@10": 0.8091,
+      "recall@50": 0.936,
+      "mrr": 0.8762,
+      "ndcg@10": 0.8092
+    },
+    "mrl": {
+      "256": {
+        "recall@1": 0.1675,
+        "recall@5": 0.4463,
+        "recall@10": 0.5747,
+        "recall@50": 0.7871,
+        "mrr": 0.627,
+        "ndcg@10": 0.5295
+      },
+      "512": {
+        "recall@1": 0.1642,
+        "recall@5": 0.4339,
+        "recall@10": 0.5838,
+        "recall@50": 0.8084,
+        "mrr": 0.6306,
+        "ndcg@10": 0.5363
+      },
+      "1024": {
+        "recall@1": 0.1747,
+        "recall@5": 0.4603,
+        "recall@10": 0.5881,
+        "recall@50": 0.8268,
+        "mrr": 0.6411,
+        "ndcg@10": 0.5446
+      }
+    },
+    "per_subset": {
+      "code_path": {
+        "n": 40,
+        "dense": {
+          "recall@1": 0.1406,
+          "recall@5": 0.4963,
+          "recall@10": 0.6592,
+          "recall@50": 0.8943,
+          "mrr": 0.5783,
+          "ndcg@10": 0.5338
+        },
+        "hybrid": {
+          "recall@1": 0.3359,
+          "recall@5": 0.922,
+          "recall@10": 0.9698,
+          "recall@50": 0.9875,
+          "mrr": 0.975,
+          "ndcg@10": 0.9534
+        }
+      },
+      "exact_identifier": {
+        "n": 60,
+        "dense": {
+          "recall@1": 0.1277,
+          "recall@5": 0.4412,
+          "recall@10": 0.6143,
+          "recall@50": 0.8785,
+          "mrr": 0.6059,
+          "ndcg@10": 0.5243
+        },
+        "hybrid": {
+          "recall@1": 0.2487,
+          "recall@5": 0.859,
+          "recall@10": 0.9433,
+          "recall@50": 0.9793,
+          "mrr": 0.9889,
+          "ndcg@10": 0.9555
+        }
+      },
+      "long_document": {
+        "n": 30,
+        "dense": {
+          "recall@1": 0.2073,
+          "recall@5": 0.5781,
+          "recall@10": 0.6857,
+          "recall@50": 0.8876,
+          "mrr": 0.7306,
+          "ndcg@10": 0.6097
+        },
+        "hybrid": {
+          "recall@1": 0.2801,
+          "recall@5": 0.7329,
+          "recall@10": 0.86,
+          "recall@50": 0.9705,
+          "mrr": 0.8361,
+          "ndcg@10": 0.7453
+        }
+      },
+      "multilingual": {
+        "n": 16,
+        "dense": {
+          "recall@1": 0.1118,
+          "recall@5": 0.4794,
+          "recall@10": 0.6915,
+          "recall@50": 0.9301,
+          "mrr": 0.7552,
+          "ndcg@10": 0.5975
+        },
+        "hybrid": {
+          "recall@1": 0.0337,
+          "recall@5": 0.2722,
+          "recall@10": 0.5007,
+          "recall@50": 0.9088,
+          "mrr": 0.4623,
+          "ndcg@10": 0.4232
+        }
+      },
+      "title_question": {
+        "n": 66,
+        "dense": {
+          "recall@1": 0.2491,
+          "recall@5": 0.444,
+          "recall@10": 0.5295,
+          "recall@50": 0.6772,
+          "mrr": 0.6978,
+          "ndcg@10": 0.579
+        },
+        "hybrid": {
+          "recall@1": 0.393,
+          "recall@5": 0.5668,
+          "recall@10": 0.6414,
+          "recall@50": 0.8563,
+          "mrr": 0.8325,
+          "ndcg@10": 0.7115
+        }
+      }
+    }
+  },
+  "latency": {
+    "query_ms_p50": 295.56,
+    "query_ms_p95": 539.73,
+    "corpus_embed_secs": 5037.6,
+    "docs_per_sec": 0.55,
+    "ms_per_chunk": 1805.61
+  },
+  "cost": {
+    "index_bytes_fp32": 45711360,
+    "server_rss_mb_peak": 5773.0
+  }
+}
