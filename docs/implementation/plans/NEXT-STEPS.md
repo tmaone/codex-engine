@@ -1158,8 +1158,10 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   card as provenance); engine check — `EVAL-ENGINES-RESULTS.md`: Splash 1.9.3 installs but
   **refuses on M1** (`apple_gpu_family_9_required`, M3+ needed); Strata LLM Terminal 0.1.101
   installs (signed install.sh, `~/.local/bin/strata`) and serves Inkling-2-Mini IQ3_S headless
-  (`--no-tui --yes --tune skip --context 4096`) at **≈1.5 tok/s** (thinking on, 9/15 reasoning
-  tokens in 10.14 s) vs llama.cpp 11.2 tok/s; engine RSS 11.5–27.6 MB, VSZ 517 GB (mmap);
+  (`--no-tui --yes --tune skip --context 4096`) at **≈7.6 t/s marginal decode / ≈5.1 t/s
+  end-to-end** (128-token completion 24.99 s) — on par with llama.cpp llama-bench tg128 7.49 t/s
+  (pp512 69.04) on the same IQ3_S file; a 15-token request reads ≈1.5 t/s (~8 s fixed overhead);
+  the tuner's 11.2 is prompt processing; engine RSS 11.5–27.6 MB, VSZ 517 GB (mmap);
   `strata scan` says Qwen4-35B-A3B "ready to start" (not served). Record D0367, exit
   `tests/EVAL-COMPLETION-EXIT.md` (Table B lists the open rows).
 - **OPEN**: 8 unmeasured embedders (Qwen3-Embedding 8B, pplx-embed-v2-late-9b, granite-small-r2,

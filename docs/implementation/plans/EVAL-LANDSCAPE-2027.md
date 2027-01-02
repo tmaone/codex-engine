@@ -263,8 +263,11 @@ ships an imatrix for it only). Quantised Mini variants, by lab/technique:
   Apple M1 (Apple GPU family 7)` — not measurable on the reference host.
 - **Strata LLM Terminal 0.1.101** installs via the signed `install.sh` (`~/.local/bin/strata`),
   `strata scan` reads the Inkling-2-Mini IQ3_S GGUF as "can start", and `strata launch --no-tui
-  --yes --tune skip` serves it headless on the M1 (`/health` ok, ctx 4096): generation ≈ **1.5
-  tok/s** (thinking on, 9 reasoning of 15 tokens in 10.14 s) vs llama.cpp 11.2 tok/s on the same
-  file (~7× slower); engine process RSS 11.5–27.6 MB, VSZ 517 GB (weights mmap'd). Strata scans
-  Qwen4-35B-A3B (IQ2_S shards + n-gram) as "ready to start" — not served yet.
+  --yes --tune skip` serves it headless on the M1 (`/health` ok, ctx 4096): a 128-token completion
+  took 24.99 s → ≈5.1 t/s end-to-end, marginal decode ≈7.6 t/s — **on par with llama.cpp's
+  measured tg128 7.49 t/s** on the same file (a short 15-token request reads ≈1.5 t/s because
+  ~8 s fixed overhead dominates; the tuner's 11.2 number is prompt processing, not generation).
+  Engine process RSS 11.5–27.6 MB, VSZ 517 GB (weights mmap'd). Strata scans Qwen4-35B-A3B
+  (IQ2_S shards + n-gram) as "ready to start" — not served yet.
+  (Corrected 2027-01-02 after the 128-token timing; the earlier ≈1.5-vs-11.2 comparison is void.)
 - Details: `docs/implementation/plans/EVAL-ENGINES-RESULTS.md`.

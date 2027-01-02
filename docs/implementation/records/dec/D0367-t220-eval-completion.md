@@ -1,7 +1,7 @@
 ---
 id: "D367"
 type: "dec"
-title: "T220 (ORD-216) evaluation completion wave — PARTIAL: roster enlistment ledger entered (32 enlisted, Inkling-2-Mini candidate; roster 2027-01-02.1); engine check measured on this M1 — Splash 1.9.3 refuses (Apple GPU family 9 / M3+ required), Strata 0.1.101 serves Inkling-2-Mini headless at ≈1.5 tok/s (vs llama.cpp 11.2) and scans Qwen4-35B-A3B ready-to-start; embedder/reranker/LLM wave-3 measurements and Strata/Qwen4 run remain open"
+title: "T220 (ORD-216) evaluation completion wave — PARTIAL: roster enlistment ledger entered (32 enlisted, Inkling-2-Mini candidate; roster 2027-01-02.1); engine check measured on this M1 — Splash 1.9.3 refuses (Apple GPU family 9 / M3+ required), Strata 0.1.101 serves Inkling-2-Mini headless at ≈7.6 t/s marginal decode (≈5.1 t/s end-to-end) — on par with llama.cpp tg128 7.49 t/s — and scans Qwen4-35B-A3B ready-to-start; embedder/reranker/LLM wave-3 measurements and Strata/Qwen4 run remain open"
 status: "agreed"
 defined_in: "ORD-216 (T220); D0366 (evaluation protocol); EVAL-LANDSCAPE-2027 §§1–5, §8; ORD-212/214/215; owner engine request 2027-01-01/02"
 reason: "ORD-216 (T220) partially delivered this sitting: roster enlistment code change (crates/codex-model-domain/data/roster.json, 38 models: 5 adopted/candidate + 32 enlisted, inkling-2-mini candidate), engine results EVAL-ENGINES-RESULTS.md (Splash blocked on M1, Strata measured serving Inkling-2-Mini, Qwen4 scan pending), docs/tests/EXIT tables record the open items honestly"
@@ -30,9 +30,12 @@ T220 (ORD-216) — evaluation completion wave, delivery state 2027-01-02.
    family 7)" — not measurable here. **Strata LLM Terminal 0.1.101** installs via the signed
    install.sh (`~/.local/bin/strata`): `scan` reads Inkling-2-Mini IQ3_S "can start"; headless
    `launch --no-tui --yes --tune skip --context 4096` serves it (`/health` ok, family inkling2);
-   measured generation **≈1.5 tok/s** (thinking on: 9 reasoning of 15 completion tokens in
-   10.14 s) vs llama.cpp 11.2 tok/s (~7× slower); engine RSS 11.5–27.6 MB, VSZ 517 GB (mmap'd
+   a 128-token completion took 24.99 s → ≈5.1 t/s end-to-end, marginal decode ≈7.6 t/s — **on par
+   with llama.cpp's llama-bench tg128 7.49 t/s** on the same IQ3_S file (a short 15-token request
+   reads ≈1.5 t/s because ~8 s fixed overhead dominates; the tuner's 11.2 number is prompt
+   processing `-p 8 -n 0`, not generation); engine RSS 11.5–27.6 MB, VSZ 517 GB (mmap'd
    weights); `scan` reads Qwen4-35B-A3B (shards + n-gram) "ready to start" — not served yet.
+   (Corrected after the 128-token timing; the earlier ≈1.5-vs-11.2 comparison is void.)
 3. **Already delivered before this sitting** (committed in `f0d7201` / `1f0aa17`): Inkling-2-Mini
    measured (tuner 11.2 tok/s @4K, gate FAIL 0.55; UD-IQ1_S 15.4 tok/s, subset 0.1625), Inkling
    variant survey, wave-2 embedders + deep dive, Qwen4-35B unblocked/measured (52.2 tok/s, gate
