@@ -254,3 +254,17 @@ ships an imatrix for it only). Quantised Mini variants, by lab/technique:
 - **Assessment**: keep **IQ3_S** as the Inkling-2-Mini operating point (quality); UD-IQ1_S as the
   speed option (+37%, lower gate subset) for latency-bound probes. Neither is adoptable on the
   gate yet (both FAIL; Qwen4-35B-A3B at 0.65 remains the strongest 35B-class LLM measured).
+
+### §8 measured update (2027-01-02, ORD-216 T220 — partial)
+
+- **Splash 1.9.3** installs (`brew install incoai/tap/splash`) and its CLI is headless (`splash
+  serve --model ID --model-dir PATH`), but it **refuses to run on this M1**:
+  `Splash needs Apple GPU family 9 or newer (M3 or later) on macOS 26.4 or newer; this Mac has
+  Apple M1 (Apple GPU family 7)` — not measurable on the reference host.
+- **Strata LLM Terminal 0.1.101** installs via the signed `install.sh` (`~/.local/bin/strata`),
+  `strata scan` reads the Inkling-2-Mini IQ3_S GGUF as "can start", and `strata launch --no-tui
+  --yes --tune skip` serves it headless on the M1 (`/health` ok, ctx 4096): generation ≈ **1.5
+  tok/s** (thinking on, 9 reasoning of 15 tokens in 10.14 s) vs llama.cpp 11.2 tok/s on the same
+  file (~7× slower); engine process RSS 11.5–27.6 MB, VSZ 517 GB (weights mmap'd). Strata scans
+  Qwen4-35B-A3B (IQ2_S shards + n-gram) as "ready to start" — not served yet.
+- Details: `docs/implementation/plans/EVAL-ENGINES-RESULTS.md`.

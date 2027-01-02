@@ -86,4 +86,28 @@ Executor: **development** session (sprint 3); persona per `AGENTS.md`.
 
 ## ACK
 
+ACK 2027-01-02 (partial delivery) — ORD-216 (T220) accepted in part. Delivered this sitting: the
+roster enlistment code change (roster 2027-01-02.1 — 38 models, 32 `enlisted`, `inkling-2-mini`
+`candidate`), the engine check on this host (`EVAL-ENGINES-RESULTS.md`: Splash 1.9.3 refuses to
+run on the M1 — Apple GPU family 9 / M3+ required; Strata LLM Terminal 0.1.101 installs and serves
+Inkling-2-Mini headless at ≈1.5 tok/s, Qwen4-35B-A3B scans ready-to-start), EVAL-LANDSCAPE §8
+update, record D0367, `tests/EVAL-COMPLETION-EXIT.md` (Table A with the open rows). Prior sittings:
+Inkling-2-Mini measured (D0368-era docs, §7), UD-IQ1_S variant, wave-2 embedders + deep dive,
+Qwen4-35B, rerankers.
+
 ## RESULT
+
+1. Roster: `crates/codex-model-domain/data/roster.json` → `2027-01-02.1`, 38 models (5 kept + 1
+   candidate + 32 enlisted). `codex models list` prints `enlisted` states; no adoption changed.
+2. Engines (§8): **Splash 1.9.3** — headless CLI but hard refusal on this host (`apple_gpu_family_9_required`,
+   M3 or later; this M1 is family 7) → cannot be measured here, recorded. **Strata 0.101** (signed
+   install.sh): `scan` → Inkling-2-Mini IQ3_S "can start"; `launch --no-tui --yes --tune skip
+   --context 4096` serves it (`/health` ok, family inkling2); generation ≈**1.5 tok/s** (thinking
+   on: 9 reasoning of 15 completion tokens in 10.14 s) vs llama.cpp 11.2 tok/s (~7× slower);
+   engine RSS 11.5–27.6 MB, VSZ 517 GB (mmap); `scan` → Qwen4-35B-A3B "ready to start" (not
+   served yet).
+3. OPEN (recorded, not done): the 8 unmeasured embedders, 8 unmeasured rerankers, LLM wave-3 and
+   35B-class peers (all entered `enlisted`), Strata on Qwen4-35B-A3B + tuning/thinking/8K/gate,
+   Inkling variants IQ2_S/Q2_K_XL/IQ2_XXS/MLX. See `tests/EVAL-COMPLETION-EXIT.md` Table B.
+4. Gates: fmt ✓, clippy ✓, tests ✓ (see commit), docs build ✓. Commit on `main`; push pending
+   (remote-write guard).

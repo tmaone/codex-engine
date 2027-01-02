@@ -188,7 +188,50 @@ then.
 
 ## The generated roster (from `codex models list --json`)
 
-<!-- generated from `codex models list --json` (roster 2026-12-31.1); source: SR-16; D258-D263, D265; §30.14; dossier 2-R98 -->
+<!-- generated from `codex models list --json` (roster 2027-01-02.1); source: SR-16; D258-D263, D265; §30.14; dossier 2-R98; ORD-216 (T220) enlisted ledger EVAL-LANDSCAPE-2027 §5 -->
+
+| id | state | class | variants | gates | host fit (MB) | licence | evidence |
+|---|---|---|---|---|---|---|---|
+| `qwen3.5-2b` | adopted | language | Q4_K_M | language: pass | 2200 | Apache-2.0 | 2-R98 |
+| `qwen3.5-4b` | adopted | language | Q4_K_M, Q8_0 | language: pass | 3400 | Apache-2.0 | 2-R98 |
+| `qwen4-35b-a3b` | candidate | language, coding | UD-Q3_K_XL, UD-Q4_K_XL | coding: pending (M3.5 part 2); language: pending (2-R98, GPU lease) | 12288 | Apache-2.0 | 2-R98 |
+| `embeddinggemma-2` | adopted | embedding | Q8_0 | embedding: pass | 900 | Gemma Terms of Use | §26.8 |
+| `jina-code` | adopted | embedding | Q8_0 | embedding: pass | 400 | Apache-2.0 | D11 |
+| `inkling-2-mini` | candidate | language, coding |  |  |  | Apache-2.0 | measured: EVAL-LANDSCAPE-2027 §7, EVAL-ENGINES/EVAL-COMPLETION (tuner 11.2 tok/s @4K, gate FAIL 0.55; ISTA IQ3_S 11.43 GB; UD-IQ1_S 7.76 GB +37% speed, subset 0.1625) |
+| `gemma-4-e2b-it` | enlisted | language |  |  |  | Apache-2.0 | card (HF google/gemma-4-E2B-it); no measured number; EVAL-LANDSCAPE-2027 §1/§5; ORD-216 |
+| `gemma-4-e4b-it` | enlisted | language |  |  |  | Apache-2.0 | card (HF google/gemma-4-E4B-it); no measured number; EVAL-LANDSCAPE-2027 §1/§5; ORD-216 |
+| `gemma-4-26b-a4b-it` | enlisted | language |  |  |  | Apache-2.0 | card (HF google/gemma-4-26B-A4B-it); no measured number; EVAL-LANDSCAPE-2027 §2/§5; ORD-216 |
+| `gemma-4-31b-it` | enlisted | language |  |  |  | Apache-2.0 | card (HF google/gemma-4-31B-it); Q3 only on 16 GB — enlist only; EVAL-LANDSCAPE-2027 §2; ORD-216 |
+| `qwen3.5-9b` | enlisted | language |  |  |  | Apache-2.0 | card (HF Qwen/Qwen3.5-9B); no measured number; EVAL-LANDSCAPE-2027 §1/§5; ORD-216 |
+| `qwen3.6-35b-a3b` | enlisted | language, coding |  |  |  | Apache-2.0 | card (HF Qwen/Qwen3.6-35B-A3B); no measured number; EVAL-LANDSCAPE-2027 §2/§5; ORD-216 |
+| `qwen3.6-27b` | enlisted | language |  |  |  | Apache-2.0 | card (HF Qwen/Qwen3.6-27B); Q4 too tight on 16 GB, Q3 possible — enlist only; EVAL-LANDSCAPE-2027 §2; ORD-216 |
+| `nemotron-3-nano-30b-a3b` | enlisted | language |  |  |  | see card (nvidia) | card (HF nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16); no measured number; EVAL-LANDSCAPE-2027 §2/§5; ORD-216 |
+| `nemotron-3-nano-4b` | enlisted | language |  |  |  | see card (nvidia) | card (HF unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF); no measured number; EVAL-LANDSCAPE-2027 §1; ORD-216 |
+| `lfm2.5-1.2b-instruct` | enlisted | language |  |  |  | see card (LiquidAI) | card (HF LiquidAI/LFM2.5-1.2B-Instruct); no measured number; EVAL-LANDSCAPE-2027 §1; ORD-216 |
+| `smollm3-3b` | enlisted | language |  |  |  | see card (HuggingFaceTB) | card (HF HuggingFaceTB/SmolLM3-3B); no measured number; EVAL-LANDSCAPE-2027 §1; ORD-216 |
+| `minicpm4-0.5b` | enlisted | language |  |  |  | see card (openbmb) | card (HF openbmb/MiniCPM4-0.5B); no measured number; EVAL-LANDSCAPE-2027 §1; ORD-216 |
+| `minicpm4.1-8b` | enlisted | language |  |  |  | see card (openbmb) | card (HF openbmb/MiniCPM4.1-8B); no measured number; EVAL-LANDSCAPE-2027 §1; ORD-216 |
+| `inkling-2-small` | enlisted | language |  |  |  | Apache-2.0 | card (HF thinkingmachines/Inkling-2-Small): 594B total / 17B active, ~594 GB of tensors — not runnable on 16 GB, enlist-only; EVAL-LANDSCAPE-2027 §7 |
+| `qwen3-embedding-8b` | enlisted | embedding |  |  |  | Apache-2.0 | card (HF Qwen/Qwen3-Embedding-8B); no measured number; EVAL-LANDSCAPE-2027 §3/§5; ORD-216 |
+| `pplx-embed-v2-late-9b` | enlisted | embedding |  |  |  | MIT | card (HF perplexity-ai/pplx-embed-v2-late-9b); no measured number; EVAL-LANDSCAPE-2027 §3/§5; ORD-216 |
+| `qwen3-vl-embedding-8b` | enlisted | embedding, vision |  |  |  | Apache-2.0 | card (HF Qwen/Qwen3-VL-Embedding-8B); multimodal; no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216 |
+| `embeddinggemma-biomed` | enlisted | embedding |  |  |  | see card (google) | card (HF google/embeddinggemma-biomed); domain biomedical; no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216 |
+| `bilge-embedding-1b` | enlisted | embedding |  |  |  | other (bilge-community-1.0; read the terms) | card (HF BILGEM-AI/Bilge-embedding-1B, gated); no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216 |
+| `param2-embedding-1.4b` | enlisted | embedding |  |  |  | Apache-2.0 | card (HF bharatgenai/Param2-Embedding-1.4B, gated); no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216 |
+| `wemm-embedding-omni-0.9b` | enlisted | embedding, vision |  |  |  | Apache-2.0 | card (HF tencent/WeMM-Embedding-Omni-0.9B); omnimodal; no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216 |
+| `granite-embedding-small-english-r2` | enlisted | embedding |  |  |  | Apache-2.0 | card (HF ibm-granite/granite-embedding-small-english-r2); fast-tier candidate; no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216 |
+| `gte-reranker-modernbert-base` | enlisted | rerank |  |  |  | Apache-2.0 | card (HF Alibaba-NLP/gte-reranker-modernbert-base); fast-tier reranker; no measured number; EVAL-LANDSCAPE-2027 §4/§5; ORD-216 |
+| `nemotron-3.5-rerank-1b` | enlisted | rerank |  |  |  | other (openmdw-1.1) | card (HF nvidia/Nemotron-3.5-Rerank-1B-BF16); no measured number; EVAL-LANDSCAPE-2027 §4/§5; ORD-216 |
+| `nemotron-3.5-rerank-8b` | enlisted | rerank |  |  |  | other (openmdw-1.1) | card (HF nvidia/Nemotron-3.5-Rerank-8B-BF16); no measured number; EVAL-LANDSCAPE-2027 §4; ORD-216 |
+| `zerank-2-reranker` | enlisted | rerank |  |  |  | Apache-2.0 | card (HF zeroentropy/zerank-2-reranker); no measured number; EVAL-LANDSCAPE-2027 §4/§5; ORD-216 |
+| `qwen3-reranker-4b` | enlisted | rerank |  |  |  | Apache-2.0 | card (HF Qwen/Qwen3-Reranker-4B); no measured number; EVAL-LANDSCAPE-2027 §4; ORD-216 |
+| `qwen3-reranker-8b` | enlisted | rerank |  |  |  | Apache-2.0 | card (HF Qwen/Qwen3-Reranker-8B); no measured number; EVAL-LANDSCAPE-2027 §4; ORD-216 |
+| `mxbai-rerank-base-v2` | enlisted | rerank |  |  |  | Apache-2.0 | card (HF mixedbread-ai/mxbai-rerank-base-v2); GGUF via mradermacher (not checked); no measured number; EVAL-LANDSCAPE-2027 §4; ORD-216 |
+| `mxbai-rerank-large-v2` | enlisted | rerank |  |  |  | Apache-2.0 | card (HF mixedbread-ai/mxbai-rerank-large-v2); no measured number; EVAL-LANDSCAPE-2027 §4; ORD-216 |
+| `hs-rerank-1` | enlisted | rerank |  |  |  | MIT | card (HF hindsight-ai/hs-rerank-1, int8 ONNX only — needs an ONNX path); no measured number; EVAL-LANDSCAPE-2027 §4/§5; ORD-216 |
+| `colbertv2` | enlisted | rerank |  |  |  | MIT | card (HF colbert-ir/colbertv2.0); needs a ColBERT runtime, not llama.cpp rerank; no measured number; EVAL-LANDSCAPE-2027 §4/§5; ORD-216 |
+
+Regenerate with `python3 models/roster_table.py` (after a seed change); checked against the command by `crates/codex-cli/tests/m35_models.rs`.
 
 Regenerate with `python3 models/roster_table.py` (after a seed change); checked against the command by `crates/codex-cli/tests/m35_models.rs`.
 

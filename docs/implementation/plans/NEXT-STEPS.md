@@ -1150,3 +1150,24 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   retained in-process; ≥ 60 % release needs a process boundary (llama.cpp server; sidecar option).
 - Raw files: `benches/results/m3-semantic-{eval,idle-rss}-rebaseline.json`; T145 raw files
   preserved via `CODEX_M3_OUT`.
+
+## T220 (ORD-216) — evaluation completion wave, PARTIAL (2027-01-02)
+
+- **Done this sitting**: roster enlistment — `crates/codex-model-domain/data/roster.json`
+  `2027-01-02.1` (38 models: 5 kept, `inkling-2-mini` candidate measured, 32 `enlisted` with the
+  card as provenance); engine check — `EVAL-ENGINES-RESULTS.md`: Splash 1.9.3 installs but
+  **refuses on M1** (`apple_gpu_family_9_required`, M3+ needed); Strata LLM Terminal 0.1.101
+  installs (signed install.sh, `~/.local/bin/strata`) and serves Inkling-2-Mini IQ3_S headless
+  (`--no-tui --yes --tune skip --context 4096`) at **≈1.5 tok/s** (thinking on, 9/15 reasoning
+  tokens in 10.14 s) vs llama.cpp 11.2 tok/s; engine RSS 11.5–27.6 MB, VSZ 517 GB (mmap);
+  `strata scan` says Qwen4-35B-A3B "ready to start" (not served). Record D0367, exit
+  `tests/EVAL-COMPLETION-EXIT.md` (Table B lists the open rows).
+- **OPEN**: 8 unmeasured embedders (Qwen3-Embedding 8B, pplx-embed-v2-late-9b, granite-small-r2,
+  Qwen3-VL-Embedding-8B, EmbeddingGemma-biomed, Param2-1.4B, WeMM-0.9B, Bilge-1B); 8 unmeasured
+  rerankers (gte-reranker-modernbert-base, zerank-2, Qwen3-Reranker 4B/8B, Nemotron-3.5-Rerank
+  1B/8B, mxbai-rerank base/large v2, hs-rerank-1); LLM wave-3 (gemma-4-E2B/E4B-it, Qwen3.5-9B,
+  LFM2.5-1.2B, SmolLM3-3B, MiniCPM4-0.5B/4.1-8B, Nemotron-3-Nano-4B); 35B peers (Qwen3.6-35B-A3B,
+  gemma-4-26B-A4B, Nemotron-3-Nano-30B-A3B, Qwen3.6-27B); Strata on Qwen4 (serve/speed/memory/
+  gate/thinking/8K/tuning) and gate subset on Strata for Inkling; Inkling variants ISTA IQ2_S,
+  Q2_K_XL, Xylolabs IQ2_XXS, lmstudio MLX. All were entered `enlisted` in the roster; no numbers
+  were invented.

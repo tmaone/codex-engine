@@ -1,6 +1,6 @@
 {
-  "roster_version": "2026-12-31.1",
-  "source": "SR-16; D258-D263, D265; §30.14; dossier 2-R98",
+  "roster_version": "2027-01-02.1",
+  "source": "SR-16; D258-D263, D265; §30.14; dossier 2-R98; ORD-216 (T220) enlisted ledger EVAL-LANDSCAPE-2027 §5",
   "models": [
     {
       "id": "qwen3.5-2b",
@@ -9,9 +9,19 @@
       "params_total": "2b",
       "context": 32768,
       "licence": "Apache-2.0",
-      "classes": ["language"],
-      "functions": ["parse", "companion", "classify"],
-      "roles": ["llm.parse", "llm.companion", "classify"],
+      "classes": [
+        "language"
+      ],
+      "functions": [
+        "parse",
+        "companion",
+        "classify"
+      ],
+      "roles": [
+        "llm.parse",
+        "llm.companion",
+        "classify"
+      ],
       "runtime": "llama.cpp",
       "default_variant": "Q4_K_M",
       "variants": {
@@ -22,19 +32,35 @@
           "loads_bytes": 1560000000,
           "min_ram_mb": 2200,
           "min_vram_mb": 0,
-          "offload": {"engram": "ram", "experts": "gpu"},
-          "tokens_per_sec": {"16gb": 42.0},
-          "quality": {"language-standard": 0.9},
+          "offload": {
+            "engram": "ram",
+            "experts": "gpu"
+          },
+          "tokens_per_sec": {
+            "16gb": 42.0
+          },
+          "quality": {
+            "language-standard": 0.9
+          },
           "source": "2-R98",
           "sha256": null
         }
       },
       "gates": {
-        "language": {"gate": "§32.8 standard floor", "result": "pass", "dossier": "2-R98"}
+        "language": {
+          "gate": "§32.8 standard floor",
+          "result": "pass",
+          "dossier": "2-R98"
+        }
       },
       "evidence": "2-R98",
       "record": "D258",
-      "fit": {"ram_this_host_mb": 2200, "rss_mb": 1800, "ctx": 8192, "note": "the standard floor: smallest adopted language variant"}
+      "fit": {
+        "ram_this_host_mb": 2200,
+        "rss_mb": 1800,
+        "ctx": 8192,
+        "note": "the standard floor: smallest adopted language variant"
+      }
     },
     {
       "id": "qwen3.5-4b",
@@ -43,9 +69,19 @@
       "params_total": "4b",
       "context": 32768,
       "licence": "Apache-2.0",
-      "classes": ["language"],
-      "functions": ["parse", "companion", "classify"],
-      "roles": ["llm.parse", "llm.companion", "classify"],
+      "classes": [
+        "language"
+      ],
+      "functions": [
+        "parse",
+        "companion",
+        "classify"
+      ],
+      "roles": [
+        "llm.parse",
+        "llm.companion",
+        "classify"
+      ],
       "runtime": "llama.cpp",
       "default_variant": "Q4_K_M",
       "variants": {
@@ -56,9 +92,16 @@
           "loads_bytes": 2800000000,
           "min_ram_mb": 3400,
           "min_vram_mb": 0,
-          "offload": {"engram": "ram", "experts": "gpu"},
-          "tokens_per_sec": {"16gb": 34.0},
-          "quality": {"language-thorough": 0.86},
+          "offload": {
+            "engram": "ram",
+            "experts": "gpu"
+          },
+          "tokens_per_sec": {
+            "16gb": 34.0
+          },
+          "quality": {
+            "language-thorough": 0.86
+          },
           "source": "2-R98",
           "sha256": null
         },
@@ -69,19 +112,35 @@
           "loads_bytes": 4800000000,
           "min_ram_mb": 5600,
           "min_vram_mb": 0,
-          "offload": {"engram": "ram", "experts": "gpu"},
-          "tokens_per_sec": {"16gb": 26.0},
-          "quality": {"language-thorough": 0.90},
+          "offload": {
+            "engram": "ram",
+            "experts": "gpu"
+          },
+          "tokens_per_sec": {
+            "16gb": 26.0
+          },
+          "quality": {
+            "language-thorough": 0.90
+          },
           "source": "2-R98",
           "sha256": null
         }
       },
       "gates": {
-        "language": {"gate": "§32.8 thorough rung", "result": "pass", "dossier": "2-R98"}
+        "language": {
+          "gate": "§32.8 thorough rung",
+          "result": "pass",
+          "dossier": "2-R98"
+        }
       },
       "evidence": "2-R98",
       "record": "D258",
-      "fit": {"ram_this_host_mb": 3400, "rss_mb": 3050, "ctx": 8192, "note": "the thorough floor; the §30.7 measured profile's reference model"}
+      "fit": {
+        "ram_this_host_mb": 3400,
+        "rss_mb": 3050,
+        "ctx": 8192,
+        "note": "the thorough floor; the §30.7 measured profile's reference model"
+      }
     },
     {
       "id": "qwen4-35b-a3b",
@@ -91,9 +150,24 @@
       "params_active": "3b",
       "context": 32768,
       "licence": "Apache-2.0",
-      "classes": ["language", "coding"],
-      "functions": ["parse", "companion", "classify", "code", "terminal"],
-      "roles": ["llm.parse", "llm.companion", "classify", "code", "terminal"],
+      "classes": [
+        "language",
+        "coding"
+      ],
+      "functions": [
+        "parse",
+        "companion",
+        "classify",
+        "code",
+        "terminal"
+      ],
+      "roles": [
+        "llm.parse",
+        "llm.companion",
+        "classify",
+        "code",
+        "terminal"
+      ],
       "runtime": "llama.cpp",
       "default_variant": "UD-Q3_K_XL",
       "variants": {
@@ -104,7 +178,10 @@
           "loads_bytes": 6500000000,
           "min_ram_mb": 12288,
           "min_vram_mb": 0,
-          "offload": {"engram": "ssd", "experts": "cpu"},
+          "offload": {
+            "engram": "ssd",
+            "experts": "cpu"
+          },
           "engram_bytes": 11500000000,
           "experts_total": 128,
           "experts_active": 8,
@@ -121,7 +198,10 @@
           "loads_bytes": 9200000000,
           "min_ram_mb": 20480,
           "min_vram_mb": 0,
-          "offload": {"engram": "ssd", "experts": "cpu"},
+          "offload": {
+            "engram": "ssd",
+            "experts": "cpu"
+          },
           "engram_bytes": 11500000000,
           "experts_total": 128,
           "experts_active": 8,
@@ -133,12 +213,25 @@
         }
       },
       "gates": {
-        "language": {"gate": "extraction ladder", "result": "pending (2-R98, GPU lease)", "dossier": "2-R98"},
-        "coding": {"gate": "eval/coding codex-proficiency gate (D270)", "result": "pending (M3.5 part 2)", "dossier": "eval/coding"}
+        "language": {
+          "gate": "extraction ladder",
+          "result": "pending (2-R98, GPU lease)",
+          "dossier": "2-R98"
+        },
+        "coding": {
+          "gate": "eval/coding codex-proficiency gate (D270)",
+          "result": "pending (M3.5 part 2)",
+          "dossier": "eval/coding"
+        }
       },
       "evidence": "2-R98",
       "record": "D265",
-      "fit": {"ram_this_host_mb": 12288, "rss_mb": 11500, "ctx": 8192, "note": "candidate: not adopted until measured (D265)"}
+      "fit": {
+        "ram_this_host_mb": 12288,
+        "rss_mb": 11500,
+        "ctx": 8192,
+        "note": "candidate: not adopted until measured (D265)"
+      }
     },
     {
       "id": "embeddinggemma-2",
@@ -147,9 +240,15 @@
       "params_total": "300m",
       "context": 2048,
       "licence": "Gemma Terms of Use",
-      "classes": ["embedding"],
-      "functions": ["embed.text"],
-      "roles": ["embed.text"],
+      "classes": [
+        "embedding"
+      ],
+      "functions": [
+        "embed.text"
+      ],
+      "roles": [
+        "embed.text"
+      ],
       "runtime": "ort",
       "default_variant": "Q8_0",
       "variants": {
@@ -160,19 +259,33 @@
           "loads_bytes": 420000000,
           "min_ram_mb": 900,
           "min_vram_mb": 0,
-          "offload": {"engram": "ram", "experts": "gpu"},
+          "offload": {
+            "engram": "ram",
+            "experts": "gpu"
+          },
           "tokens_per_sec": {},
-          "quality": {"semantic": 0.92},
+          "quality": {
+            "semantic": 0.92
+          },
           "source": "§26.8",
           "sha256": null
         }
       },
       "gates": {
-        "embedding": {"gate": "§26.8 semantic gates (semantic subset)", "result": "pass", "dossier": "§26.8"}
+        "embedding": {
+          "gate": "§26.8 semantic gates (semantic subset)",
+          "result": "pass",
+          "dossier": "§26.8"
+        }
       },
       "evidence": "§26.8",
       "record": "D258",
-      "fit": {"ram_this_host_mb": 900, "rss_mb": 420, "ctx": 512, "note": "the semantic-tier text embedder"}
+      "fit": {
+        "ram_this_host_mb": 900,
+        "rss_mb": 420,
+        "ctx": 512,
+        "note": "the semantic-tier text embedder"
+      }
     },
     {
       "id": "jina-code",
@@ -181,9 +294,15 @@
       "params_total": "161m",
       "context": 8192,
       "licence": "Apache-2.0",
-      "classes": ["embedding"],
-      "functions": ["embed.code"],
-      "roles": ["embed.code"],
+      "classes": [
+        "embedding"
+      ],
+      "functions": [
+        "embed.code"
+      ],
+      "roles": [
+        "embed.code"
+      ],
       "runtime": "ort",
       "default_variant": "Q8_0",
       "variants": {
@@ -194,19 +313,513 @@
           "loads_bytes": 210000000,
           "min_ram_mb": 400,
           "min_vram_mb": 0,
-          "offload": {"engram": "ram", "experts": "gpu"},
+          "offload": {
+            "engram": "ram",
+            "experts": "gpu"
+          },
           "tokens_per_sec": {},
-          "quality": {"semantic-code": 0.90},
+          "quality": {
+            "semantic-code": 0.90
+          },
           "source": "D11",
           "sha256": null
         }
       },
       "gates": {
-        "embedding": {"gate": "§26.8 semantic gates (code subset)", "result": "pass", "dossier": "D11"}
+        "embedding": {
+          "gate": "§26.8 semantic gates (code subset)",
+          "result": "pass",
+          "dossier": "D11"
+        }
       },
       "evidence": "D11",
       "record": "D258",
-      "fit": {"ram_this_host_mb": 400, "rss_mb": 210, "ctx": 512, "note": "the code embedder (jina code family, ≈162 MB quantised, lazy, optional)"}
+      "fit": {
+        "ram_this_host_mb": 400,
+        "rss_mb": 210,
+        "ctx": 512,
+        "note": "the code embedder (jina code family, ≈162 MB quantised, lazy, optional)"
+      }
+    },
+    {
+      "id": "inkling-2-mini",
+      "state": "candidate",
+      "family": "inkling",
+      "params_total": "26.4b",
+      "params_active": "3.4b",
+      "context": 1048576,
+      "licence": "Apache-2.0",
+      "classes": [
+        "language",
+        "coding"
+      ],
+      "functions": [
+        "parse",
+        "companion",
+        "coding"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "measured: EVAL-LANDSCAPE-2027 §7, EVAL-ENGINES/EVAL-COMPLETION (tuner 11.2 tok/s @4K, gate FAIL 0.55; ISTA IQ3_S 11.43 GB; UD-IQ1_S 7.76 GB +37% speed, subset 0.1625)",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "gemma-4-e2b-it",
+      "state": "enlisted",
+      "family": "gemma-4",
+      "params_total": "2b",
+      "context": 131072,
+      "licence": "Apache-2.0",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF google/gemma-4-E2B-it); no measured number; EVAL-LANDSCAPE-2027 §1/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "gemma-4-e4b-it",
+      "state": "enlisted",
+      "family": "gemma-4",
+      "params_total": "4b",
+      "context": 131072,
+      "licence": "Apache-2.0",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF google/gemma-4-E4B-it); no measured number; EVAL-LANDSCAPE-2027 §1/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "gemma-4-26b-a4b-it",
+      "state": "enlisted",
+      "family": "gemma-4",
+      "params_total": "26b",
+      "params_active": "4b",
+      "licence": "Apache-2.0",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF google/gemma-4-26B-A4B-it); no measured number; EVAL-LANDSCAPE-2027 §2/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "gemma-4-31b-it",
+      "state": "enlisted",
+      "family": "gemma-4",
+      "params_total": "31b",
+      "licence": "Apache-2.0",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF google/gemma-4-31B-it); Q3 only on 16 GB — enlist only; EVAL-LANDSCAPE-2027 §2; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "qwen3.5-9b",
+      "state": "enlisted",
+      "family": "qwen3.5",
+      "params_total": "9b",
+      "context": 262144,
+      "licence": "Apache-2.0",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF Qwen/Qwen3.5-9B); no measured number; EVAL-LANDSCAPE-2027 §1/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "qwen3.6-35b-a3b",
+      "state": "enlisted",
+      "family": "qwen3.6",
+      "params_total": "35b",
+      "params_active": "3b",
+      "context": 262144,
+      "licence": "Apache-2.0",
+      "classes": [
+        "language",
+        "coding"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF Qwen/Qwen3.6-35B-A3B); no measured number; EVAL-LANDSCAPE-2027 §2/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "qwen3.6-27b",
+      "state": "enlisted",
+      "family": "qwen3.6",
+      "params_total": "27b",
+      "licence": "Apache-2.0",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF Qwen/Qwen3.6-27B); Q4 too tight on 16 GB, Q3 possible — enlist only; EVAL-LANDSCAPE-2027 §2; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "nemotron-3-nano-30b-a3b",
+      "state": "enlisted",
+      "family": "nemotron",
+      "params_total": "30b",
+      "params_active": "3b",
+      "licence": "see card (nvidia)",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16); no measured number; EVAL-LANDSCAPE-2027 §2/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "nemotron-3-nano-4b",
+      "state": "enlisted",
+      "family": "nemotron",
+      "params_total": "4b",
+      "licence": "see card (nvidia)",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF); no measured number; EVAL-LANDSCAPE-2027 §1; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "lfm2.5-1.2b-instruct",
+      "state": "enlisted",
+      "family": "lfm",
+      "params_total": "1.2b",
+      "licence": "see card (LiquidAI)",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF LiquidAI/LFM2.5-1.2B-Instruct); no measured number; EVAL-LANDSCAPE-2027 §1; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "smollm3-3b",
+      "state": "enlisted",
+      "family": "smollm",
+      "params_total": "3b",
+      "licence": "see card (HuggingFaceTB)",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF HuggingFaceTB/SmolLM3-3B); no measured number; EVAL-LANDSCAPE-2027 §1; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "minicpm4-0.5b",
+      "state": "enlisted",
+      "family": "minicpm",
+      "params_total": "0.5b",
+      "licence": "see card (openbmb)",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF openbmb/MiniCPM4-0.5B); no measured number; EVAL-LANDSCAPE-2027 §1; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "minicpm4.1-8b",
+      "state": "enlisted",
+      "family": "minicpm",
+      "params_total": "8b",
+      "licence": "see card (openbmb)",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF openbmb/MiniCPM4.1-8B); no measured number; EVAL-LANDSCAPE-2027 §1; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "inkling-2-small",
+      "state": "enlisted",
+      "family": "inkling",
+      "params_total": "594b",
+      "params_active": "17b",
+      "context": 1048576,
+      "licence": "Apache-2.0",
+      "classes": [
+        "language"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF thinkingmachines/Inkling-2-Small): 594B total / 17B active, ~594 GB of tensors — not runnable on 16 GB, enlist-only; EVAL-LANDSCAPE-2027 §7",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "qwen3-embedding-8b",
+      "state": "enlisted",
+      "family": "qwen3",
+      "params_total": "8b",
+      "licence": "Apache-2.0",
+      "classes": [
+        "embedding"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF Qwen/Qwen3-Embedding-8B); no measured number; EVAL-LANDSCAPE-2027 §3/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "pplx-embed-v2-late-9b",
+      "state": "enlisted",
+      "family": "pplx",
+      "params_total": "9b",
+      "licence": "MIT",
+      "classes": [
+        "embedding"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF perplexity-ai/pplx-embed-v2-late-9b); no measured number; EVAL-LANDSCAPE-2027 §3/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "qwen3-vl-embedding-8b",
+      "state": "enlisted",
+      "family": "qwen3",
+      "params_total": "8b",
+      "licence": "Apache-2.0",
+      "classes": [
+        "embedding",
+        "vision"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF Qwen/Qwen3-VL-Embedding-8B); multimodal; no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "embeddinggemma-biomed",
+      "state": "enlisted",
+      "family": "embeddinggemma",
+      "licence": "see card (google)",
+      "classes": [
+        "embedding"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF google/embeddinggemma-biomed); domain biomedical; no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "bilge-embedding-1b",
+      "state": "enlisted",
+      "family": "bilge",
+      "params_total": "1b",
+      "licence": "other (bilge-community-1.0; read the terms)",
+      "classes": [
+        "embedding"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF BILGEM-AI/Bilge-embedding-1B, gated); no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "param2-embedding-1.4b",
+      "state": "enlisted",
+      "family": "param2",
+      "params_total": "1.4b",
+      "licence": "Apache-2.0",
+      "classes": [
+        "embedding"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF bharatgenai/Param2-Embedding-1.4B, gated); no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "wemm-embedding-omni-0.9b",
+      "state": "enlisted",
+      "family": "wemm",
+      "params_total": "0.9b",
+      "licence": "Apache-2.0",
+      "classes": [
+        "embedding",
+        "vision"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF tencent/WeMM-Embedding-Omni-0.9B); omnimodal; no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "granite-embedding-small-english-r2",
+      "state": "enlisted",
+      "family": "granite",
+      "params_total": "48m",
+      "licence": "Apache-2.0",
+      "classes": [
+        "embedding"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF ibm-granite/granite-embedding-small-english-r2); fast-tier candidate; no measured number; EVAL-LANDSCAPE-2027 §3; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "gte-reranker-modernbert-base",
+      "state": "enlisted",
+      "family": "gte",
+      "params_total": "150m",
+      "licence": "Apache-2.0",
+      "classes": [
+        "rerank"
+      ],
+      "runtime": "ort",
+      "evidence": "card (HF Alibaba-NLP/gte-reranker-modernbert-base); fast-tier reranker; no measured number; EVAL-LANDSCAPE-2027 §4/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "nemotron-3.5-rerank-1b",
+      "state": "enlisted",
+      "family": "nemotron",
+      "params_total": "1b",
+      "licence": "other (openmdw-1.1)",
+      "classes": [
+        "rerank"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF nvidia/Nemotron-3.5-Rerank-1B-BF16); no measured number; EVAL-LANDSCAPE-2027 §4/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "nemotron-3.5-rerank-8b",
+      "state": "enlisted",
+      "family": "nemotron",
+      "params_total": "8b",
+      "licence": "other (openmdw-1.1)",
+      "classes": [
+        "rerank"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF nvidia/Nemotron-3.5-Rerank-8B-BF16); no measured number; EVAL-LANDSCAPE-2027 §4; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "zerank-2-reranker",
+      "state": "enlisted",
+      "family": "zerank",
+      "params_total": "4b",
+      "licence": "Apache-2.0",
+      "classes": [
+        "rerank"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF zeroentropy/zerank-2-reranker); no measured number; EVAL-LANDSCAPE-2027 §4/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "qwen3-reranker-4b",
+      "state": "enlisted",
+      "family": "qwen3",
+      "params_total": "4b",
+      "licence": "Apache-2.0",
+      "classes": [
+        "rerank"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF Qwen/Qwen3-Reranker-4B); no measured number; EVAL-LANDSCAPE-2027 §4; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "qwen3-reranker-8b",
+      "state": "enlisted",
+      "family": "qwen3",
+      "params_total": "8b",
+      "licence": "Apache-2.0",
+      "classes": [
+        "rerank"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF Qwen/Qwen3-Reranker-8B); no measured number; EVAL-LANDSCAPE-2027 §4; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "mxbai-rerank-base-v2",
+      "state": "enlisted",
+      "family": "mxbai",
+      "params_total": "base",
+      "licence": "Apache-2.0",
+      "classes": [
+        "rerank"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF mixedbread-ai/mxbai-rerank-base-v2); GGUF via mradermacher (not checked); no measured number; EVAL-LANDSCAPE-2027 §4; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "mxbai-rerank-large-v2",
+      "state": "enlisted",
+      "family": "mxbai",
+      "params_total": "large",
+      "licence": "Apache-2.0",
+      "classes": [
+        "rerank"
+      ],
+      "runtime": "llama.cpp",
+      "evidence": "card (HF mixedbread-ai/mxbai-rerank-large-v2); no measured number; EVAL-LANDSCAPE-2027 §4; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "hs-rerank-1",
+      "state": "enlisted",
+      "family": "hs",
+      "params_total": "114m",
+      "licence": "MIT",
+      "classes": [
+        "rerank"
+      ],
+      "runtime": "ort",
+      "evidence": "card (HF hindsight-ai/hs-rerank-1, int8 ONNX only — needs an ONNX path); no measured number; EVAL-LANDSCAPE-2027 §4/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
+    },
+    {
+      "id": "colbertv2",
+      "state": "enlisted",
+      "family": "colbert",
+      "licence": "MIT",
+      "classes": [
+        "rerank"
+      ],
+      "runtime": "other (ColBERT late interaction)",
+      "evidence": "card (HF colbert-ir/colbertv2.0); needs a ColBERT runtime, not llama.cpp rerank; no measured number; EVAL-LANDSCAPE-2027 §4/§5; ORD-216",
+      "record": "D367",
+      "fit": {}
     }
   ]
 }
