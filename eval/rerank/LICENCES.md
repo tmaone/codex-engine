@@ -36,3 +36,17 @@ permissive (Apache-2.0 / MIT).
 - Two GGUF downloads for this order (bge-reranker-v2-m3 FP16 1.16 GB, ms-marco-MiniLM-L6-v2 Q8_0
   25 MB) landed in `/Volumes/ext/models/reranker-eval/`, the models root, never in the repo.
 - `zerank-2` was named in the order as "verify licence on the card": the card says apache-2.0.
+
+## ORD-216 continuation A (checked 2027-01-02, HF API cardData)
+
+| candidate | HF id | licence (card) | state |
+|---|---|---|---|
+| gte-reranker-modernbert-base | `Alibaba-NLP/gte-reranker-modernbert-base` | apache-2.0 | measured — jolleyboy GGUF Q8_0 161 MB (new pick) |
+| mxbai-rerank-base-v2 | `mixedbread-ai/mxbai-rerank-base-v2` | apache-2.0 | GGUF Q8_0 531 MB (DevQuasar-11) fetched, queued |
+| mxbai-rerank-large-v2 | `mixedbread-ai/mxbai-rerank-large-v2` | apache-2.0 | GGUF Q8_0 1.65 GB (mradermacher) fetched, queued |
+| nemotron-3.5-rerank-1b | `nvidia/Nemotron-3.5-Rerank-1B-BF16` | other — `openmdw-1.1` (OpenMDW License Agreement v1.1) | GGUF f16 2.29 GB (vitalyff) fetched, queued; terms-conditioned |
+| nemotron-3.5-rerank-8b | `nvidia/Nemotron-3.5-Rerank-8B-BF16` | other — `openmdw-1.1` | GGUF rank Q4_K_M 4.90 GB (netprojects) fetched, queued; terms-conditioned |
+| qwen3-reranker-4b | `Qwen/Qwen3-Reranker-4B` | apache-2.0 | GGUF Q4_K_M 2.50 GB (mradermacher) fetched, queued |
+| qwen3-reranker-8b | `Qwen/Qwen3-Reranker-8B` | apache-2.0 | GGUF Q4_K_M 5.03 GB (mradermacher) fetched, queued |
+| zerank-2 | `zeroentropy/zerank-2-reranker` | apache-2.0 | GGUF Q4_K_M 2.50 GB (mradermacher) fetched, queued |
+| hs-rerank-1 | `hindsight-ai/hs-rerank-1` | mit | ONNX int8 only, no GGUF; no python onnxruntime; not measured |

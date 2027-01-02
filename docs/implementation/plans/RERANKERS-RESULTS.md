@@ -120,3 +120,42 @@ Qwen3-Reranker 4B/8B (Apache-2.0, runnable at Q8/Q4 — not fetched), mxbai-rera
 gte-multilingual-reranker-base, zerank-2, Nemotron-3.5-Rerank 1B/8B, hs-rerank-1 (ONNX only),
 ColBERTv2 (late interaction), Jina v2/v3.5, bge-reranker-v2-m3 in harness (its spot scores look
 like ms-marco's degraded rank-pooling output — carried).
+
+## 8. ORD-216 continuation A — the fast-tier candidate measured (2027-01-02)
+
+Harness: `eval/rerank/rerank_eval.py`, top-50 docs of the `qwen3` (Qwen3-Embedding 0.6B) and `bge`
+(bge-small incumbent) stage-1 lists, doc passage 512 chars, `llama-server --reranking` from the
+**v1.3.0-dev full build (f1abd29)** (earlier rows used the Homebrew 1.2.0 binary; noted). The saved
+stage-1 vec files predate the chunker's empty-chunk fix (one empty chunk, doc D0296, old index
+1710); the harness now remaps old chunk indices to the current 2790-chunk list. Stage-1 scores
+reproduce the baseline exactly (qwen3 0.5801 / bge 0.4451).
+
+| reranker (licence) | file | source | stage-1 nDCG@10 | reranked nDCG@10 | Δ | reranked MRR | R@10 | p50 per 50-doc query | docs/s | RSS |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **gte-reranker-modernbert-base** (Apache-2.0) | Q8_0, 161 MB | qwen3 | 0.5801 | **0.6371** | +0.0570 | 0.7983 | 0.6131 | 5.96 s | 7.6 | 285.7 MB |
+| | | bge | 0.4451 | **0.6042** | +0.1591 | 0.7624 | 0.5673 | 6.44 s | 7.0 | |
+| Qwen3-Reranker 0.6B (baseline, Apache-2.0) | Q8_0, 0.6 GB | qwen3 | 0.5801 | 0.6235 | +0.0434 | 0.7767 | 0.6312 | 25.5 s | 1.9 | 280.5 MB |
+| | | bge | 0.4451 | 0.5697 | +0.1246 | — | — | 26.9 s | 1.8 | |
+| mxbai-rerank-base-v2 (Apache-2.0) | Q8_0, 531 MB | qwen3 | 0.5801 | **0.0663** (degraded) | −0.5138 | 0.1441 | 0.0934 | 13.8 s | 3.6 | — |
+| | | bge | 0.4451 | **0.0639** (degraded) | −0.3812 | 0.1300 | 0.0999 | 15.1 s | — | |
+
+**Verdict — the pick changes.** gte-reranker-modernbert-base beats Qwen3-Reranker 0.6B on both
+sources (qwen3 0.6371 vs 0.6235; bge 0.6042 vs 0.5697), at **~4.3× the throughput** (5.96 s vs
+25.5 s p50 per 50-doc query; 7.6 vs 1.9 docs/s) and the same RSS (286 vs 281 MB), on a 150 MB
+Apache-2.0 model. New **long-run pick: gte-reranker-modernbert-base (Apache-2.0)**;
+fallback **Qwen3-Reranker 0.6B (Apache-2.0)**.
+
+**mxbai-rerank-base-v2 — degraded in this harness (troubleshooting recorded).** Both sources
+collapse below stage-1 (nDCG@10 0.0663 / 0.0639); the server returned 1 score per document with
+no errors (21,200 slot releases, `truncated = 0`), and a 3-doc CPU probe ran the right way
+(scores −0.27, −0.70, −0.70, ranked correctly). The model's card prompt format (query/doc
+instruction) is not applied by llama-server's `/v1/rerank` template here — same class as the
+ms-marco-MiniLM degraded row. Recorded, not adopted; a prompt-template fallback is the next thing
+to try before judging the model.
+
+Still queued in this continuation (`eval/rerank/run_unmeasured.sh`, sequential, one GPU run at a
+time): mxbai-rerank large-v2 (Q8), Nemotron-3.5-Rerank 1B (f16), Qwen3-Reranker 4B (Q4_K_M),
+zerank-2 (Q4_K_M), Nemotron-3.5-Rerank 8B rank (Q4_K_M), Qwen3-Reranker 8B (Q4_K_M) — GGUFs fetched
+to `/Volumes/ext/models/reranker-eval/`; results to follow as they finish. hs-rerank-1 (int8 ONNX
+only, no GGUF): no python `onnxruntime` on this host and no ONNX rerank harness — recorded, not
+measured.

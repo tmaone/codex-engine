@@ -1,0 +1,64 @@
+{
+  "reranker": "gte-modernbert",
+  "gguf": "/Volumes/ext/models/reranker-eval/gte-modernbert-q8_0.gguf",
+  "top": 50,
+  "doc_chars": 512,
+  "workers": 4,
+  "sources": {
+    "qwen3": {
+      "stage1": {
+        "recall@1": 0.1995,
+        "recall@5": 0.4758,
+        "recall@10": 0.6199,
+        "mrr": 0.6883,
+        "ndcg@10": 0.5801
+      },
+      "reranked": {
+        "recall@1": 0.2649,
+        "recall@5": 0.5159,
+        "recall@10": 0.6131,
+        "mrr": 0.7983,
+        "ndcg@10": 0.6371
+      },
+      "latency": {
+        "rerank_ms_p50": 5962.0,
+        "rerank_ms_p95": 10064.6,
+        "docs": 10600,
+        "ms_per_query_50docs": 6575.9,
+        "docs_per_sec": 7.6
+      }
+    },
+    "bge": {
+      "stage1": {
+        "recall@1": 0.1586,
+        "recall@5": 0.3465,
+        "recall@10": 0.4739,
+        "mrr": 0.5566,
+        "ndcg@10": 0.4451
+      },
+      "reranked": {
+        "recall@1": 0.2734,
+        "recall@5": 0.4991,
+        "recall@10": 0.5673,
+        "mrr": 0.7624,
+        "ndcg@10": 0.6042
+      },
+      "latency": {
+        "rerank_ms_p50": 6444.3,
+        "rerank_ms_p95": 10482.5,
+        "docs": 10600,
+        "ms_per_query_50docs": 7187.5,
+        "docs_per_sec": 7.0
+      }
+    }
+  },
+  "server_rss_mb_peak": 285.7,
+  "engine": "llama-server /Users/mds/.hermes/tools/llama.cpp-v1.3.0/build-full/bin/llama-server --reranking -c 8192 -ngl 99 -np 4",
+  "set": "eval/embed/MANIFEST.json (531 docs, 212 queries)",
+  "host": {
+    "cpu": "Apple M1",
+    "cores": 8,
+    "ram_mb": 16384,
+    "os": "macOS 26.1 aarch64"
+  }
+}

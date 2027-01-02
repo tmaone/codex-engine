@@ -21,8 +21,8 @@ Order: ORD-216 (T220) · Record: D0367 · Engine results:
 
 | item | state | reason |
 |---|---|---|
-| unmeasured embedders (8) | open | not downloaded/run this sitting |
-| unmeasured rerankers (8) | open | not downloaded/run this sitting |
+| unmeasured embedders (8) | **CLOSED (D0370, continuation A)** | 6 measured on the frozen set: granite-small-r2 0.5631/0.8077, EmbeddingGemma-biomed 0.4705/0.7952, Bilge-1B 0.3534/0.6870, WeMM-Omni-0.9B 0.5135/0.8052, Qwen3-Embedding-8B Q4 0.5750/0.8331, Qwen3-VL-Embedding-8B Q4 0.5607/0.8092 — none beats voyage-4-nano (0.6085/0.8362); 2 recorded: pplx-embed-v2-late-9b (no GGUF for late-9b, llama.cpp has no `pplx` arch), Param2-1.4B (no GGUF; custom modeling code) |
+| unmeasured rerankers (8) | **PARTIAL (D0370, continuation A)** | measured: gte-reranker-modernbert-base → **new pick** (qwen3 0.6371 vs 0.6235, bge 0.6042 vs 0.5697, 4.3× faster, Apache-2.0, Q8 161 MB); mxbai-base-v2 degraded (0.0663/0.0639, prompt-template class, recorded). Queued (GGUFs fetched, driver sequential): mxbai-large-v2, Nemotron-3.5-Rerank 1B, Qwen3-Reranker 4B, zerank-2, Nemotron-3.5-Rerank 8B rank, Qwen3-Reranker 8B. hs-rerank-1: ONNX int8 only, no GGUF, no python onnxruntime — recorded not measured |
 | LLM wave-3 and 35B-class peers | open | entered `enlisted`; not downloaded/run this sitting |
 | Strata on Qwen4-35B-A3B + tuning/thinking/8K/gate | open | scan says ready to start; server run not done |
 | Inkling variants IQ2_S / Q2_K_XL / IQ2_XXS / MLX | open | only UD-IQ1_S measured |

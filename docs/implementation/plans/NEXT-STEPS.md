@@ -1173,3 +1173,21 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   gate/thinking/8K/tuning) and gate subset on Strata for Inkling; Inkling variants ISTA IQ2_S,
   Q2_K_XL, Xylolabs IQ2_XXS, lmstudio MLX. All were entered `enlisted` in the roster; no numbers
   were invented.
+
+## T220 continuation A — the vector half (ORD-216, 2027-01-02)
+
+- **Done**: embedders 6/8 measured (`EMBEDDERS-RESULTS.md` §The unmeasured eight, D0370):
+  granite-small-r2 0.5631/0.8077, EmbeddingGemma-biomed 0.4705/0.7952, Bilge-1B 0.3534/0.6870,
+  WeMM-Omni-0.9B 0.5135/0.8052, Qwen3-Embedding-8B Q4 0.5750/0.8331 (84 min corpus, 289 ms/query,
+  RSS 5.8 GB), Qwen3-VL-Embedding-8B Q4 0.5607/0.8092 — none beats voyage-4-nano (0.6085/0.8362);
+  pplx-embed-v2-late-9b (no GGUF for late-9b; no `pplx` arch in llama.cpp) and Param2-1.4B (no
+  GGUF; custom modeling code) recorded. Rerankers: **gte-reranker-modernbert-base measured and
+  becomes the pick** (qwen3 0.6371 vs 0.6235, bge 0.6042 vs 0.5697, 5.96 s vs 25.5 s p50, Apache-2.0
+  Q8 161 MB, RSS 286 MB); mxbai-base-v2 degraded (0.0663/0.0639; prompt template class).
+  Harness fixes: `rerank_eval.py` missing `import os`; empty-chunk vec-index remap (doc D0296, old
+  index 1710 → 2790-chunk list). Record D0370; commit `8cc9042` + follow-up.
+- **Open**: rerank queue still running (`eval/rerank/run_unmeasured.sh`): mxbai-large-v2,
+  Nemotron-3.5-Rerank 1B (openmdw-1.1), Qwen3-Reranker 4B, zerank-2, Nemotron-3.5-Rerank 8B rank,
+  Qwen3-Reranker 8B (GGUFs fetched in `/Volumes/ext/models/reranker-eval/`); hs-rerank-1 ONNX
+  path (install onnxruntime + a harness; not built). Part B (LLM wave-3, 35B peers, Strata on
+  Qwen4, Inkling variants) waits.

@@ -148,6 +148,37 @@ def main() -> int:
           file=sys.stderr)
 
     source_names = [s.strip() for s in args.sources.split(",") if s.strip()]
+    # chunk-index alignment: the saved vec.npz were embedded when chunk_text emitted one
+    # empty chunk (doc 399 / D0296, old index 1710, old count 6, now 5), so old indices
+    # >= 1711 are shifted. Map old indices to the current 2790-chunk list before ranking.
+    align_src = SOURCES["qwen3"] if source_names and source_names[0] == "hybrid" else SOURCES[source_names[0]]
+    align_npz = np.load(align_src, allow_pickle=True)
+    al_owner = [int(x) for x in align_npz["owner"]]
+    al_old_count = [0] * len(docs_raw)
+    al_first_old: dict[int, int] = {}
+    for i, o in enumerate(al_owner):
+        al_old_count[o] += 1
+        al_first_old.setdefault(o, i)
+    al_new_counts = [len(chunk_text(d["text"], 1024)) for d in docs_raw]
+    al_new_start = [0] * len(docs_raw)
+    acc = 0
+    for di in range(len(docs_raw)):
+        al_new_start[di] = acc
+        acc += al_new_counts[di]
+    assert acc == len(chunks), (acc, len(chunks))
+    al_new_owner: list[int] = []
+    for di in range(len(docs_raw)):
+        al_new_owner.extend([di] * al_new_counts[di])
+
+    def remap(i: int) -> int:
+        di = al_owner[i]
+        p = i - al_first_old[di]
+        nn = al_new_counts[di]
+        if al_old_count[di] == nn + 1:
+            p = p - 1 if p >= 1 else 0
+        p = max(0, min(p, nn - 1))
+        return al_new_start[di] + p
+
     # build candidate lists per source: list of ([doc ids], {doc: chunk idx})
     per_source: dict[str, list[tuple[list[str], dict[str, int]]]] = {}
     for s in source_names:
@@ -162,7 +193,8 @@ def main() -> int:
         lists = []
         for qi in range(len(queries)):
             order = list(np.argsort(-S[qi], kind="stable")[:800])
-            lists.append(collapse(order, owner_idx, doc_ids, args.top))
+            docs_k, cof = collapse(order, owner_idx, doc_ids, args.top)
+            lists.append((docs_k, {d: remap(i) for d, i in cof.items()}))
         per_source[s] = lists
         print(f"[{args.name}] source {s}: stage-1 done", file=sys.stderr)
     if "hybrid" in source_names:
@@ -175,10 +207,10 @@ def main() -> int:
         bm = BM25(chunks)
         lists = []
         for qi, q in enumerate(queries):
-            order = list(np.argsort(-S[qi], kind="stable")[:800])
+            order = [remap(int(i)) for i in np.argsort(-S[qi], kind="stable")[:800]]
             bs = bm.scores(q["query"])
             bm_order = list(np.argsort(-np.asarray(bs), kind="stable")[:800])
-            lists.append(collapse(rrf_fuse([order, bm_order]), owner_idx, doc_ids, args.top))
+            lists.append(collapse(rrf_fuse([order, bm_order]), al_new_owner, doc_ids, args.top))
         per_source["hybrid"] = lists
         print(f"[{args.name}] source hybrid: stage-1 done", file=sys.stderr)
 
