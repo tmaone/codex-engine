@@ -41,12 +41,12 @@ if [ ! -x "$BIN" ] || [ -n "$(find "$REPO/crates/codex-index/src" "$REPO/crates/
 fi
 
 if [ "$MODE" = idle ]; then
-  OUT="$RESULT_DIR/m3-semantic-idle-rss.json"
+  OUT=${CODEX_M3_OUT:-"$RESULT_DIR/m3-semantic-idle-rss.json"}
   "$BIN" --release "$RELEASE" --subset eval/semantic/subset.json --cache-dir "$CACHE" \
     --embedder "$EMBEDDER" --idle --json "$OUT" $EXTRA >/dev/null
   echo "wrote $OUT"
 else
-  OUT="$RESULT_DIR/m3-semantic-eval.json"
+  OUT=${CODEX_M3_OUT:-"$RESULT_DIR/m3-semantic-eval.json"}
   "$BIN" --release "$RELEASE" --subset eval/semantic/subset.json --cache-dir "$CACHE" \
     --embedder "$EMBEDDER" --limit 10 --json "$OUT" $EXTRA >/dev/null
   echo "wrote $OUT"

@@ -29,4 +29,5 @@ serde_json = "1"
 tantivy = "0.27"
 
 [dev-dependencies]
+ort = "=2.0.0-rc.15"
 tempfile = "3"

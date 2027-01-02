@@ -1,0 +1,44 @@
+{
+  "schema": "codex-m3-idle-rss-v1",
+  "date": "2027-01-02T00:03:54Z",
+  "commit": "d412667",
+  "host": {
+    "cpu": "Apple M1",
+    "memsize_bytes": "17179869184",
+    "os": "27.3.1",
+    "arch": "aarch64"
+  },
+  "embedder": "real",
+  "contract_hash": "d4e556f537822ef92a1c490fc82d6c070ca7fdb8311f796e8f2f78c64b555971",
+  "cards": 3539,
+  "units": 3539,
+  "index_dir": "/Users/mds/.hermes/cache/scratch/m3-eval-cache/cards-eval/index",
+  "index_bytes": 10162617,
+  "sidecar_dir": "/Users/mds/.hermes/cache/scratch/m3-eval-cache/cards-eval/index/semantic",
+  "sidecar_bytes": 2000783,
+  "sidecar_stats": null,
+  "warm": {
+    "loaded": true,
+    "loads": 1,
+    "rss_kb": 273792,
+    "rss_mb": 267.375
+  },
+  "idle": {
+    "loaded": false,
+    "loads": 1,
+    "unloads": 1,
+    "idle_unloads": 1,
+    "idle_unload_secs": 302,
+    "waited_s": 302,
+    "rss_kb": 273728,
+    "rss_mb": 267.3125
+  },
+  "gate": {
+    "g3_idle_rss_mb": {
+      "threshold": 60.0,
+      "measured": 267.3125,
+      "observed_unload": true,
+      "pass": false
+    }
+  }
+}

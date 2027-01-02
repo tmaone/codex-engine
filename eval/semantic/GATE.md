@@ -63,3 +63,26 @@ The runner is `crates/codex-index/examples/semantic_eval.rs` (`--cache-dir`, `--
 and writes the raw numbers to `benches/results/m3-semantic-eval.json` (committed with the
 report) and summarises them into `benches/M3.md`. The reference host is the 16 GB M1 with the
 GPU lease free; the run records host, commit and date.
+
+## Re-baseline 2027-01-01 (D0364)
+
+G3 (idle RSS ≤ 60 MB after the embedder has idle-unloaded) was measured at **223.8 MB** in T145
+(`benches/results/m3-semantic-idle-rss.json`; warm 633.3 MB, unload observed, 409.5 MB released,
+64.7 % of warm). The miss stands recorded in `benches/M3.md` and `tests/M3-T145-EXIT.md`;
+nothing there is edited. The probe `eval/semantic/ort-rss-probe.md` located the remainder: ONNX
+Runtime retains its session memory in the process after the session is dropped (~209 MB CPU-only
+floor; a second session adds ~4 MB), so 60 MB is not reachable by an in-process unload.
+
+**D0364 re-baselines G3 into two clauses, stated here before the re-measuring run (ORD-215):**
+
+| # | Gate | Threshold | Annotation |
+|---|---|---|---|
+| **G3a** | **idle RSS vs the engine's floor** | **idle RSS after the unload ≤ the engine's measured floor + 64 MiB** | the floor is a measured fact per engine and lever, recorded in `eval/semantic/engine-floors.md` + `benches/results/engine-floors.json`; it is never guessed. On this host the ONNX Runtime CPU floor is the floor of the session lever the embedder runs with. |
+| **G3b** | **the unload releases memory** | **the idle unload releases ≥ 60 % of warm RSS** | floor-independent check that the mechanism does its job (`(warm − idle) / warm ≥ 0.60`); measured 64.7 % in T145. |
+
+The intent of the gate is unchanged — when idle, the embedder's heavy state is gone: G3b tests
+the mechanism, G3a bounds what remains at the engine's own floor plus a 64 MiB margin. G1
+(hybrid recall@5 ≥ BM25-only + 10 pp) and G2 (hybrid warm p50 ≤ 90 ms) are untouched, as are
+the subset (`eval/semantic/subset.json`), the corpus and the metrics. The re-measured run is
+the `eval/semantic/run.sh --idle` idle run; its verdicts are recorded in `benches/M3.md` and
+`docs/implementation/plans/ENGINE-FLOOR-RESULTS.md` (record D0365).

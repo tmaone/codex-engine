@@ -1,0 +1,157 @@
+{
+  "schema": "codex-m3-semantic-eval-v1",
+  "date": "2027-01-01T23:58:48Z",
+  "commit": "d412667",
+  "host": {
+    "cpu": "Apple M1",
+    "memsize_bytes": "17179869184",
+    "os": "27.3.1",
+    "arch": "aarch64"
+  },
+  "corpus": {
+    "release": "data/lingual/releases/2026-12-26.3/records/card.description.jsonl",
+    "cards": 3539,
+    "programs": 1333,
+    "snapshots": 9
+  },
+  "subset": {
+    "path": "eval/semantic/subset.json",
+    "counts": {
+      "total": 218,
+      "capability": 68,
+      "intent": 150
+    }
+  },
+  "embedder": {
+    "kind": "real",
+    "contract_hash": "d4e556f537822ef92a1c490fc82d6c070ca7fdb8311f796e8f2f78c64b555971",
+    "degraded": null
+  },
+  "index": {
+    "built": false,
+    "bytes": 10162617,
+    "build_stage_ms": 1.1145420000000001
+  },
+  "sidecar": {
+    "built": false,
+    "units": 3539,
+    "namespace": "d4e556f537822ef92a1c490fc82d6c070ca7fdb8311f796e8f2f78c64b555971",
+    "contract_hash": "d4e556f537822ef92a1c490fc82d6c070ca7fdb8311f796e8f2f78c64b555971",
+    "bytes": 2000717,
+    "unit_kind": "cards",
+    "built_at": "2027-01-01T10:44:36Z",
+    "build_ms": 371545,
+    "ms_per_unit": 104.98587171517376,
+    "eval_self_recall_at_1": "8/8",
+    "source_digest": "218d51a1ac61e7addce9e7e37912dc77d4dabc107b7efae26429e285f7386f35",
+    "stats": null
+  },
+  "limit": 10,
+  "metrics": {
+    "lexical": {
+      "overall": {
+        "n": 218,
+        "recall_at_1": 0.09469200524246396,
+        "recall_at_5": 0.21626930588749263,
+        "recall_at_10": 0.34484088271864854,
+        "ndcg_at_10": 0.20439911615737585,
+        "mrr": 0.17205839522353286
+      },
+      "capability": {
+        "n": 68,
+        "recall_at_1": 0.1565126050420168,
+        "recall_at_5": 0.23745159828637336,
+        "recall_at_10": 0.39963694753919665,
+        "ndcg_at_10": 0.2709199451238975,
+        "mrr": 0.26410480859010266
+      },
+      "intent": {
+        "n": 150,
+        "recall_at_1": 0.06666666666666667,
+        "recall_at_5": 0.20666666666666667,
+        "recall_at_10": 0.32,
+        "ndcg_at_10": 0.174243007025886,
+        "mrr": 0.13033068783068785
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "n": 218,
+        "recall_at_1": 0.2766132140929766,
+        "recall_at_5": 0.43284960302634345,
+        "recall_at_10": 0.5442944973396524,
+        "ndcg_at_10": 0.405070791582513,
+        "mrr": 0.38824268239405874
+      },
+      "capability": {
+        "n": 68,
+        "recall_at_1": 0.3867894216510134,
+        "recall_at_5": 0.5053119626432775,
+        "recall_at_10": 0.5684735355888857,
+        "ndcg_at_10": 0.5140090930727793,
+        "mrr": 0.5783263305322128
+      },
+      "intent": {
+        "n": 150,
+        "recall_at_1": 0.22666666666666666,
+        "recall_at_5": 0.4,
+        "recall_at_10": 0.5333333333333333,
+        "ndcg_at_10": 0.3556854282402593,
+        "mrr": 0.30207142857142855
+      }
+    }
+  },
+  "delta_pp": {
+    "recall_at_1": 18.192120885051267,
+    "recall_at_5": 21.65802971388508,
+    "recall_at_10": 19.945361462100387,
+    "ndcg_at_10": 20.067167542513715,
+    "mrr": 21.618428717052588,
+    "capability_recall_at_5": 26.786036435690413,
+    "intent_recall_at_5": 19.333333333333336
+  },
+  "provenance": {
+    "queries_with_both_lists": 177,
+    "results_both_lists": 1286,
+    "results_dense_only": 348,
+    "results_lexical_only": 546,
+    "dense_unresolved_total": 0
+  },
+  "latency_ms": {
+    "hybrid_warm": {
+      "n": 218,
+      "min": 6.951167,
+      "p50": 9.197042000000001,
+      "p95": 19.823833,
+      "max": 23.876334,
+      "mean": 10.399065587155965
+    },
+    "lexical": {
+      "n": 218,
+      "min": 1.436208,
+      "p50": 1.786791,
+      "p95": 3.0526669999999996,
+      "max": 26.370917000000002,
+      "mean": 2.139834899082568
+    },
+    "hybrid_cold_ms": 128.429709
+  },
+  "build_ms": 2.5604579999999997,
+  "gate": {
+    "g1_margin_pp": {
+      "threshold": 10.0,
+      "measured": 21.65802971388508,
+      "pass": true
+    },
+    "g2_p50_ms": {
+      "threshold": 90.0,
+      "measured": 9.197042000000001,
+      "pass": true
+    },
+    "g3_idle_rss_mb": {
+      "threshold": 60.0,
+      "measured": null,
+      "pass": null
+    }
+  }
+}

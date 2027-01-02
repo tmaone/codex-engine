@@ -27,6 +27,12 @@ pub struct OrtConfig {
     pub intra_op_threads: usize,
     /// Idle seconds before the session unloads (default [`IDLE_UNLOAD_SECS`], 300).
     pub idle_unload_secs: u64,
+    /// Pin the session to the CPU execution provider (default `true`; ORD-215 / T219 floor
+    /// lever). The auto device selection registers the host's accelerator EPs (CoreML NPU/GPU on
+    /// Darwin) and retains ~532 MB after the session is dropped; a CPU-pinned session retains
+    /// ~209 MB — the measured floor (`eval/semantic/engine-floors.md`). Arena off, one thread and
+    /// spinning off do not lower the floor and are not exposed.
+    pub cpu_only: bool,
 }
 
 impl Default for OrtConfig {
@@ -34,6 +40,7 @@ impl Default for OrtConfig {
         Self {
             intra_op_threads: 4,
             idle_unload_secs: IDLE_UNLOAD_SECS,
+            cpu_only: true,
         }
     }
 }
@@ -122,6 +129,23 @@ impl OrtEmbedder {
         let mut builder = builder
             .with_intra_threads(self.config.intra_op_threads.max(1))
             .map_err(|error| ModelError::Load(error.to_string()))?;
+        if self.config.cpu_only {
+            // ORD-215 (T219): pin the CPU execution provider — the default device selection adds
+            // the host accelerators (CoreML on Darwin) and retains ~532 MB after unload vs
+            // ~209 MB CPU-only.
+            let devices: Vec<ort::device::Device<'_>> = env
+                .devices()
+                .filter(|device| device.hardware_device().ty() == ort::memory::DeviceType::CPU)
+                .collect();
+            if devices.is_empty() {
+                return Err(ModelError::Load(
+                    "no CPU execution provider device is available".to_string(),
+                ));
+            }
+            builder = builder
+                .with_devices(devices, None)
+                .map_err(|error| ModelError::Load(error.to_string()))?;
+        }
         // no custom ops are registered: the shipped graph uses only standard ONNX operators
         let session = builder
             .commit_from_file(&self.model.model_path)

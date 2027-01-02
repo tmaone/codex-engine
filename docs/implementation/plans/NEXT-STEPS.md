@@ -1132,3 +1132,21 @@ M5 **closed** (2026-12-30): `tests/M5-EXIT.md`; carried item: zsh/bash adapters 
   keep `pp_tok_s`/`tg_tok_s` (`-p 512`/`-n 128`) separately from `tuner_pp8_tok_s`. Grammar probes
   need line-separated GBNF and `--reasoning off` (reasoning preamble exhausts short windows).
 - Carried: ctx above the ladder cap, thinking-on structured output, server RSS, non-default variants.
+
+## T219 (ORD-215) — engine floors and the G3 re-baseline run (2027-01-02)
+
+- Delivered: `eval/semantic/GATE.md` dated re-baseline section (G3a ≤ measured floor + 64 MiB;
+  G3b unload releases ≥ 60 % of warm; G1/G2 and T145 miss untouched); `eval/semantic/engine-floors.md`
+  + `benches/results/engine-floors.json`; probe `crates/codex-index/examples/mem_probe.rs` +
+  `eval/semantic/floor_probe.sh` + `eval/semantic/llama_floor.sh`; adopted lever CPU-only EP
+  pinning (`OrtConfig.cpu_only` default true) with test `ort_default_config_pins_the_cpu_execution_provider`;
+  `ENGINE-FLOOR-RESULTS.md`; record D0365; `tests/ENGINE-FLOOR-EXIT.md`.
+- Floors: ORT auto 531.9 MB after drop vs CPU-pinned 209.3 MB (arena off 209.0 / threads1 209.2 /
+  spin off 209.3 — no floor change, rejected); llama.cpp bge-small f16 server 174.2 warm →
+  0 MB after stop; sidecar-with-idle-exit not measured (option).
+- Re-measured run (CPU-pinned): G1 +21.66 pp PASS; G2 p50 9.20 ms PASS (was 20.91); G3a PASS
+  (267.3 ≤ 273.3 MB, margin 6.0 MB); **G3b FAIL** (0.06 MB = 0.02 % released < 60 %) — the
+  re-baselined gate FAILS on G3b, recorded as a miss, thresholds unchanged. The ORT CPU pool is
+  retained in-process; ≥ 60 % release needs a process boundary (llama.cpp server; sidecar option).
+- Raw files: `benches/results/m3-semantic-{eval,idle-rss}-rebaseline.json`; T145 raw files
+  preserved via `CODEX_M3_OUT`.

@@ -1318,6 +1318,7 @@ dependencies = [
  "codex-proto",
  "codex-redact",
  "nucleo-matcher",
+ "ort",
  "serde",
  "serde_json",
  "tantivy",

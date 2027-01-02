@@ -188,6 +188,40 @@ fn a_sha256_mismatch_degrades_with_the_reason_recorded() {
     assert!(embedder.available(), "{:?}", embedder.degradation());
 }
 
+/// ORD-215 (T219) adopted floor lever: the shipped config pins the CPU execution provider by
+/// default, and a CPU-pinned session loads and embeds with the real model when present.
+#[test]
+fn ort_default_config_pins_the_cpu_execution_provider() {
+    let config = OrtConfig::default();
+    assert!(
+        config.cpu_only,
+        "cpu_only is the default floor lever (ORD-215)"
+    );
+    let embedder = OrtEmbedder::from_env();
+    assert!(embedder.config().cpu_only);
+    if !embedder.available() {
+        eprintln!(
+            "SKIPPED (real model): {}",
+            embedder
+                .degradation()
+                .map(|d| d.reason)
+                .unwrap_or_else(|| "degraded".to_string())
+        );
+        return;
+    }
+    let vectors = embedder
+        .embed(&["a cpu-pinned embedding", "second text"])
+        .expect("cpu-pinned embed");
+    assert_eq!(vectors.len(), 2);
+    for vector in &vectors {
+        assert_eq!(vector.len(), 384);
+        assert!((l2_norm(vector) - 1.0).abs() < 1e-4, "L2 normalised");
+    }
+    let state: RuntimeState = embedder.state();
+    assert!(state.loaded);
+    assert_eq!(state.loads, 1);
+}
+
 /// The real model: when bge-small-en-v1.5 resolves from `CODEX_MODEL_DIR` / the config home /
 /// `~/.cache/codex/models`, embed through `OrtEmbedder`; otherwise the test is skipped with the
 /// resolution reason printed (D7).
