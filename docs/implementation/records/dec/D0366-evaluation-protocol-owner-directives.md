@@ -25,8 +25,13 @@ follows (T217, T219, T220):
 3. **The engine is the latest, fully featured.** Use the newest llama.cpp release build from source
    with all features enabled (Metal, Accelerate, BLAS, native, CPU repack, dynamic backends,
    OpenSSL, server, tools) and rebuild when a recent PR is the bottleneck — don't let a stale
-   Homebrew build bound what can be measured (`~/.hermes/tools/llama.cpp-v1.3.0/build-full`,
-   1.3.0-dev build 1 commit f1abd29).
+   Homebrew build bound what can be measured. **Engine reference (owner update, 2027-01-02):**
+   Homebrew `llama.cpp` built from git master HEAD — 1.3.0-dev build 13900, commit 02d8662d5 —
+   at `/opt/homebrew/bin/llama-server` (Metal + BLAS/Accelerate backends; llguidance integrated for
+   grammar / JSON-schema constrained decoding). The older `~/.hermes/tools/llama.cpp-v1.3.0`
+   build (1.3.0-dev build 1, f1abd29) is gone after the Hermes update; eval defaults point at
+   `/opt/homebrew/bin` (`LLAMA_SERVER` / `LLAMA_CPP_BIN` still override). Grammar / JSON-schema
+   caps (`eval/caps/probe_caps.py`) are re-probed with the new engine.
 4. **Sequential measurements.** One GPU-using run at a time (GPU leases are exclusive); the
    evaluations wait rather than compete.
 5. **Time is not the constraint; the evaluation is.** Exceptions to an order's scope are allowed

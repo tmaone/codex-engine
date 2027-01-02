@@ -9,7 +9,7 @@ set -eu
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$REPO"
 
-B=${LLAMA_BIN:-$HOME/.hermes/tools/llama.cpp-v1.3.0/build-full/bin}
+B=${LLAMA_BIN:-/opt/homebrew/bin}
 MODEL=${LLAMA_EMBED_MODEL:-/Volumes/ext/models/embedder-eval/bge-small-en-v1.5-f16.gguf}
 OUT=${1:-benches/results/engine-floors.json}
 PORT=${LLAMA_FLOOR_PORT:-18231}

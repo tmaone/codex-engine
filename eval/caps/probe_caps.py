@@ -29,7 +29,7 @@ from pathlib import Path
 
 HOME = os.environ.get("HOME", "/Users/mds")
 CODEX = os.environ.get("CODEX_BIN", "target/debug/codex")
-ENGINE_BIN = os.environ.get("LLAMA_CPP_BIN", f"{HOME}/.hermes/tools/llama.cpp-v1.3.0/build-full/bin")
+ENGINE_BIN = os.environ.get("LLAMA_CPP_BIN", "/opt/homebrew/bin")
 CLI = os.path.join(ENGINE_BIN, "llama-cli")
 BENCH = os.path.join(ENGINE_BIN, "llama-bench")
 

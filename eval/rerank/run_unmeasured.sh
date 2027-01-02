@@ -9,7 +9,7 @@ cd "$ROOT"
 PYTHON="${PYTHON:-/opt/homebrew/bin/python3}"
 OUT="$ROOT/eval/rerank/results"
 D="/Volumes/ext/models/reranker-eval"
-LLAMA_SERVER="${LLAMA_SERVER:-/Users/mds/.hermes/tools/llama.cpp-v1.3.0/build-full/bin/llama-server}"
+LLAMA_SERVER="${LLAMA_SERVER:-/opt/homebrew/bin/llama-server}"
 HF_TOKEN="$(sed -n 's/^HF_TOKEN=//p' /Users/mds/.hermes/.env)"
 mkdir -p "$D"
 
